@@ -1,5 +1,7 @@
-// Ported from frontend/src/pages/job/advanced/takeFlow.ts (keep in step with the web).
-import type { MediaItem } from "../../../api";
+// Ported from frontend/src/pages/job/advanced/takeFlow.ts (keep in step with the web). The phone's
+// differences: React Native makes neither a File nor a Blob of bytes, so a Take's WAV is written to a
+// file by `write` (a NativeFile, which `upload` sends) and Save WAV is given the bytes themselves.
+import type { MediaItem, NativeFile } from "../../../api";
 import type { TakeRecorder } from "./takeRecorder";
 import { landing, takeName } from "./voiceover";
 
@@ -182,13 +184,15 @@ export interface TakeDeps {
   // Whether "Hear the Clip (headphones)" is on: then the bus isn't held silent while recording.
   hearClip?: () => boolean;
   // The Take's WAV into the Media Library: the item it made, normalized with its Peaks.
-  upload: (file: File) => Promise<MediaItem>;
+  upload: (file: NativeFile) => Promise<MediaItem>;
+  // The Take's WAV written to a file named `name`, for `upload` (the web makes a File of it).
+  write: (wav: Uint8Array<ArrayBuffer>, name: string) => Promise<NativeFile>;
   // The Music Clip added (one edit) and Picked: where it starts, or null when it was refused.
   land: (take: LandedTake) => number | null;
   // A notice: what went wrong, or that the cap stopped it.
   tell: (text: string) => void;
-  // A waiting Take's WAV downloaded under its name (Save WAV).
-  save?: (wav: Blob, name: string) => void;
+  // A waiting Take's WAV saved under its name (Save WAV): on a phone, handed to the share sheet.
+  save?: (wav: Uint8Array<ArrayBuffer>, name: string) => void;
   // Local time, for the Take's name.
   now?: () => Date;
   // Whether the playhead is at the Clip's end, where no Take starts (it would never be heard).
@@ -368,7 +372,7 @@ export class TakeFlow {
     let media = take.media;
     if (media === null) {
       try {
-        media = (await this.deps.upload(new File([take.wav], take.name, { type: "audio/wav" }))).id;
+        media = (await this.deps.upload(await this.deps.write(take.wav, take.name))).id;
       } catch (reason) {
         if (!over()) this.go({ type: "kept", take, why: `Couldn't upload the Take: ${(reason as Error).message}` });
         return;
@@ -397,7 +401,7 @@ export class TakeFlow {
   save() {
     const state = this.state;
     if (state.phase !== "waiting") return;
-    this.deps.save?.(new Blob([state.take.wav], { type: "audio/wav" }), state.take.name);
+    this.deps.save?.(state.take.wav, state.take.name);
   }
 
   /** Discard: the waiting Take let go. */

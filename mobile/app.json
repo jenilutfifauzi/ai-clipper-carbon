@@ -7,7 +7,9 @@
     "icon": "./assets/images/icon.png",
     "scheme": "aiclipcarbon",
     "userInterfaceStyle": "automatic",
-    "platforms": ["android"],
+    "platforms": [
+      "android"
+    ],
     "android": {
       "package": "id.web.sistems.aiclipcarbon",
       "adaptiveIcon": {
@@ -18,7 +20,9 @@
       },
       "predictiveBackGestureEnabled": true,
       "allowBackup": false,
-      "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"]
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
     },
     "plugins": [
       "expo-router",
@@ -48,9 +52,12 @@
         {
           "photosPermission": false,
           "savePhotosPermission": false,
-          "granularPermissions": ["video"]
+          "granularPermissions": [
+            "video"
+          ]
         }
-      ]
+      ],
+      "expo-audio"
     ],
     "experiments": {
       "typedRoutes": true,
