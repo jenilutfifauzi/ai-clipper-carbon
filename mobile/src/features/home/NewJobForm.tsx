@@ -6,7 +6,7 @@ import { Animated, Pressable, View } from "react-native";
 import { api, DEFAULT_TEMPLATE, uploadJob, type Aspect, type Job, type JobOptions, type NativeFile, type TemplateInfo, type UploadProgress } from "@/shared/api";
 import { formatBytes } from "@/shared/format";
 import { LANGUAGES } from "@/shared/languages";
-import { chosenName, templateChoices, templateOption, type TemplateChoice } from "@/shared/templateChoice";
+import { chosenName, templateChoices, templateOption, type TemplateChoice } from "@/shared/pages/home/templateChoice";
 import { Button, ErrorNote, Field, Label, Panel, ProgressBar, Segmented, Select, Switch, T, useReducedMotion } from "@/ui/components";
 import { useTokens } from "@/ui/theme";
 import { FileDrop } from "./FileDrop";

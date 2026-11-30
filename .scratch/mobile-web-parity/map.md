@@ -14,6 +14,9 @@ Render (Media3) stays as a phone-only extra, reached from Pengaturan.
 
 ## How it is ported
 
+- `mobile/src/shared/` mirrors `frontend/src`'s paths, so the copied modules' relative imports hold.
+  Every DOM-free `.ts` module is there; the ones that import a `.tsx` (most of `advanced/`, a few of
+  `editor/`) were left out and come with the slice that ports their `.tsx`.
 - Pure logic is copied from `frontend/src` into `mobile/src/shared/` with a "Ported from" header and
   only the phone's differences (server origin, Bearer token on uploads/SSE/images, `NativeFile`).
   Keep them in step with the web.
@@ -36,21 +39,21 @@ Render (Media3) stays as a phone-only extra, reached from Pengaturan.
 | SettingsPage | `app/settings.tsx` | done (+ Local Render entry) |
 | ProjectsPage: NewProject, RecentJobs project | `app/projects/index.tsx` | done |
 | ProjectOpening | `app/projects/[jobId]/index.tsx` | done |
-| ProjectClipsPage | `app/projects/[jobId]/clips.tsx` | todo |
-| NotFound | `app/+not-found.tsx` | todo |
-| JobPage: StageProgress, JobStatusNotes, Stop/Continue/Retry | `app/jobs/[jobId].tsx` | notes ported; page todo (old screen still there) |
-| Review: CandidateList, CandidateEditor, HookEditor, TranscriptPicker, PreviewPlayer | | todo |
-| Clips, RenderButton, ExportPresetsSheet, downloads, SaveAudio | | todo |
-| ApplyTemplateDialog | | todo |
+| ProjectClipsPage | `app/projects/[jobId]/clips.tsx` | done |
+| NotFound | `app/+not-found.tsx` | done |
+| JobPage: StageProgress, JobStatusNotes, Stop/Continue/Retry | `app/jobs/[jobId].tsx`, `features/job/*` | done |
+| Review: save/merge/Revision restore, CandidateList, ApplyTemplateDialog | `features/job/Review.tsx` … | done |
+| CandidateEditor, HookEditor, TranscriptPicker, PreviewPlayer | `features/job/CandidateEditor.tsx` | interim: summary, Save audio, Analysis; editor tabs todo |
+| Clips, RenderButton, ExportPresetsSheet, downloads, SaveAudio | `features/job/*`, `ui/files.ts` | done (video → gallery, other files → share sheet) |
 | editor/* (ClipPreview, StageEdit, Timeline, caption/hook/watermark/picture panels, preview plan) | | todo — largest; needs a native preview (expo-video + overlay layers) |
 | advanced/* (AdvancedEdit phone layout, tracks, inspector sheets, media library, music, narrate, transitions, effects, keyframes, templates) | | todo |
 | advanced/agent/* (Agent tab, composer, stream) | | todo |
 
 ## Order (one slice per loop iteration)
 
-1. Job page shell + StageProgress + Review list (CandidateList) + Clips/Render/Export.
+1. ~~Job page shell + StageProgress + Review list (CandidateList) + Clips/Render/Export.~~
 2. CandidateEditor + HookEditor + TranscriptPicker with the native preview player.
-3. ProjectClipsPage, NotFound.
+3. ~~ProjectClipsPage, NotFound.~~
 4. Advanced Edit phone layout: player, timeline, toolbar, bottom sheets; then each panel.
 5. Agent tab.
 

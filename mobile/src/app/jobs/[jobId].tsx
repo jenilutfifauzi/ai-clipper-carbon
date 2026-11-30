@@ -1,265 +1,240 @@
-import { useAuth } from "@clerk/expo";
-import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  ActivityIndicator,
-  AppState,
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useLocalSearchParams } from "expo-router";
+import { ExternalLink, FileVideo, Square } from "lucide-react-native";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Linking, Pressable, View } from "react-native";
 
-import { Button } from "@/components/Button";
-import { ApiClient, ApiError, type JobDetail } from "@/lib/api";
-import { accountFeaturesConfigured } from "@/lib/config";
-import { isSettled, statusLabel } from "@/lib/jobStatus";
-import { colors } from "@/lib/theme";
+import { ExportPresetsSheet } from "@/features/job/ExportPresetsSheet";
+import { ElsewhereNote, ErrorNote, StoppedNote, WaitingNote, Warnings } from "@/features/job/JobStatusNotes";
+import { progressOf } from "@/features/job/progressOf";
+import { Review } from "@/features/job/Review";
+import { BackLink, JobSkeleton, StageProgress } from "@/features/job/StageProgress";
+import { api, ApiError, type Clip, type ExportPresetList, type JobDetail } from "@/shared/api";
+import { formatBytes, formatRelative } from "@/shared/format";
+import { useJobEvents } from "@/shared/hooks/useJobEvents";
+import { elsewhere, useMachine } from "@/shared/machine";
+import { pickedPreset, sourceHeight } from "@/shared/pages/job/exportPresets";
+import { stageIndex, STOPPABLE } from "@/shared/stages";
+import { Button, Panel, StatusBadge, T } from "@/ui/components";
+import { ChangeNotice, type Notice } from "@/ui/extras";
+import { Page } from "@/ui/Shell";
+import { useTokens } from "@/ui/theme";
 
-const POLL_MS = 4000;
-
-function goHome() {
-  if (router.canGoBack()) router.back();
-  else router.replace("/");
+export default function JobScreen() {
+  const { jobId = "" } = useLocalSearchParams<{ jobId: string }>();
+  return <JobView key={jobId} jobId={jobId} />;
 }
 
-function Notice({ title, body }: { title?: string; body?: string }) {
-  return (
-    <SafeAreaView style={styles.safe}>
-      <View style={styles.center}>
-        {title ? <Text style={styles.title}>{title}</Text> : null}
-        {body ? <Text style={styles.mutedCentered}>{body}</Text> : null}
-        <Button variant="secondary" label="Kembali ke beranda" onPress={goHome} />
-      </View>
-    </SafeAreaView>
-  );
-}
 
-function AccountJobDetail() {
-  const { jobId } = useLocalSearchParams<{ jobId: string }>();
-  const { isLoaded, isSignedIn, getToken } = useAuth({
-    treatPendingAsSignedOut: false,
-  });
-  const client = useMemo(() => new ApiClient(getToken), [getToken]);
+// A Job's live progress, then (in review) the review of its Candidates and its Clips (JobPage.tsx).
+function JobView({ jobId }: { jobId: string }) {
+  const t = useTokens();
   const [job, setJob] = useState<JobDetail | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [refreshing, setRefreshing] = useState(false);
-  const [appActive, setAppActive] = useState(AppState.currentState === "active");
-  const loading = useRef(false);
+  const [clips, setClips] = useState<Clip[]>([]);
+  const [loadError, setLoadError] = useState<ApiError | null>(null);
+  const [retrying, setRetrying] = useState(false);
+  const [retryError, setRetryError] = useState<string | null>(null);
+  const [toggling, setToggling] = useState(false);
+  const [toggleError, setToggleError] = useState<string | null>(null);
+  const events = useJobEvents(jobId);
+  const machine = useMachine();
+  const reviewing = useRef(false);
+  const [exportPresets, setExportPresets] = useState<ExportPresetList | null>(null);
+  const [pickedExport, setPickedExport] = useState<string | null>(null);
+  const [managingExport, setManagingExport] = useState(false);
+  const [notice, setNotice] = useState<Notice | null>(null);
+  const closeNotice = useCallback(() => setNotice(null), []);
+  useEffect(() => void api.listExportPresets().then(setExportPresets, () => {}), []);
 
   const load = useCallback(
-    async (signal?: AbortSignal) => {
-      // A slow answer must not stack a second request on top of itself.
-      if (!jobId || !isSignedIn || loading.current) return;
-      loading.current = true;
-      try {
-        const next = await client.getJob(jobId, signal);
-        setJob(next);
-        setError(null);
-      } catch (err) {
-        if (!signal?.aborted)
-          setError(
-            err instanceof ApiError ? err.message : "Gagal memuat detail job.",
-          );
-      } finally {
-        loading.current = false;
-      }
-    },
-    [client, isSignedIn, jobId],
+    () =>
+      api.getJob(jobId).then(
+        (loaded) => {
+          reviewing.current = loaded.status === "review" || loaded.status === "rendering";
+          setJob(loaded);
+          setClips(loaded.clips);
+        },
+        (reason: ApiError) => setLoadError(reason),
+      ),
+    [jobId],
   );
-
+  const loadClips = useCallback(() => api.listClips(jobId).then(setClips, () => {}), [jobId]);
+  useEffect(() => void load(), [load]);
   useEffect(() => {
-    const subscription = AppState.addEventListener("change", (state) =>
-      setAppActive(state === "active"),
-    );
-    return () => subscription.remove();
-  }, []);
+    if (events.ended !== "review" && events.ended !== "error") return;
+    void (reviewing.current ? loadClips() : load());
+  }, [events.ended, load, loadClips]);
+  const renderMessage = events.progress?.status === "rendering" ? events.progress.message : null;
+  useEffect(() => {
+    if (renderMessage) void loadClips();
+  }, [renderMessage, loadClips]);
 
-  // Poll only while this screen is in view, the app is in the foreground and the Job is still
-  // moving; a Job in review or in error waits on the person, not the server.
-  const settled = job ? isSettled(job.status) : false;
-  useFocusEffect(
-    useCallback(() => {
-      if (!appActive) return;
-      const controller = new AbortController();
-      void load(controller.signal);
-      const timer = settled
-        ? null
-        : setInterval(() => void load(controller.signal), POLL_MS);
-      return () => {
-        controller.abort();
-        if (timer) clearInterval(timer);
-      };
-    }, [appActive, load, settled]),
-  );
-
-  if (isLoaded && isSignedIn === false)
+  if (loadError) {
     return (
-      <Notice
-        title="Masuk diperlukan"
-        body="Masuk kembali dari beranda untuk melihat detail pekerjaan ini."
-      />
+      <Page>
+        <Panel>
+          <T size="xl" weight="600" role="header">
+            {loadError.status === 404 ? "No such Job" : "Couldn't load the Job"}
+          </T>
+          <T tone="muted" style={{ marginTop: 8 }}>
+            {loadError.message}
+          </T>
+          <BackLink />
+        </Panel>
+      </Page>
     );
-
-  if (!isLoaded || isSignedIn === undefined || !job) {
-    if (error) return <Notice title="Tidak dapat memuat" body={error} />;
+  }
+  if (!job) {
     return (
-      <SafeAreaView style={styles.safe}>
-        <View style={styles.center}>
-          <ActivityIndicator color={colors.accent} />
-        </View>
-      </SafeAreaView>
+      <Page>
+        <JobSkeleton />
+      </Page>
     );
   }
 
-  const progress =
-    typeof job.progress === "number" ? Math.round(job.progress * 100) : null;
+  const progress = events.progress ?? progressOf(job);
+  const onMachine = elsewhere(job, machine);
+  const reached = Math.max(-1, ...job.history.map((change) => stageIndex(change.status)), stageIndex(progress.status), clips.length > 0 ? stageIndex("rendering") : -1);
+
+  async function render(candidateIds?: string[], exportPresetId?: string) {
+    setClips(await api.render(jobId, candidateIds, exportPresetId));
+    events.reconnect();
+  }
+
+  async function prepare(candidateId: string) {
+    await api.prepareCandidate(jobId, candidateId);
+    events.reconnect();
+  }
+
+  async function retry() {
+    setRetrying(true);
+    setRetryError(null);
+    try {
+      const queued = await api.retryJob(jobId);
+      setJob((old) => old && { ...old, ...queued });
+      events.reconnect();
+    } catch (reason) {
+      setRetryError((reason as Error).message);
+    } finally {
+      setRetrying(false);
+    }
+  }
+
+  async function toggle(change: (id: string) => Promise<unknown>) {
+    setToggling(true);
+    setToggleError(null);
+    try {
+      await change(jobId);
+      events.reconnect();
+    } catch (reason) {
+      setToggleError((reason as Error).message);
+    } finally {
+      setToggling(false);
+    }
+  }
+
+  const stopping = progress.message === "Stopping…";
+  const uploaded = job.upload !== null;
+
   return (
-    <SafeAreaView style={styles.safe}>
-      <ScrollView
-        contentContainerStyle={styles.content}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={() => {
-              setRefreshing(true);
-              void load().finally(() => setRefreshing(false));
-            }}
-            tintColor={colors.accentSoft}
-            colors={[colors.accent]}
-            progressBackgroundColor={colors.surface}
-          />
-        }
-      >
-        <Button
-          variant="text"
-          label="‹ Semua job"
-          accessibilityLabel="Kembali ke semua job"
-          onPress={goHome}
-          style={styles.back}
-        />
-        <Text accessibilityRole="header" style={styles.title}>
-          Detail pekerjaan
-        </Text>
-        <Text numberOfLines={2} style={styles.muted}>
-          {job.url || "Sumber lokal"}
-        </Text>
-        <View style={styles.statusCard}>
-          <Text
-            style={[styles.status, job.status === "error" && styles.statusError]}
-          >
-            {statusLabel(job.status)}
-          </Text>
-          {progress !== null ? (
-            <>
-              <Text style={styles.progress}>{progress}%</Text>
-              <View
-                accessibilityRole="progressbar"
-                accessibilityValue={{ min: 0, max: 100, now: progress }}
-                style={styles.track}
-              >
-                <View style={[styles.fill, { width: `${progress}%` }]} />
-              </View>
-            </>
-          ) : null}
-          {job.message ? <Text style={styles.muted}>{job.message}</Text> : null}
-          {job.error ? <Text style={styles.error}>{job.error}</Text> : null}
-          {error ? (
-            <Text accessibilityRole="alert" style={styles.error}>
-              {error}
-            </Text>
-          ) : null}
+    <Page overlay={<ChangeNotice notice={notice} onClose={closeNotice} />}>
+      <BackLink />
+      <View style={{ gap: 8 }}>
+        <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", columnGap: 16, rowGap: 4 }}>
+          <T size="2xl" weight="600" role="header" style={{ letterSpacing: -0.6 }}>
+            Job
+          </T>
+          <StatusBadge status={progress.status} uploaded={uploaded} />
         </View>
-        <Text accessibilityRole="header" style={styles.section}>
-          Kandidat AI
-        </Text>
-        {job.candidates?.length ? (
-          job.candidates.map((candidate) => (
-            <View key={candidate.id} style={styles.candidate}>
-              <Text style={styles.candidateTitle}>
-                {candidate.title ||
-                  candidate.hook_text ||
-                  "Kandidat tanpa judul"}
-              </Text>
-              <Text style={styles.muted}>
-                {Math.round(candidate.start)}–{Math.round(candidate.end)} detik
-                · skor{" "}
-                {candidate.predicted_score === null
-                  ? "—"
-                  : Math.round(candidate.predicted_score * 100) + "%"}
-              </Text>
-              {candidate.reason ? (
-                <Text style={styles.reason}>{candidate.reason}</Text>
-              ) : null}
-            </View>
-          ))
+        {job.upload ? (
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 6, maxWidth: "100%" }}>
+            <FileVideo size={16} color={t.muted} />
+            <T numberOfLines={1} style={{ flexShrink: 1 }}>
+              {job.upload.name}
+            </T>
+            <T size="sm" tone="muted" tabular>
+              · uploaded, {formatBytes(job.upload.size)}
+            </T>
+          </View>
         ) : (
-          <Text style={styles.muted}>
-            {settled
-              ? "Tidak ada kandidat untuk pekerjaan ini."
-              : "Kandidat akan muncul setelah analisis selesai."}
-          </Text>
+          <Pressable accessibilityRole="link" onPress={() => void Linking.openURL(job.url)} style={{ flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", maxWidth: "100%" }}>
+            <T tone="accent" numberOfLines={1} style={{ flexShrink: 1 }}>
+              {job.url}
+            </T>
+            <ExternalLink size={14} color={t.accentText} />
+          </Pressable>
         )}
-      </ScrollView>
-    </SafeAreaView>
+        <T size="sm" tone="muted">
+          Started {formatRelative(job.created_at)} · clips {job.options.min_secs}–{job.options.max_secs} s · captions {job.options.captions ? "on" : "off"} · language{" "}
+          {job.options.language}
+        </T>
+        {job.options.brief ? <T size="sm">Brief: {job.options.brief}</T> : null}
+      </View>
+
+      <Panel style={{ gap: 12 }}>
+        {progress.status === "queued" ? (
+          <T size="sm" tone="muted">
+            Queued: it starts when the Job ahead of it is done.
+          </T>
+        ) : null}
+        <StageProgress progress={progress} reached={reached} uploaded={uploaded} />
+        {events.lost ? (
+          <T size="sm" tone="muted">
+            Reconnecting to live progress…
+          </T>
+        ) : null}
+        {STOPPABLE.has(progress.status) ? (
+          <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 12, borderTopWidth: 1, borderTopColor: t.border, paddingTop: 12 }}>
+            <Button size="sm" onPress={() => void toggle(api.stopJob)} disabled={toggling || stopping}>
+              <Square size={14} color={t.text} fill={t.text} />
+              <T size="sm" weight="500">
+                {toggling || stopping ? "Stopping…" : "Stop"}
+              </T>
+            </Button>
+            <T size="sm" tone="muted">
+              Continue later from where it stops.
+            </T>
+            {toggleError ? (
+              <T size="sm" tone="danger">
+                {toggleError}
+              </T>
+            ) : null}
+          </View>
+        ) : null}
+      </Panel>
+
+      {onMachine ? <ElsewhereNote name={onMachine} /> : null}
+      {progress.status === "waiting_quota" ? <WaitingNote progress={progress} /> : null}
+      {progress.status === "stopped" ? (
+        <StoppedNote progress={progress} uploaded={uploaded} continuing={toggling} continueError={toggleError} onContinue={() => void toggle(api.continueJob)} />
+      ) : null}
+      {progress.status === "error" ? <ErrorNote progress={progress} uploaded={uploaded} retrying={retrying} retryError={retryError} onRetry={() => void retry()} /> : null}
+      {progress.warnings.length > 0 ? <Warnings warnings={progress.warnings} uploaded={uploaded} /> : null}
+
+      {(progress.status === "review" || progress.status === "rendering") && job.candidates ? (
+        <Review
+          key={job.updated_at}
+          job={job}
+          clips={clips}
+          progress={progress}
+          exportPresets={exportPresets}
+          pickedExport={pickedExport}
+          onPickExport={setPickedExport}
+          onRender={render}
+          onPrepare={prepare}
+          onManageExport={() => setManagingExport(true)}
+          onNotice={setNotice}
+        />
+      ) : null}
+      {exportPresets ? (
+        <ExportPresetsSheet
+          open={managingExport}
+          list={exportPresets}
+          initial={pickedPreset(exportPresets, pickedExport)}
+          sourceHeight={job.source ? sourceHeight(job.source.metadata) : null}
+          onClose={() => setManagingExport(false)}
+          onChange={setExportPresets}
+        />
+      ) : null}
+    </Page>
   );
 }
-
-export default function JobDetailScreen() {
-  if (accountFeaturesConfigured) return <AccountJobDetail />;
-  return (
-    <Notice
-      title="Login belum dikonfigurasi"
-      body="Build ini dibuat tanpa kunci Clerk dan alamat server, jadi AI Job belum tersedia."
-    />
-  );
-}
-
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 20, paddingBottom: 40, gap: 14 },
-  center: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 18,
-    padding: 24,
-  },
-  back: { alignSelf: "flex-start", marginLeft: -8 },
-  title: { color: colors.text, fontSize: 30, fontWeight: "800" },
-  statusCard: {
-    backgroundColor: colors.surface,
-    padding: 18,
-    borderRadius: 16,
-    gap: 11,
-  },
-  status: { color: colors.text, fontSize: 20, fontWeight: "700" },
-  statusError: { color: colors.danger },
-  progress: { color: colors.accentText, fontWeight: "700" },
-  track: {
-    height: 8,
-    borderRadius: 8,
-    backgroundColor: colors.track,
-    overflow: "hidden",
-  },
-  fill: { height: "100%", backgroundColor: colors.accent },
-  section: { color: colors.text, fontSize: 19, fontWeight: "700", marginTop: 8 },
-  candidate: {
-    backgroundColor: colors.surface,
-    padding: 16,
-    borderRadius: 14,
-    gap: 7,
-  },
-  candidateTitle: { color: colors.text, fontSize: 16, fontWeight: "700" },
-  reason: { color: colors.textSecondary, fontSize: 14, lineHeight: 20 },
-  muted: { color: colors.textMuted, fontSize: 14, lineHeight: 20 },
-  mutedCentered: {
-    color: colors.textMuted,
-    fontSize: 14,
-    lineHeight: 20,
-    textAlign: "center",
-  },
-  error: { color: colors.danger, fontSize: 14, lineHeight: 20 },
-});

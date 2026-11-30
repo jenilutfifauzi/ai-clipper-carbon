@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { ErrorNote, StoppedNote } from "@/features/job/JobStatusNotes";
-import { useJobEvents } from "@/hooks/useJobEvents";
+import { useJobEvents } from "@/shared/hooks/useJobEvents";
 import { api, type JobDetail } from "@/shared/api";
 import { jobTitle } from "@/shared/format";
 import { Panel, ProgressBar, Spin, T } from "@/ui/components";

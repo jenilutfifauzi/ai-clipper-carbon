@@ -1,4 +1,4 @@
-// Ported from frontend/src (keep in step with the web).
+// Ported from frontend/src/machine.ts (keep in step with the web).
 import { useEffect, useState } from "react";
 import { api, type Job, type Machine } from "./api";
 

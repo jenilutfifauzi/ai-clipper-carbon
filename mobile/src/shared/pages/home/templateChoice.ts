@@ -1,5 +1,5 @@
-// Ported from frontend/src (keep in step with the web).
-import { DEFAULT_TEMPLATE, NO_TEMPLATE, type JobOptions, type TemplateInfo } from "./api";
+// Ported from frontend/src/pages/home/templateChoice.ts (keep in step with the web).
+import { DEFAULT_TEMPLATE, NO_TEMPLATE, type JobOptions, type TemplateInfo } from "../../api";
 
 // The New Job form's Template choice (.scratch/templates/issues/08): the default Template, another
 // of the owner's, or none.

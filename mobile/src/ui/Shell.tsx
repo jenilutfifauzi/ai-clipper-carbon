@@ -2,8 +2,9 @@ import { UserButton } from "@clerk/expo/native-components";
 import { LinearGradient } from "expo-linear-gradient";
 import { Link, usePathname } from "expo-router";
 import { Clapperboard, Moon, Scissors, Settings2, Sun } from "lucide-react-native";
-import type { ReactNode } from "react";
+import { createContext, useCallback, useContext, useRef, type ComponentRef, type ReactNode, type RefObject } from "react";
 import { KeyboardAvoidingView, Pressable, RefreshControl, ScrollView, View, useWindowDimensions } from "react-native";
+import { useReducedMotion } from "./components";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Blobs, Button, T } from "./components";
@@ -101,6 +102,11 @@ export function Header({ account = true }: { account?: boolean }) {
   );
 }
 
+// Brings a view of the page into view at the top, as the web's scrollIntoView({ block: "start" }).
+export type ViewHandle = ComponentRef<typeof View>;
+const ScrollTo = createContext<(target: RefObject<ViewHandle | null>) => void>(() => {});
+export const useScrollIntoView = () => useContext(ScrollTo);
+
 // A page in the shell (App.tsx): the blobs, the header, and the page's content scrolling under it
 // with the web's px-4 py-5 and gap-5 between panels.
 export function Page({
@@ -109,20 +115,36 @@ export function Page({
   onRefresh,
   header,
   onEndReached,
+  overlay,
 }: {
   children: ReactNode;
+  // What floats over the page, outside its scroll (a notice).
+  overlay?: ReactNode;
   refreshing?: boolean;
   onRefresh?: () => void;
   header?: ReactNode;
   onEndReached?: () => void;
 }) {
   const t = useTokens();
+  const reduced = useReducedMotion();
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const content = useRef<ViewHandle>(null);
+  const scrollTo = useCallback(
+    (target: RefObject<ViewHandle | null>) => {
+      const host = content.current;
+      if (!target.current || !host) return;
+      target.current.measureLayout(host, (_x: number, y: number) => scroll.current?.scrollTo({ y: Math.max(0, y - 16), animated: !reduced }));
+    },
+    [reduced],
+  );
   return (
+    <ScrollTo.Provider value={scrollTo}>
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <Blobs />
       <SafeAreaView style={{ flex: 1 }} edges={["top", "left", "right"]}>
         <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
           <ScrollView
+            ref={scroll}
             keyboardShouldPersistTaps="handled"
             contentContainerStyle={{ paddingBottom: 40 }}
             onScroll={
@@ -139,11 +161,15 @@ export function Page({
               ) : undefined
             }
           >
-            {header ?? <Header />}
-            <View style={{ paddingHorizontal: 16, paddingVertical: 20, gap: 20 }}>{children}</View>
+            <View ref={content} collapsable={false}>
+              {header ?? <Header />}
+              <View style={{ paddingHorizontal: 16, paddingVertical: 20, gap: 20 }}>{children}</View>
+            </View>
           </ScrollView>
         </KeyboardAvoidingView>
       </SafeAreaView>
+      {overlay}
     </View>
+    </ScrollTo.Provider>
   );
 }

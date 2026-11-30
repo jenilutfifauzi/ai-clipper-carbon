@@ -22,6 +22,19 @@ export function apiBase(): string {
 }
 // A URL of the API's for an <Image> or a player, absolute; "" when no server is configured.
 const API = () => apiRoot.root ?? "";
+// The server's origin, for what it serves outside /api (a Job's /media files).
+const ORIGIN = () => (apiRoot.root ?? "").replace(/\/api$/, "");
+
+// A URL the server answered with ("/media/…"), made absolute on its origin; others as they are.
+export function absoluteUrl(url: string): string {
+  return url.startsWith("/") ? `${ORIGIN()}${url}` : url;
+}
+
+// Whether the server serves `url`, so that it is asked for with the owner's token.
+export function isOwnUrl(url: string): boolean {
+  const origin = ORIGIN();
+  return origin !== "" && url.startsWith(`${origin}/`);
+}
 
 function abortError(message: string): Error {
   const error = new Error(message);
@@ -2505,7 +2518,7 @@ export const mediaPeaksUrl = (id: string, start: number) => `${API()}/media/${en
 // A file from the Job's directory (such as "clips/<id>.mp4"), served with range support for the
 // player. `version` tells a file rendered again from the one the browser has cached.
 export const mediaUrl = (jobId: string, file: string, version?: string) =>
-  `/media/${jobId}/${file.split("/").map(encodeURIComponent).join("/")}` +
+  `${ORIGIN()}/media/${jobId}/${file.split("/").map(encodeURIComponent).join("/")}` +
   (version ? `?v=${encodeURIComponent(version)}` : "");
 
 // A still of the Source where a Candidate starts. Its range is in the URL, so a trim fetches the new

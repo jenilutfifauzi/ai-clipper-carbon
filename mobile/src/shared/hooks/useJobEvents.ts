@@ -1,7 +1,7 @@
 // Ported from frontend/src/hooks/useJobEvents.ts (keep in step with the web).
 import { useCallback, useEffect, useState } from "react";
-import { jobEventsUrl, type JobProgress, type JobStatus } from "@/shared/api";
-import { NativeEventSource } from "@/shared/eventSource";
+import { jobEventsUrl, type JobProgress, type JobStatus } from "../api";
+import { NativeEventSource } from "../eventSource";
 
 // How a Job's event stream ended: settled in review, error or stopped, or the Job was deleted.
 export type StreamEnd = Extract<JobStatus, "review" | "error" | "stopped"> | "deleted";

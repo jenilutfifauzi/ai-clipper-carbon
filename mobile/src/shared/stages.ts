@@ -1,4 +1,4 @@
-// Ported from frontend/src (keep in step with the web).
+// Ported from frontend/src/stages.ts (keep in step with the web).
 import type { JobProgress, JobStatus } from "./api";
 
 // The stages the Job page lists, in order. Review is where the pipeline ends; Clips are rendered
