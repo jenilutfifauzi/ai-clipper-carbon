@@ -28,7 +28,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ListToolsResult, PaginatedRequestParams, ToolAnnotations
 from pydantic import AwareDatetime, BaseModel, BeforeValidator, ConfigDict, Field, TypeAdapter, ValidationError, WithJsonSchema, create_model
 
-from app.agent.scope import ALLOWED_TOOLS, COMPACT_TOOLS_HEADER, AgentScope, ScopeRegistry
+from app.agent.scope import ADDABLE_KINDS, ALLOWED_TOOLS, COMPACT_TOOLS_HEADER, AgentScope, ScopeRegistry
 from app.agent.ui_spec import UiSpec
 from app.auth import internal_user_context, require_auth
 from app.workspace import workspace_for_app_context
@@ -144,7 +144,8 @@ clips; a Clip is a rendered Candidate (an MP4 on this Mac).
 Workflow:
 1. create_job_from_url (YouTube) or create_job_from_file (a path on this Mac).
 2. wait_for_job until review (downloading and transcribing take minutes: call it again while
-   `reached` is false). A Job in error says why; retry_job resumes it.
+   `reached` is false). A Job in error says why; retry_job resumes it. stop_job stops a Job on its
+   way to review, and continue_job resumes it.
 3. get_job lists the Candidates, best first, with why they were picked. get_transcript reads the
    Source by time range; add_candidate makes a Candidate of any range.
 4. edit_candidate selects Candidates and changes their range, hook text, Kicker, Layout, Style
@@ -541,6 +542,8 @@ AGENT_INSTRUCTIONS = f"""\
 You work on one Candidate of one Job: their ids are given in your first message. Every tool here
 takes that Job and that Candidate only, and refuses any other; you can't create or delete Jobs,
 render, or touch other Candidates. Of the workflow below, only the tools this server lists are yours.
+add_asset kind "media" adds a file on this Mac (a picture you made, a sound effect, a song, a
+video) to the Media Library; its id then goes in an Overlay, a Music Clip or a Segment.
 The owner reads your answers in a chat, which draws Markdown; show_ui shows a component there
 instead: choices to pick from, the Candidate after a change, a table, a callout.
 
@@ -687,9 +690,9 @@ def build_mcp(app: FastAPI, scoped: bool = False, authenticated: bool = True) ->
         until: list[JobStatus] | None = None,
         timeout_secs: int = Field(WAIT_SECS, ge=5, le=WAIT_MAX_SECS),
     ) -> dict:
-        """Wait until the Job's status is one of `until` (review or error by default), reporting its
-        progress meanwhile. Returns `reached` and the Job: on timeout, or when the Job settles in
-        review or error without reaching `until`, `reached` is false; call it again to go on waiting."""
+        """Wait until the Job's status is one of `until` (review, error or stopped by default),
+        reporting its progress meanwhile. Returns `reached` and the Job: on timeout, or when the Job
+        settles in review, error or stopped without reaching `until`, `reached` is false; call it again to go on waiting."""
         wanted = set(until or SETTLED)
         reached = False
         workspace = workspace_for_app_context(app)
@@ -718,6 +721,16 @@ def build_mcp(app: FastAPI, scoped: bool = False, authenticated: bool = True) ->
     async def retry_job(job_id: str) -> dict:
         """Queue a Job in error again; it resumes from the stage it failed in."""
         return _job_view(await api("POST", f"/jobs/{job_id}/retry"))
+
+    @tool()
+    async def stop_job(job_id: str) -> dict:
+        """Stop a Job on its way to review; a running stage stops soon after (wait_for_job)."""
+        return _job_view(await api("POST", f"/jobs/{job_id}/stop"))
+
+    @tool()
+    async def continue_job(job_id: str) -> dict:
+        """Queue a stopped Job again, from the stage it stopped in."""
+        return _job_view(await api("POST", f"/jobs/{job_id}/continue"))
 
     @tool(destructive=True)
     async def delete_job(job_id: str) -> dict:
@@ -1306,7 +1319,7 @@ class _ScopedServer(MCPServer):
         scope = self._scopes.resolve(_bearer(context))
         if scope is None or not scope.user_id:
             raise ToolError("Refused: this server takes only the bearer token of an open Agent Session")
-        if (refusal := _out_of_scope(scope, arguments)) is not None:
+        if (refusal := _out_of_scope(scope, name, arguments)) is not None:
             raise ToolError(refusal)
         edit = _edit_headers.set({"X-Edit-Source": "agent", "X-Edit-Tab": scope.edit_tab})
         try:
@@ -1325,8 +1338,11 @@ def _bearer(context: Context | None) -> str | None:
     return (token.strip() or None) if kind.lower() == "bearer" else None
 
 
-def _out_of_scope(scope: AgentScope, arguments: dict[str, Any]) -> str | None:
-    """Why a call's arguments reach past `scope` (a Job or Candidate not its own), or None."""
+def _out_of_scope(scope: AgentScope, name: str, arguments: dict[str, Any]) -> str | None:
+    """Why a call of tool `name` reaches past `scope` (a Job or Candidate not its own, or an asset
+    but the Media Library's), or None."""
+    if name == "add_asset" and arguments.get("kind") not in ADDABLE_KINDS:
+        return "Refused: this Agent adds only media (a video, a song or an image) to the Media Library"
     job_id = arguments.get("job_id")
     if job_id is not None and job_id != scope.job_id:
         return f"Refused: this Agent works on Job {scope.job_id} only"
