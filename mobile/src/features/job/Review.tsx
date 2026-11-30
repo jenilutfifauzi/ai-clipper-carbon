@@ -12,18 +12,13 @@ import { Button, Panel, Spin, T } from "@/ui/components";
 import type { Notice } from "@/ui/extras";
 import { useScrollIntoView, type ViewHandle } from "@/ui/Shell";
 import { RADIUS, useTokens } from "@/ui/theme";
+import { entryToRestore } from "@/features/editor/RevisionHistory";
 import { ApplyTemplateDialog } from "./ApplyTemplateDialog";
 import { CandidateEditor } from "./CandidateEditor";
 import { CandidateList } from "./CandidateList";
 import { Clips } from "./Clips";
 import { RenderButton } from "./RenderButton";
 
-// The Revision History's entry to restore (RevisionHistory.tsx's entryToRestore).
-async function entryToRestore(jobId: string, candidateId: string, which: "before" | "theirs", revision: number): Promise<number | null> {
-  const entries = await api.listRevisions(jobId, candidateId);
-  const found = which === "before" ? entries.find((entry) => entry.revision < revision) : entries.findLast((entry) => entry.revision >= revision);
-  return found?.revision ?? null;
-}
 
 /**
  * Review of a Job's Candidates (Review.tsx): the ranked list, then the open Candidate's editor

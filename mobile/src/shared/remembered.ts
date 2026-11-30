@@ -35,10 +35,11 @@ export function rememberedSwitch(key: string, initial: boolean) {
     const onStorage = (event: StorageEvent) => {
       if (event.key === key || event.key === null) listener();
     };
-    window.addEventListener("storage", onStorage);
+    // A phone has no other tabs, nor this event.
+    window.addEventListener?.("storage", onStorage);
     return () => {
       listeners.delete(listener);
-      window.removeEventListener("storage", onStorage);
+      window.removeEventListener?.("storage", onStorage);
     };
   };
 
@@ -91,10 +92,11 @@ export function rememberedValue<T>(key: string, initial: T) {
     const onStorage = (event: StorageEvent) => {
       if (event.key === key || event.key === null) listener();
     };
-    window.addEventListener("storage", onStorage);
+    // A phone has no other tabs, nor this event.
+    window.addEventListener?.("storage", onStorage);
     return () => {
       listeners.delete(listener);
-      window.removeEventListener("storage", onStorage);
+      window.removeEventListener?.("storage", onStorage);
     };
   };
 

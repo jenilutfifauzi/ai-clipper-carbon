@@ -51,7 +51,19 @@ export function timeLeft(startedAt: string, percent: number | null, now: number)
   return formatTimeLeft((elapsed / done) * (1 - done));
 }
 
-const relative = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
+// Hermes may lack Intl.RelativeTimeFormat: then the same words in English, as the browser's would be.
+const relative: Pick<Intl.RelativeTimeFormat, "format"> =
+  typeof Intl.RelativeTimeFormat === "function"
+    ? new Intl.RelativeTimeFormat(undefined, { numeric: "auto" })
+    : { format: englishRelative };
+
+function englishRelative(value: number, unit: Intl.RelativeTimeFormatUnit): string {
+  if (value === 0) return unit === "second" ? "now" : unit === "day" ? "today" : `this ${unit}`;
+  if (unit === "day" && Math.abs(value) === 1) return value < 0 ? "yesterday" : "tomorrow";
+  const count = Math.abs(value);
+  const words = `${count} ${unit}${count === 1 ? "" : "s"}`;
+  return value < 0 ? `${words} ago` : `in ${words}`;
+}
 const STEPS: [Intl.RelativeTimeFormatUnit, number][] = [
   ["second", 60],
   ["minute", 60],

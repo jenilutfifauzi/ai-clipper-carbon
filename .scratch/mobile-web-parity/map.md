@@ -43,16 +43,31 @@ Render (Media3) stays as a phone-only extra, reached from Pengaturan.
 | NotFound | `app/+not-found.tsx` | done |
 | JobPage: StageProgress, JobStatusNotes, Stop/Continue/Retry | `app/jobs/[jobId].tsx`, `features/job/*` | done |
 | Review: save/merge/Revision restore, CandidateList, ApplyTemplateDialog | `features/job/Review.tsx` … | done |
-| CandidateEditor, HookEditor, TranscriptPicker, PreviewPlayer | `features/job/CandidateEditor.tsx` | interim: summary, Save audio, Analysis; editor tabs todo |
+| CandidateEditor, HookEditor, TranscriptPicker, PreviewPlayer, RevisionHistory | `features/job/*`, `features/editor/*` | done: all seven tabs, presets, revision history, preview notes |
 | Clips, RenderButton, ExportPresetsSheet, downloads, SaveAudio | `features/job/*`, `ui/files.ts` | done (video → gallery, other files → share sheet) |
-| editor/* (ClipPreview, StageEdit, Timeline, caption/hook/watermark/picture panels, preview plan) | | todo — largest; needs a native preview (expo-video + overlay layers) |
+| editor/* (ClipPreview, StageEdit, Timeline, ScenesTrack, style panels, SaveFrame) | `features/editor/*` | ported; approximations below |
 | advanced/* (AdvancedEdit phone layout, tracks, inspector sheets, media library, music, narrate, transitions, effects, keyframes, templates) | | todo |
 | advanced/agent/* (Agent tab, composer, stream) | | todo |
+
+## Known approximations (no device run yet)
+
+- Preview playback: `nativeMedia.ts` adapts expo-video players to the `HTMLVideoElement` subset the
+  shared `Playback` drives; `currentTime` is interpolated from `timeUpdate`, `seeked` is a 140 ms
+  timer. One player per panel a Scene needs (1–3).
+- Grades: exposure/brightness/contrast/saturation as RN `filter`s, temperature/tint/fade as layers,
+  vignette drawn; highlights/shadows/whites/blacks/sharpen and imported LUTs not drawn. Video
+  Effects, background removal, the eyedropper and SVG-filter transitions are not drawn.
+- Blur layout needs Android 12+ (`filter: blur`).
+- Sound: no master bus or meters; volume capped at 1; keyed volume set per tick.
+- Keyboard-only behaviours (⌘B, arrows, Esc, Shift-select) are buttons or gestures instead.
+- `shared/remembered.ts` keeps choices for the app's life only (no localStorage on a phone).
+- DOM-using shared modules still present but unused so far: advanced/{takeRecorder,fullscreen,
+  itemSound,drag,voiceover,agent/attachments}.ts, editor/saveFrame.ts, `useLayerPicture`.
 
 ## Order (one slice per loop iteration)
 
 1. ~~Job page shell + StageProgress + Review list (CandidateList) + Clips/Render/Export.~~
-2. CandidateEditor + HookEditor + TranscriptPicker with the native preview player.
+2. ~~CandidateEditor + HookEditor + TranscriptPicker with the native preview player.~~
 3. ~~ProjectClipsPage, NotFound.~~
 4. Advanced Edit phone layout: player, timeline, toolbar, bottom sheets; then each panel.
 5. Agent tab.
