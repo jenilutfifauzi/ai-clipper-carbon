@@ -1,7 +1,7 @@
 // Ported from frontend/src/pages/job/advanced/Inspector.tsx (keep in step with the web).
 import { ClipboardCopy, Copy, LayoutTemplate, RotateCcw, Trash2 } from "lucide-react-native";
 import { useContext, useMemo, useState, type ReactNode } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 
 import type { AdjustmentLayer, Candidate, ClipSegment, FontInfo, MediaItem, MusicClip, Overlay, PreviewPlan, RenderPlan, Shape, TemplateInfo, TextLayer } from "@/shared/api";
 import { InspectorLayout } from "@/shared/components/inspectorLayout";
@@ -70,9 +70,13 @@ import { videoEffectChanges, VideoEffectsFields } from "./VideoEffectsFields";
 export function Inspector({
   templates = null,
   agent,
+  footer,
   ...fields
 }: InspectorFieldsProps & {
   templates?: TemplateInfo[] | null;
+  // What follows the picked item's properties (the phone sheet's Save sound as WAV, the desktop's
+  // context menu entry): with them, under the Properties tab.
+  footer?: ReactNode;
   // The Job and Candidate the Agent tab chats about, the editor's Agent stream and Threads, how a turn
   // is undone, the Candidate as the editor holds it, with its name (for the Agent's show_ui), and the
   // Job's other Candidates (which a message can reference); without it there is no Agent tab.
@@ -94,13 +98,14 @@ export function Inspector({
     <InspectorLayout.Provider value={inline}>
       {marked ? <TemplateNote templateId={marked} templates={templates} /> : null}
       <InspectorFields {...fields} />
+      {footer}
     </InspectorLayout.Provider>
   );
   if (!agent) return properties;
   return (
     <View style={{ flex: 1, minHeight: 0, gap: 12 }}>
       <InspectorTabs value={tab} onChange={setTab} />
-      <View accessibilityLabel={tab === "agent" ? "Agent" : "Properties"} style={tab === "agent" ? { flex: 1, minHeight: 0 } : undefined}>
+      <View accessibilityLabel={tab === "agent" ? "Agent" : "Properties"} style={{ flex: 1, minHeight: 0 }}>
         {tab === "agent" ? (
           <AgentTab
             jobId={agent.job}
@@ -112,7 +117,10 @@ export function Inspector({
             others={agent.others}
           />
         ) : (
-          properties
+          // The Inspector fills its parent (the phone's sheet) for the Agent tab: the properties scroll in it.
+          <ScrollView style={{ flex: 1, minHeight: 0 }} contentContainerStyle={{ paddingBottom: 16 }} keyboardShouldPersistTaps="handled" overScrollMode="never">
+            {properties}
+          </ScrollView>
         )}
       </View>
     </View>

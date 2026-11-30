@@ -1,6 +1,6 @@
 # AI Clipper Carbon — Android
 
-This is the first native Android slice, not complete feature parity with the existing web editor. It adds a Clerk-authenticated Expo app, the existing YouTube/AI job workflow, and a basic on-device video trim + portrait crop path.
+A native Android (Expo/React Native) port of the web app, screen for screen: the same tokens, copy, flows and functions as the web's phone layout, drawn natively (no WebView). It also keeps the on-device Local Render (Media3) as a phone-only extra, opened from Pengaturan.
 
 ## Configure and build
 
@@ -37,15 +37,13 @@ A development build is required: Expo Go does not include Clerk's native `AuthVi
 
 ## Current functionality
 
-Sign in with Clerk and create/list/open the existing YouTube + AI Jobs. FastAPI continues to own YouTube download, transcription, AI analysis and Job state. Separately, choose one video from the Android gallery, set start/end times, trim it and center-crop to 9:16 with AndroidX Media3 Transformer. The 720 × 1280 MP4 (H.264/AAC) export supports progress, cancellation, gallery save and Android sharing. The selected source is processed on the phone and is not uploaded to FastAPI.
+Mirrors the web (`frontend/src`) route for route: Home (New Clips, Recent Jobs), Projects (new Project, opening, exports), Pengaturan, the Job page (live stages, Stop/Continue/Retry, Review with save/merge/Restore, Apply Template, Render with Export Presets, Clips with downloads and posting copy), the Candidate editor (preview drawn from the Preview Plan with on-stage editing, Text/Captions/Hook/Watermark/Transitions/Color/Trim tabs, Transcript Picker, Timeline, Revision History) and the Advanced Edit in the web's phone layout (Timeline and Tracks, toolbar sheets, Inspector, Asset Panel, Media Library, Narrate, voiceover Takes, Agent chat).
 
-The native local-render screen also supports manually entered timed Caption Cues, a text hook for the first three seconds, and a text watermark over the full output. Cue times are relative to the trimmed output. The app represents each Cue and its per-word highlight intervals explicitly, but because this mode does not use a transcript, it estimates equal word intervals across each cue. It is a **local-caption subset**, not AI-generated captions, transcript correction, or Candidate editing. Caption highlights are burned into the exported MP4 through Media3; the pre-export player does not yet show time-synced highlights. Text is fitted to a supported safe area and export must reject text that still overflows rather than silently truncate it; this native check remains unverified on a device. A local overlay export still keeps the selected gallery video on-device.
+The port's map, conventions and every known approximation (colour grades, video effects, no master bus or meters, keyboard-only behaviours) are in `.scratch/mobile-web-parity/map.md`. Pure logic is mirrored from `frontend/src` into `src/shared/` at the same paths; keep the two in step.
 
-## What is still missing for full parity
+**Verification status:** type-check, unit tests and the Android bundle (`npx expo export --platform android`) pass. The port has not yet been run on a device or emulator.
 
-**Next explicit gap: connect AI Candidate review and its transcript/Words/Preview Plan to the native editor and render input**, preserving Candidate Revision behavior. The current manual local caption mode does not provide that integration. Other gaps include editable projects and downloaded Job media; local-master upload; a multi-clip timeline and segment editing; transcript/word correction, caption presets and animation; logos, image/text layers, intro/outro and other branding parity; layout choices and face/speaker tracking; audio, narration, mixing, fades and effects; transitions, templates, reusable styles, channel/profile settings, transform gestures and keyframes; persistent project management; and export quality/format controls. The native renderer only handles one gallery video with a basic trim, fixed center crop, and the documented manual text-overlay subset; it does not reproduce the existing FFmpeg render plan. These follow-ups are recorded in `.scratch/android-native-full-parity/`.
-
-Device render quality (including HDR sources, which are tone-mapped to SDR), keyboard behaviour, playback, permission and performance QA still need to be run on a real phone. Do not describe native rendering as device-tested until that has happened.
+The Local Render screen (Pengaturan → Buka Local Render) still trims and 9:16-crops one gallery video on the phone with AndroidX Media3, with manual timed captions, a hook and a text watermark; the selected source is not uploaded.
 
 ## A build without configuration
 

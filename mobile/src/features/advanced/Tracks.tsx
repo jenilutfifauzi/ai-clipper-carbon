@@ -64,6 +64,7 @@ import { TAP, useTokens } from "@/ui/theme";
 import { ItemHandle, TimelineItem, TrackRow, useItemSize, type TimeGeometry } from "./AdvancedTimeline";
 import { filmstripLayer, ItemCanvas, stillLayer, waveformLayer } from "./ItemCanvas";
 import { useKeyTime } from "./KeyCluster";
+import { musicName } from "./Music";
 import type { NativeMediaCache } from "./nativeMediaCache";
 
 // Ported from frontend/src/pages/job/advanced/Tracks.tsx, as a phone draws it: nothing is dragged in
@@ -759,8 +760,6 @@ export function Tracks({
   );
 }
 
-/** A Music Clip's name on the Timeline: its song's, or the episode's sound (Music.tsx' musicName). */
-const musicName = (clip: MusicClip, item: MediaItem | undefined) => (clip.media === null ? "The episode's sound" : (item?.name ?? "Music"));
 
 /** Where a Segment's captions are on their way: a striped outline over the Captions Track. */
 function Stripes({ id, left, width }: { id: string; left: number; width: number }) {

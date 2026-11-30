@@ -87,6 +87,11 @@ export interface TimeGeometry {
   timeAt: (pageX: number) => number;
   xAt: (pageX: number) => number;
   view: TimelineView;
+  // The Video Track's row's top, in dp from the top of the tracks' content, once laid out (the web's
+  // `[data-track=video]`, which the Agent's cursor goes to for a Segment or a Transition).
+  videoTop: () => number | null;
+  // The labels' column's width, where 0 s is in the tracks' content.
+  labelWidth: number;
 }
 
 // What the rows, items and handles of a Timeline share with it.
@@ -404,6 +409,8 @@ export function AdvancedTimeline({
     timeAt,
     xAt,
     view,
+    videoTop: () => videoAt.current?.y ?? null,
+    labelWidth,
     snap: (time, own = []) => {
       const points = [0, duration, playback.time, ...snapPoints].filter((point) => !own.some((o) => Math.abs(o - point) < 1e-6));
       let best = time;

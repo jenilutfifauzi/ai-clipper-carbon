@@ -41,13 +41,13 @@ Render (Media3) stays as a phone-only extra, reached from Pengaturan.
 | ProjectOpening | `app/projects/[jobId]/index.tsx` | done |
 | ProjectClipsPage | `app/projects/[jobId]/clips.tsx` | done |
 | NotFound | `app/+not-found.tsx` | done |
-| JobPage: StageProgress, JobStatusNotes, Stop/Continue/Retry | `app/jobs/[jobId].tsx`, `features/job/*` | done |
+| JobPage: StageProgress, JobStatusNotes, Stop/Continue/Retry | `app/jobs/[jobId]/index.tsx`, `features/job/*` | done |
 | Review: save/merge/Revision restore, CandidateList, ApplyTemplateDialog | `features/job/Review.tsx` … | done |
 | CandidateEditor, HookEditor, TranscriptPicker, PreviewPlayer, RevisionHistory | `features/job/*`, `features/editor/*` | done: all seven tabs, presets, revision history, preview notes |
 | Clips, RenderButton, ExportPresetsSheet, downloads, SaveAudio | `features/job/*`, `ui/files.ts` | done (video → gallery, other files → share sheet) |
 | editor/* (ClipPreview, StageEdit, Timeline, ScenesTrack, style panels, SaveFrame) | `features/editor/*` | ported; approximations below |
-| advanced/* (AdvancedEdit phone layout, tracks, inspector sheets, media library, music, narrate, transitions, effects, keyframes, templates) | | todo |
-| advanced/agent/* (Agent tab, composer, stream) | | todo |
+| advanced/* (AdvancedEdit phone layout, tracks, inspector sheets, media library, music, narrate, transitions, effects, keyframes, templates) | `app/jobs/[jobId]/candidates/[candidateId]/advanced.tsx`, `features/advanced/*` (shell: `AdvancedEdit.tsx`, `Chrome.tsx`) | ported; approximations below |
+| advanced/agent/* (Agent tab, composer, stream) | `features/advanced/agent/*` (in the Edit sheet's Agent tab) | ported |
 
 ## Known approximations (no device run yet)
 
@@ -61,16 +61,22 @@ Render (Media3) stays as a phone-only extra, reached from Pengaturan.
 - Sound: no master bus or meters; volume capped at 1; keyed volume set per tick.
 - Keyboard-only behaviours (⌘B, arrows, Esc, Shift-select) are buttons or gestures instead.
 - `shared/remembered.ts` keeps choices for the app's life only (no localStorage on a phone).
-- DOM-using shared modules still present but unused so far: advanced/{takeRecorder,fullscreen,
-  itemSound,drag,voiceover,agent/attachments}.ts, editor/saveFrame.ts, `useLayerPicture`.
+- DOM-using shared modules: none touches the DOM at module load; their DOM functions aren't called on a
+  phone (fullscreen.ts isn't imported; the shell has its own full screen and controls timer).
+- Advanced Edit shell: phone layout only (no Workspace panels, Dividers, bottom tabs, shortcuts, context
+  menu, drag and drop). Full screen is the player alone over the screen (no Fullscreen API). A Take's
+  "silence the Clip" mutes every player (`nativeMedia.ts` `holdSound`). Save sound as WAV goes to the
+  share sheet. The Agent's cursor finds only the Video Track's row (Segments, Transitions); for other
+  items it stays on its last row. Leaving with a Take under way asks in a dialog (web: beforeunload).
+  Android back closes an open sheet, then full screen, then leaves for the Job (`router.dismissTo`).
 
 ## Order (one slice per loop iteration)
 
 1. ~~Job page shell + StageProgress + Review list (CandidateList) + Clips/Render/Export.~~
 2. ~~CandidateEditor + HookEditor + TranscriptPicker with the native preview player.~~
 3. ~~ProjectClipsPage, NotFound.~~
-4. Advanced Edit phone layout: player, timeline, toolbar, bottom sheets; then each panel.
-5. Agent tab.
+4. ~~Advanced Edit phone layout: player, timeline, toolbar, bottom sheets; then each panel.~~
+5. ~~Agent tab.~~
 
 ## Verification
 

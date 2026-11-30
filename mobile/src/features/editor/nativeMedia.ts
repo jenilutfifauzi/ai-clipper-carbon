@@ -19,6 +19,20 @@ import { absoluteUrl, authToken, isOwnUrl } from "@/shared/api";
  * - The volume goes no louder than 1 (no Web Audio gain past it) and follows a curve only as often as
  *   the playback ticks.
  */
+// Every player made and not yet released, and whether their sound is held silent (holdSound).
+const live = new Set<NativeMedia>();
+let held = false;
+
+/**
+ * Every player's sound held silent (true) or heard again (false), as one: the phone's stand-in for
+ * the web's master bus hold (masterBus.ts' holdBus), which a phone hasn't (no Web Audio). The take
+ * flow holds it while a Take records, unless "Hear the Clip" is on. A player made meanwhile starts held.
+ */
+export function holdSound(silent: boolean) {
+  held = silent;
+  for (const media of live) media.player.muted = media.muted || held;
+}
+
 export class NativeMedia {
   readonly player: VideoPlayer;
   private listeners = new Map<string, Set<(event: { type: string; target: NativeMedia }) => void>>();
@@ -40,6 +54,8 @@ export class NativeMedia {
     this.player = player;
     player.timeUpdateEventInterval = TIME_UPDATE_SECS;
     player.preservesPitch = true;
+    live.add(this);
+    if (held) player.muted = true;
     this.subscriptions = [
       player.addListener("timeUpdate", ({ currentTime }) => {
         // A seek under way: the player may still report where it was.
@@ -125,7 +141,7 @@ export class NativeMedia {
   set muted(muted: boolean) {
     if (muted === this.silent) return;
     this.silent = muted;
-    this.player.muted = muted;
+    this.player.muted = muted || held;
   }
 
   get volume(): number {
@@ -174,6 +190,7 @@ export class NativeMedia {
   }
 
   release() {
+    live.delete(this);
     if (this.seekTimer) clearTimeout(this.seekTimer);
     for (const subscription of this.subscriptions) subscription.remove();
     this.listeners.clear();
