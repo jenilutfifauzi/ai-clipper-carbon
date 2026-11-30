@@ -1,40 +1,87 @@
-import { ClerkProvider } from "@clerk/expo";
+import { ClerkProvider, useAuth } from "@clerk/expo";
+import { AuthView } from "@clerk/expo/native-components";
 import { tokenCache } from "@clerk/expo/token-cache";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { useLayoutEffect, useState } from "react";
+import { Modal, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { clerkPublishableKey } from "@/lib/config";
-import { colors } from "@/lib/theme";
+import { setClerkTokenProvider } from "@/shared/api";
+import { T } from "@/ui/components";
+import { SignedOutWelcome } from "@/ui/Welcome";
+import { ThemeProvider, useTheme, useTokens } from "@/ui/theme";
 
 export { ErrorBoundary } from "expo-router";
 
+// `@clerk/expo/native-components` types its lazily loaded components as opaque; these are the
+// props `@clerk/expo-native-components` documents for AuthView.
+const NativeAuthView = AuthView as unknown as React.ComponentType<{ onDismiss?: () => void }>;
+
 function Screens() {
+  const t = useTokens();
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        contentStyle: { backgroundColor: colors.background },
-      }}
-    />
+    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg }, animation: "slide_from_right" }}>
+      {/* The Advanced Edit is full screen, outside the shell (main.tsx). */}
+      <Stack.Screen name="jobs/[jobId]/candidates/[candidateId]/advanced" options={{ animation: "fade" }} />
+    </Stack>
+  );
+}
+
+function ClerkRoot() {
+  const { isLoaded, isSignedIn, getToken } = useAuth({ treatPendingAsSignedOut: false });
+  const [signingIn, setSigningIn] = useState(false);
+  const t = useTokens();
+
+  useLayoutEffect(() => {
+    setClerkTokenProvider(() => getToken());
+    return () => setClerkTokenProvider(null);
+  }, [getToken]);
+
+  if (!isLoaded) {
+    return (
+      <View accessibilityRole="progressbar" style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: t.bg }}>
+        <T size="sm" tone="muted">
+          Memuat sesi…
+        </T>
+      </View>
+    );
+  }
+  if (isSignedIn) return <Screens />;
+  return (
+    <>
+      <SignedOutWelcome onSignIn={() => setSigningIn(true)} />
+      <Modal animationType="slide" visible={signingIn} presentationStyle="pageSheet" onRequestClose={() => setSigningIn(false)}>
+        <NativeAuthView onDismiss={() => setSigningIn(false)} />
+      </Modal>
+    </>
+  );
+}
+
+function Themed() {
+  const { theme } = useTheme();
+  return (
+    <>
+      <StatusBar style={theme === "dark" ? "light" : "dark"} />
+      {/* A build without a Clerk key still opens: it offers only the on-device render. */}
+      {clerkPublishableKey ? (
+        <ClerkProvider publishableKey={clerkPublishableKey} tokenCache={tokenCache}>
+          <ClerkRoot />
+        </ClerkProvider>
+      ) : (
+        <Screens />
+      )}
+    </>
   );
 }
 
 export default function RootLayout() {
   return (
     <SafeAreaProvider>
-      <StatusBar style="light" />
-      {/* A build without a Clerk key still opens: the screens offer only the on-device render. */}
-      {clerkPublishableKey ? (
-        <ClerkProvider
-          publishableKey={clerkPublishableKey}
-          tokenCache={tokenCache}
-        >
-          <Screens />
-        </ClerkProvider>
-      ) : (
-        <Screens />
-      )}
+      <ThemeProvider>
+        <Themed />
+      </ThemeProvider>
     </SafeAreaProvider>
   );
 }

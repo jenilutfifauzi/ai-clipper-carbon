@@ -10,8 +10,10 @@
     "expo-auth-session": "~58.0.17",
     "expo-constants": "~58.0.15",
     "expo-dev-client": "~58.0.18",
+    "expo-document-picker": "~58.0.5",
     "expo-font": "~58.0.11",
     "expo-image-picker": "~58.0.10",
+    "expo-linear-gradient": "~58.0.4",
     "expo-linking": "~58.0.16",
     "expo-media-library": "~58.0.13",
     "expo-router": "~58.0.30",
@@ -22,10 +24,12 @@
     "expo-system-ui": "~58.0.7",
     "expo-video": "~58.0.13",
     "expo-web-browser": "~58.0.7",
+    "lucide-react-native": "^1.84.0",
     "react": "19.3.0",
     "react-native": "0.88.1",
     "react-native-safe-area-context": "~5.11.1",
-    "react-native-screens": "~4.30.1"
+    "react-native-screens": "~4.30.1",
+    "react-native-svg": "15.16.0"
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
