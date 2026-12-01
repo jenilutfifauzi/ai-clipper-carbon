@@ -9,8 +9,8 @@ import { Pressable, ScrollView, View } from "react-native";
 import {
   api,
   ApiError,
-  authToken,
   mediaItemUrl,
+  mediaSource,
   mediaThumbnailUrl,
   uploadMedia,
   type MediaItem,
@@ -558,8 +558,7 @@ function AudioRow({ item, onAdd, onDelete }: { item: MediaItem; onAdd?: (item: M
       return;
     }
     if (!mine) {
-      const token = await authToken();
-      const player = createAudioPlayer({ uri: mediaItemUrl(item.id), headers: token ? { Authorization: `Bearer ${token}` } : undefined });
+      const player = createAudioPlayer(await mediaSource(mediaItemUrl(item.id)));
       player.addListener("playbackStatusUpdate", (status) => {
         setOn(status.playing);
         if (status.didJustFinish) {

@@ -1,0 +1,594 @@
+{
+ "options": [
+  {
+   "case": {
+    "dest": "/data/jobs/abc",
+    "language": "id",
+    "cookies": null
+   },
+   "args": [
+    "--output",
+    "/data/jobs/abc/source.%(ext)s",
+    "--write-auto-subs",
+    "--sub-format",
+    "json3",
+    "--sub-langs",
+    "id\\-orig,id",
+    "--no-playlist",
+    "--format",
+    "bv*[height<=1080]+ba/b[height<=1080]",
+    "--format-sort",
+    "res:1080,vcodec:h264,acodec:m4a",
+    "--merge-output-format",
+    "mp4",
+    "--no-abort-on-error",
+    "--no-quiet",
+    "--no-simulate",
+    "--newline",
+    "--progress-delta",
+    "0.5",
+    "--print",
+    "before_dl:ytdlp-format %(.{format_id,ext,protocol,acodec,vcodec,filesize,filesize_approx})j",
+    "--print",
+    "before_dl:ytdlp-formats %(requested_formats.:.{format_id,ext,protocol,acodec,vcodec,filesize,filesize_approx})j",
+    "--progress-template",
+    "download:ytdlp-progress %(progress.{status,downloaded_bytes,total_bytes,total_bytes_estimate,filename,eta})j",
+    "--"
+   ],
+   "backend": {
+    "format": "bv*[height<=1080]+ba/b[height<=1080]",
+    "format_sort": [
+     "res:1080",
+     "vcodec:h264",
+     "acodec:m4a"
+    ],
+    "merge_output_format": "mp4",
+    "writeautomaticsub": true,
+    "subtitlesformat": "json3",
+    "subtitleslangs": [
+     "id\\-orig",
+     "id"
+    ],
+    "noplaylist": true,
+    "cookiefile": null
+   },
+   "backend_outtmpl": "/data/jobs/abc/source.%(ext)s",
+   "backend_postprocessors": [
+    {
+     "key": "FFmpegVideoRemuxer",
+     "preferedformat": "mp4"
+    }
+   ],
+   "phone": {
+    "format": "bv*[height<=1080]+ba/b[height<=1080]",
+    "format_sort": [
+     "res:1080",
+     "vcodec:h264",
+     "acodec:m4a"
+    ],
+    "merge_output_format": "mp4",
+    "writeautomaticsub": true,
+    "subtitlesformat": "json3",
+    "subtitleslangs": [
+     "id\\-orig",
+     "id"
+    ],
+    "noplaylist": true,
+    "cookiefile": null
+   },
+   "phone_outtmpl": "/data/jobs/abc/source.%(ext)s",
+   "phone_own": {
+    "ignoreerrors": "only_download",
+    "quiet": false,
+    "noprogress": false,
+    "simulate": false,
+    "progress_delta": 0.5,
+    "progress_template": {
+     "download": "ytdlp-progress %(progress.{status,downloaded_bytes,total_bytes,total_bytes_estimate,filename,eta})j"
+    },
+    "forceprint": {
+     "before_dl": [
+      "ytdlp-format %(.{format_id,ext,protocol,acodec,vcodec,filesize,filesize_approx})j",
+      "ytdlp-formats %(requested_formats.:.{format_id,ext,protocol,acodec,vcodec,filesize,filesize_approx})j"
+     ]
+    }
+   },
+   "urls": null
+  },
+  {
+   "case": {
+    "dest": "/data/jobs/with space",
+    "language": "pt-BR",
+    "cookies": "/data/youtube/cookies.txt"
+   },
+   "args": [
+    "--output",
+    "/data/jobs/with space/source.%(ext)s",
+    "--write-auto-subs",
+    "--sub-format",
+    "json3",
+    "--sub-langs",
+    "pt\\-BR\\-orig,pt\\-BR",
+    "--no-playlist",
+    "--cookies",
+    "/data/youtube/cookies.txt",
+    "--format",
+    "bv*[height<=1080]+ba/b[height<=1080]",
+    "--format-sort",
+    "res:1080,vcodec:h264,acodec:m4a",
+    "--merge-output-format",
+    "mp4",
+    "--no-abort-on-error",
+    "--no-quiet",
+    "--no-simulate",
+    "--newline",
+    "--progress-delta",
+    "0.5",
+    "--print",
+    "before_dl:ytdlp-format %(.{format_id,ext,protocol,acodec,vcodec,filesize,filesize_approx})j",
+    "--print",
+    "before_dl:ytdlp-formats %(requested_formats.:.{format_id,ext,protocol,acodec,vcodec,filesize,filesize_approx})j",
+    "--progress-template",
+    "download:ytdlp-progress %(progress.{status,downloaded_bytes,total_bytes,total_bytes_estimate,filename,eta})j",
+    "--"
+   ],
+   "backend": {
+    "format": "bv*[height<=1080]+ba/b[height<=1080]",
+    "format_sort": [
+     "res:1080",
+     "vcodec:h264",
+     "acodec:m4a"
+    ],
+    "merge_output_format": "mp4",
+    "writeautomaticsub": true,
+    "subtitlesformat": "json3",
+    "subtitleslangs": [
+     "pt\\-BR\\-orig",
+     "pt\\-BR"
+    ],
+    "noplaylist": true,
+    "cookiefile": "/data/youtube/cookies.txt"
+   },
+   "backend_outtmpl": "/data/jobs/with space/source.%(ext)s",
+   "backend_postprocessors": [
+    {
+     "key": "FFmpegVideoRemuxer",
+     "preferedformat": "mp4"
+    }
+   ],
+   "phone": {
+    "format": "bv*[height<=1080]+ba/b[height<=1080]",
+    "format_sort": [
+     "res:1080",
+     "vcodec:h264",
+     "acodec:m4a"
+    ],
+    "merge_output_format": "mp4",
+    "writeautomaticsub": true,
+    "subtitlesformat": "json3",
+    "subtitleslangs": [
+     "pt\\-BR\\-orig",
+     "pt\\-BR"
+    ],
+    "noplaylist": true,
+    "cookiefile": "/data/youtube/cookies.txt"
+   },
+   "phone_outtmpl": "/data/jobs/with space/source.%(ext)s",
+   "phone_own": {
+    "ignoreerrors": "only_download",
+    "quiet": false,
+    "noprogress": false,
+    "simulate": false,
+    "progress_delta": 0.5,
+    "progress_template": {
+     "download": "ytdlp-progress %(progress.{status,downloaded_bytes,total_bytes,total_bytes_estimate,filename,eta})j"
+    },
+    "forceprint": {
+     "before_dl": [
+      "ytdlp-format %(.{format_id,ext,protocol,acodec,vcodec,filesize,filesize_approx})j",
+      "ytdlp-formats %(requested_formats.:.{format_id,ext,protocol,acodec,vcodec,filesize,filesize_approx})j"
+     ]
+    }
+   },
+   "urls": null
+  },
+  {
+   "case": {
+    "dest": "/data/jobs/x",
+    "language": "en",
+    "cookies": "/data/youtube/cookies.txt"
+   },
+   "args": [
+    "--output",
+    "/data/jobs/x/source.%(ext)s",
+    "--write-auto-subs",
+    "--sub-format",
+    "json3",
+    "--sub-langs",
+    "en\\-orig,en",
+    "--no-playlist",
+    "--cookies",
+    "/data/youtube/cookies.txt",
+    "--format",
+    "bv*[height<=1080]+ba/b[height<=1080]",
+    "--format-sort",
+    "res:1080,vcodec:h264,acodec:m4a",
+    "--merge-output-format",
+    "mp4",
+    "--no-abort-on-error",
+    "--no-quiet",
+    "--no-simulate",
+    "--newline",
+    "--progress-delta",
+    "0.5",
+    "--print",
+    "before_dl:ytdlp-format %(.{format_id,ext,protocol,acodec,vcodec,filesize,filesize_approx})j",
+    "--print",
+    "before_dl:ytdlp-formats %(requested_formats.:.{format_id,ext,protocol,acodec,vcodec,filesize,filesize_approx})j",
+    "--progress-template",
+    "download:ytdlp-progress %(progress.{status,downloaded_bytes,total_bytes,total_bytes_estimate,filename,eta})j",
+    "--"
+   ],
+   "backend": {
+    "format": "bv*[height<=1080]+ba/b[height<=1080]",
+    "format_sort": [
+     "res:1080",
+     "vcodec:h264",
+     "acodec:m4a"
+    ],
+    "merge_output_format": "mp4",
+    "writeautomaticsub": true,
+    "subtitlesformat": "json3",
+    "subtitleslangs": [
+     "en\\-orig",
+     "en"
+    ],
+    "noplaylist": true,
+    "cookiefile": "/data/youtube/cookies.txt"
+   },
+   "backend_outtmpl": "/data/jobs/x/source.%(ext)s",
+   "backend_postprocessors": [
+    {
+     "key": "FFmpegVideoRemuxer",
+     "preferedformat": "mp4"
+    }
+   ],
+   "phone": {
+    "format": "bv*[height<=1080]+ba/b[height<=1080]",
+    "format_sort": [
+     "res:1080",
+     "vcodec:h264",
+     "acodec:m4a"
+    ],
+    "merge_output_format": "mp4",
+    "writeautomaticsub": true,
+    "subtitlesformat": "json3",
+    "subtitleslangs": [
+     "en\\-orig",
+     "en"
+    ],
+    "noplaylist": true,
+    "cookiefile": "/data/youtube/cookies.txt"
+   },
+   "phone_outtmpl": "/data/jobs/x/source.%(ext)s",
+   "phone_own": {
+    "ignoreerrors": "only_download",
+    "quiet": false,
+    "noprogress": false,
+    "simulate": false,
+    "progress_delta": 0.5,
+    "progress_template": {
+     "download": "ytdlp-progress %(progress.{status,downloaded_bytes,total_bytes,total_bytes_estimate,filename,eta})j"
+    },
+    "forceprint": {
+     "before_dl": [
+      "ytdlp-format %(.{format_id,ext,protocol,acodec,vcodec,filesize,filesize_approx})j",
+      "ytdlp-formats %(requested_formats.:.{format_id,ext,protocol,acodec,vcodec,filesize,filesize_approx})j"
+     ]
+    }
+   },
+   "urls": null
+  }
+ ],
+ "printed": {
+  "merge": [
+   "ytdlp-format {\"format_id\": \"137+140\", \"ext\": \"mp4\", \"protocol\": \"https+https\", \"acodec\": \"mp4a.40.2\", \"vcodec\": \"avc1.640028\"}",
+   "ytdlp-formats [{\"format_id\": \"137\", \"ext\": \"mp4\", \"protocol\": \"https\", \"acodec\": \"none\", \"vcodec\": \"avc1.640028\", \"filesize\": 80000000}, {\"format_id\": \"140\", \"ext\": \"m4a\", \"protocol\": \"https\", \"acodec\": \"mp4a.40.2\", \"vcodec\": \"none\", \"filesize_approx\": 9000000.5}]"
+  ],
+  "single": [
+   "ytdlp-format {\"format_id\": \"18\", \"ext\": \"mp4\", \"protocol\": \"https\", \"acodec\": \"mp4a.40.2\", \"vcodec\": \"avc1\", \"filesize\": 5000}",
+   "ytdlp-formats []"
+  ],
+  "single_webm_no_size": [
+   "ytdlp-format {\"format_id\": \"43\", \"ext\": \"webm\", \"protocol\": \"m3u8_native\", \"acodec\": \"opus\", \"vcodec\": \"vp9\"}",
+   "ytdlp-formats []"
+  ]
+ },
+ "progress_lines": [
+  "ytdlp-progress {\"status\": \"downloading\", \"downloaded_bytes\": 100, \"total_bytes\": 400, \"filename\": \"/j/source.id-orig.json3\", \"eta\": 3}",
+  "ytdlp-progress {\"status\": \"downloading\", \"downloaded_bytes\": 0, \"total_bytes\": 80000000, \"filename\": \"/j/source.f137.mp4\"}",
+  "ytdlp-progress {\"status\": \"downloading\", \"downloaded_bytes\": 40000000, \"total_bytes\": 80000000, \"filename\": \"/j/source.f137.mp4\", \"eta\": 20}",
+  "ytdlp-progress {\"status\": \"finished\", \"downloaded_bytes\": 80000000, \"total_bytes\": 80000000, \"filename\": \"/j/source.f137.mp4\"}",
+  "ytdlp-progress {\"status\": \"downloading\", \"downloaded_bytes\": 1000000, \"total_bytes_estimate\": 9500000.7, \"filename\": \"/j/source.f140.m4a\", \"eta\": 1}",
+  "ytdlp-progress {\"status\": \"error\", \"filename\": \"/j/source.f140.m4a\"}",
+  "ytdlp-progress {\"status\": \"finished\", \"total_bytes\": 9600000, \"filename\": \"/j/source.f140.m4a\"}"
+ ],
+ "statuses": [
+  {
+   "status": "downloading",
+   "downloaded_bytes": 100,
+   "total_bytes": 400,
+   "filename": "/j/source.id-orig.json3",
+   "eta": 3
+  },
+  {
+   "status": "downloading",
+   "downloaded_bytes": 0,
+   "total_bytes": 80000000,
+   "filename": "/j/source.f137.mp4",
+   "eta": null
+  },
+  {
+   "status": "downloading",
+   "downloaded_bytes": 40000000,
+   "total_bytes": 80000000,
+   "filename": "/j/source.f137.mp4",
+   "eta": 20,
+   "speed": 1000000.0
+  },
+  {
+   "status": "finished",
+   "downloaded_bytes": 80000000,
+   "total_bytes": 80000000,
+   "filename": "/j/source.f137.mp4"
+  },
+  {
+   "status": "downloading",
+   "downloaded_bytes": 1000000,
+   "total_bytes_estimate": 9500000.7,
+   "filename": "/j/source.f140.m4a",
+   "eta": 1
+  },
+  {
+   "status": "error",
+   "filename": "/j/source.f140.m4a"
+  },
+  {
+   "status": "finished",
+   "total_bytes": 9600000,
+   "filename": "/j/source.f140.m4a"
+  }
+ ],
+ "progress_runs": [
+  {
+   "name": "merge",
+   "before": [],
+   "reports": [
+    0.0,
+    0.4494381997222573,
+    0.8988763994445146,
+    0.9050279258824632,
+    1.0
+   ]
+  },
+  {
+   "name": "single",
+   "before": [],
+   "reports": [
+    0.0,
+    0.5,
+    1.0,
+    0.9050279258824632,
+    1.0
+   ]
+  },
+  {
+   "name": "unknown_sizes",
+   "before": [],
+   "reports": [
+    0.0,
+    0.5,
+    1.0,
+    0.9050279258824632,
+    1.0
+   ]
+  }
+ ],
+ "commands": {
+  "merge_video_audio": {
+   "formats": [
+    {
+     "format_id": "137",
+     "ext": "mp4",
+     "protocol": "https",
+     "acodec": "none",
+     "vcodec": "avc1"
+    },
+    {
+     "format_id": "140",
+     "ext": "m4a",
+     "protocol": "https",
+     "acodec": "mp4a.40.2",
+     "vcodec": "none"
+    }
+   ],
+   "args": [
+    "-y",
+    "-loglevel",
+    "repeat+info",
+    "-i",
+    "file:/j/source.f137.mp4",
+    "-i",
+    "file:/j/source.f140.m4a",
+    "-c",
+    "copy",
+    "-map",
+    "0:v:0",
+    "-map",
+    "1:a:0",
+    "-movflags",
+    "+faststart",
+    "file:/j/source.temp.mp4"
+   ]
+  },
+  "merge_muxed_hls_and_audio": {
+   "formats": [
+    {
+     "format_id": "96",
+     "ext": "mp4",
+     "protocol": "m3u8_native",
+     "acodec": "mp4a.40.2",
+     "vcodec": "avc1"
+    },
+    {
+     "format_id": "234",
+     "ext": "mp4",
+     "protocol": "m3u8_native",
+     "acodec": "mp4a.40.2",
+     "vcodec": "none"
+    }
+   ],
+   "args": [
+    "-y",
+    "-loglevel",
+    "repeat+info",
+    "-i",
+    "file:/j/source.f96.mp4",
+    "-i",
+    "file:/j/source.f234.mp4",
+    "-c",
+    "copy",
+    "-map",
+    "0:a:0",
+    "-bsf:a:0",
+    "aac_adtstoasc",
+    "-map",
+    "0:v:0",
+    "-map",
+    "1:a:0",
+    "-bsf:a:1",
+    "aac_adtstoasc",
+    "-movflags",
+    "+faststart",
+    "file:/j/source.temp.mp4"
+   ]
+  },
+  "remux_webm": {
+   "args": [
+    "-y",
+    "-loglevel",
+    "repeat+info",
+    "-i",
+    "file:/j/source.webm",
+    "-map",
+    "0",
+    "-dn",
+    "-ignore_unknown",
+    "-c",
+    "copy",
+    "-movflags",
+    "+faststart",
+    "file:/j/source.mp4"
+   ]
+  },
+  "fixup_m3u8_aac": {
+   "args": [
+    "-y",
+    "-loglevel",
+    "repeat+info",
+    "-i",
+    "file:/j/source.mp4",
+    "-map",
+    "0",
+    "-dn",
+    "-ignore_unknown",
+    "-c",
+    "copy",
+    "-f",
+    "mp4",
+    "-bsf:a",
+    "aac_adtstoasc",
+    "-movflags",
+    "+faststart",
+    "file:/j/source.temp.mp4"
+   ]
+  },
+  "fixup_m3u8_opus": {
+   "args": [
+    "-y",
+    "-loglevel",
+    "repeat+info",
+    "-i",
+    "file:/j/source.mp4",
+    "-map",
+    "0",
+    "-dn",
+    "-ignore_unknown",
+    "-c",
+    "copy",
+    "-f",
+    "mp4",
+    "-movflags",
+    "+faststart",
+    "file:/j/source.temp.mp4"
+   ]
+  }
+ },
+ "tracks": {
+  "": null,
+  "source.id.json3": "source.id.json3",
+  "source.id-orig.json3,source.id.json3": "source.id-orig.json3",
+  "source.en.json3": null
+ },
+ "json3": "{\"events\": [{\"tStartMs\": 0, \"dDurationMs\": 4000, \"segs\": [{\"utf8\": \"Halo\"}, {\"utf8\": \" semua\", \"tOffsetMs\": 600}]}, {\"tStartMs\": 1000, \"segs\": [{\"utf8\": \"\\n\"}]}, {\"tStartMs\": 4200, \"segs\": [{\"utf8\": \"\\u001cini\"}, {\"utf8\": \" \\u00a0\", \"tOffsetMs\": 100}, {\"utf8\": \"lanjut \", \"tOffsetMs\": 900}]}, {\"tStartMs\": 6000, \"dDurationMs\": 500, \"segs\": [{\"utf8\": \"akhir\"}]}, {\"tStartMs\": 9000, \"dDurationMs\": 1, \"segs\": []}, {\"tStartMs\": 9500}]}",
+ "transcript": {
+  "language": "id",
+  "source": "youtube",
+  "words": [
+   {
+    "text": "Halo",
+    "start": 0.0,
+    "end": 0.6
+   },
+   {
+    "text": "semua",
+    "start": 0.6,
+    "end": 4.0
+   },
+   {
+    "text": "ini",
+    "start": 4.2,
+    "end": 5.1
+   },
+   {
+    "text": "lanjut",
+    "start": 5.1,
+    "end": 6.0
+   },
+   {
+    "text": "akhir",
+    "start": 6.0,
+    "end": 6.5
+   }
+  ],
+  "segments": [
+   {
+    "text": "Halo semua",
+    "start": 0.0,
+    "end": 4.0
+   },
+   {
+    "text": "ini lanjut",
+    "start": 4.2,
+    "end": 6.0
+   },
+   {
+    "text": "akhir",
+    "start": 6.0,
+    "end": 6.5
+   }
+  ]
+ },
+ "download_hint": "If YouTube changed something, updating the downloader may fix it: run `make update-ytdlp`, then retry.",
+ "yt_dlp_version": "2026.08.19"
+}

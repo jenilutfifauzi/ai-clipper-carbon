@@ -1,0 +1,18 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- The foreground service that keeps long work (downloads, transcribing, analyzing, rendering,
+       narration, mattes) running with the screen off or the app in the background. Its type is
+       mediaProcessing on Android 15+ and dataSync on Android 10–14 (mediaProcessing doesn't exist
+       before API 35); WorkService passes the one its Android has to startForeground. -->
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+  <application>
+    <service
+      android:name="expo.modules.workservice.WorkService"
+      android:exported="false"
+      android:foregroundServiceType="dataSync|mediaProcessing" />
+  </application>
+</manifest>

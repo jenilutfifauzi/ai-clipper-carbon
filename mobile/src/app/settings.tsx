@@ -1,10 +1,11 @@
 import * as DocumentPicker from "expo-document-picker";
 import { router } from "expo-router";
-import { AlertTriangle, Check, Clapperboard, KeyRound, Link2, Trash2, Upload } from "lucide-react-native";
+import { AlertTriangle, Check, Clapperboard, KeyRound, Link2, RefreshCw, Trash2, Upload } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 
-import { api, type AppSettings, type SettingsProvider } from "@/shared/api";
+import { usesServer } from "@/lib/config";
+import { api, type AppSettings, type SettingsProvider, type VoiceSettingsUpdate, type YtDlpInfo } from "@/shared/api";
 import { Button, Field, glass, Label, Select, T } from "@/ui/components";
 import { Page } from "@/ui/Shell";
 import { RADIUS, useTokens } from "@/ui/theme";
@@ -15,7 +16,8 @@ const PROVIDERS: { value: SettingsProvider; label: string }[] = [
 ];
 
 // Pengaturan (SettingsPage.tsx): the AI provider and model, and the YouTube cookies. On the phone it
-// also opens the on-device Local Render, which the web doesn't have.
+// also opens the on-device Local Render, which the web doesn't have. Without a server (the local
+// backend) there is no account: what is kept is kept on this phone.
 export default function SettingsScreen() {
   const t = useTokens();
   const [settings, setSettings] = useState<AppSettings | null>(null);
@@ -28,9 +30,17 @@ export default function SettingsScreen() {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [removingCookies, setRemovingCookies] = useState(false);
+  const [savingWhisper, setSavingWhisper] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [modelFocused, setModelFocused] = useState(false);
+  const [ttsBaseUrl, setTtsBaseUrl] = useState("");
+  const [ttsModel, setTtsModel] = useState("");
+  const [ttsKey, setTtsKey] = useState("");
+  const [elevenlabsKey, setElevenlabsKey] = useState("");
+  const [savingVoices, setSavingVoices] = useState(false);
+  const [ytDlp, setYtDlp] = useState<YtDlpInfo | null>(null);
+  const [updatingYtDlp, setUpdatingYtDlp] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -43,6 +53,8 @@ export default function SettingsScreen() {
         setModel(current.model);
         setBaseUrl(current.base_url ?? "https://api.deepseek.com");
         setThinking(current.thinking);
+        setTtsBaseUrl(current.voices?.tts_base_url ?? "");
+        setTtsModel(current.voices?.tts_model ?? "");
       })
       .catch((reason: unknown) => {
         if (active) setError(reason instanceof Error ? reason.message : "Pengaturan gagal dimuat.");
@@ -50,6 +62,21 @@ export default function SettingsScreen() {
       .finally(() => {
         if (active) setLoading(false);
       });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // The phone's own yt-dlp, which downloads YouTube links without a server.
+  useEffect(() => {
+    if (usesServer) return;
+    let active = true;
+    api
+      .getYtDlp()
+      .then((info) => {
+        if (active) setYtDlp(info);
+      })
+      .catch(() => undefined);
     return () => {
       active = false;
     };
@@ -81,6 +108,49 @@ export default function SettingsScreen() {
     }
   }
 
+  async function chooseWhisperModel(id: string) {
+    setSavingWhisper(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const updated = await api.saveWhisperModel(id);
+      setSettings(updated);
+      const chosen = updated.whisper_models?.find((model) => model.id === id);
+      setNotice(chosen?.downloaded ? "Model Whisper diganti." : "Model Whisper diganti. Model ini diunduh saat transkripsi berikutnya.");
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Model Whisper gagal diganti.");
+    } finally {
+      setSavingWhisper(false);
+    }
+  }
+
+  async function saveVoices(change: Partial<VoiceSettingsUpdate> = {}) {
+    if (ttsBaseUrl.trim() && !/^https?:\/\/\S+$/i.test(ttsBaseUrl.trim())) {
+      setError("Masukkan Base URL layanan suara yang valid.");
+      return;
+    }
+    setSavingVoices(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const updated = await api.saveVoiceSettings({
+        tts_base_url: ttsBaseUrl.trim() || null,
+        tts_model: ttsModel.trim() || null,
+        ...(ttsKey.trim() ? { tts_api_key: ttsKey.trim() } : {}),
+        ...(elevenlabsKey.trim() ? { elevenlabs_api_key: elevenlabsKey.trim() } : {}),
+        ...change,
+      });
+      setSettings(updated);
+      setTtsKey("");
+      setElevenlabsKey("");
+      setNotice("Pengaturan suara narasi tersimpan.");
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Pengaturan suara narasi gagal disimpan.");
+    } finally {
+      setSavingVoices(false);
+    }
+  }
+
   async function uploadCookies() {
     const picked = await DocumentPicker.getDocumentAsync({ type: ["text/plain"], copyToCacheDirectory: true });
     if (picked.canceled) return;
@@ -95,6 +165,21 @@ export default function SettingsScreen() {
       setError(reason instanceof Error ? reason.message : "File cookies gagal diunggah.");
     } finally {
       setUploading(false);
+    }
+  }
+
+  async function updateYtDlp() {
+    setUpdatingYtDlp(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const updated = await api.updateYtDlp();
+      setYtDlp(updated);
+      setNotice(updated.status === "DONE" ? `yt-dlp diperbarui ke ${updated.version ?? "versi terbaru"}.` : "yt-dlp sudah versi terbaru.");
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "yt-dlp gagal diperbarui.");
+    } finally {
+      setUpdatingYtDlp(false);
     }
   }
 
@@ -131,15 +216,17 @@ export default function SettingsScreen() {
         </T>
       </View>
 
-      <View
-        accessibilityRole="text"
-        style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, borderRadius: RADIUS.panel, borderWidth: 1, borderColor: t.waiting + "66", backgroundColor: t.waitingSurface, padding: 16 }}
-      >
-        <AlertTriangle size={18} color={t.waiting} style={{ marginTop: 2 }} />
-        <T size="sm" style={{ flex: 1 }}>
-          Pengaturan ini hanya berlaku untuk akunmu. API key dan cookies disimpan di server pada workspace akun yang terpisah; jangan bagikan sesi akunmu.
-        </T>
-      </View>
+      {usesServer ? (
+        <View
+          accessibilityRole="text"
+          style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, borderRadius: RADIUS.panel, borderWidth: 1, borderColor: t.waiting + "66", backgroundColor: t.waitingSurface, padding: 16 }}
+        >
+          <AlertTriangle size={18} color={t.waiting} style={{ marginTop: 2 }} />
+          <T size="sm" style={{ flex: 1 }}>
+            Pengaturan ini hanya berlaku untuk akunmu. API key dan cookies disimpan di server pada workspace akun yang terpisah; jangan bagikan sesi akunmu.
+          </T>
+        </View>
+      ) : null}
 
       <View style={section}>
         <View>
@@ -272,6 +359,96 @@ export default function SettingsScreen() {
         )}
       </View>
 
+      {settings?.whisper_models && settings.whisper_model ? (
+        <View style={section}>
+          <View>
+            <T weight="600" role="header">
+              Transkripsi di HP
+            </T>
+            <T size="sm" tone="muted" style={{ marginTop: 4 }}>
+              Whisper mengubah suara video menjadi teks langsung di HP, tanpa internet. Model diunduh sekali, saat transkripsi pertama.
+            </T>
+          </View>
+          <Select
+            label="Model Whisper"
+            value={settings.whisper_model}
+            disabled={savingWhisper}
+            options={settings.whisper_models.map((model) => ({
+              value: model.id,
+              label: `${model.label} · ${Math.round(model.size_bytes / 1e6)} MB${model.downloaded ? " · sudah diunduh" : ""}`,
+            }))}
+            onChange={(id) => void chooseWhisperModel(id)}
+          />
+          <T size="xs" tone="muted">
+            Model lebih besar lebih akurat tetapi lebih lambat dan butuh lebih banyak memori. Small cukup untuk bahasa Indonesia.
+          </T>
+        </View>
+      ) : null}
+
+      {settings?.voices ? (
+        <View style={section}>
+          <View>
+            <T weight="600" role="header">
+              Suara narasi
+            </T>
+            <T size="sm" tone="muted" style={{ marginTop: 4 }}>
+              Kokoro membaca narasi bahasa Inggris langsung di HP (unduh di tab Narasi). Gemini TTS memakai API key Gemini di atas. Layanan lain bisa ditambahkan di sini.
+            </T>
+          </View>
+          <View style={{ gap: 4 }}>
+            <Label>Base URL layanan suara (kompatibel OpenAI)</Label>
+            <Field
+              accessibilityLabel="Base URL layanan suara"
+              keyboardType="url"
+              autoCapitalize="none"
+              autoCorrect={false}
+              spellCheck={false}
+              value={ttsBaseUrl}
+              onChangeText={setTtsBaseUrl}
+              placeholder="https://api.openai.com/v1"
+              style={{ borderRadius: 10, paddingHorizontal: 12 }}
+            />
+          </View>
+          <View style={{ gap: 4 }}>
+            <Label>Model suara</Label>
+            <Field
+              accessibilityLabel="Model suara"
+              autoComplete="off"
+              autoCapitalize="none"
+              autoCorrect={false}
+              spellCheck={false}
+              maxLength={160}
+              value={ttsModel}
+              onChangeText={setTtsModel}
+              placeholder="gpt-4o-mini-tts"
+              style={{ borderRadius: 10, paddingHorizontal: 12 }}
+            />
+          </View>
+          <KeyField
+            label="API key layanan suara"
+            stored={settings.voices.tts_api_key_configured}
+            value={ttsKey}
+            onChange={setTtsKey}
+            disabled={savingVoices}
+            onRemove={() => void saveVoices({ remove_tts_api_key: true })}
+          />
+          <KeyField
+            label="API key ElevenLabs"
+            stored={settings.voices.elevenlabs_api_key_configured}
+            value={elevenlabsKey}
+            onChange={setElevenlabsKey}
+            disabled={savingVoices}
+            onRemove={() => void saveVoices({ remove_elevenlabs_api_key: true })}
+          />
+          <T size="xs" tone="muted">
+            Layanan kompatibel OpenAI aktif bila Base URL, model, dan API key-nya terisi. Key disimpan di HP ini saja dan tidak pernah ditampilkan kembali.
+          </T>
+          <Button disabled={savingVoices} onPress={() => void saveVoices()} style={{ alignSelf: "flex-start" }}>
+            {savingVoices ? "Menyimpan…" : "Simpan pengaturan suara"}
+          </Button>
+        </View>
+      ) : null}
+
       <View style={section}>
         <View>
           <T weight="600" role="header">
@@ -306,9 +483,31 @@ export default function SettingsScreen() {
         <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 6 }}>
           <Link2 size={13} color={t.muted} style={{ marginTop: 2 }} />
           <T size="xs" tone="muted" style={{ flex: 1 }}>
-            Cookies disimpan di server aplikasi dengan izin akses terbatas, tidak ditampilkan kembali, dan digunakan hanya untuk unduhan YouTube berikutnya.
+            {usesServer
+              ? "Cookies disimpan di server aplikasi dengan izin akses terbatas, tidak ditampilkan kembali, dan digunakan hanya untuk unduhan YouTube berikutnya."
+              : "Cookies disimpan di HP ini saja, tidak ditampilkan kembali, dan digunakan hanya untuk unduhan YouTube berikutnya."}
           </T>
         </View>
+        {usesServer ? null : (
+          <View style={{ gap: 8 }}>
+            <T size="sm" tone="muted">
+              {ytDlp === null ? "yt-dlp: memeriksa versi…" : ytDlp.available ? `yt-dlp ${ytDlp.version}` : `yt-dlp tidak tersedia: ${ytDlp.reason}`}
+            </T>
+            <Button
+              size="sm"
+              disabled={updatingYtDlp || !ytDlp?.available}
+              onPress={() => void updateYtDlp()}
+              leading={RefreshCw}
+              style={{ alignSelf: "flex-start" }}
+              accessibilityLabel="Perbarui yt-dlp"
+            >
+              {updatingYtDlp ? "Memperbarui…" : "Perbarui yt-dlp"}
+            </Button>
+            <T size="xs" tone="muted">
+              Jika unduhan YouTube gagal karena YouTube berubah, perbarui yt-dlp ke rilis terbaru, lalu coba lagi.
+            </T>
+          </View>
+        )}
       </View>
 
       <View style={section}>
@@ -338,5 +537,51 @@ export default function SettingsScreen() {
         </View>
       ) : null}
     </Page>
+  );
+}
+
+// An API key's field: a stored key is never shown, only said to be kept, and can be removed.
+function KeyField({
+  label,
+  stored,
+  value,
+  onChange,
+  disabled,
+  onRemove,
+}: {
+  label: string;
+  stored: boolean;
+  value: string;
+  onChange: (value: string) => void;
+  disabled: boolean;
+  onRemove: () => void;
+}) {
+  const t = useTokens();
+  return (
+    <View style={{ gap: 4 }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+        <KeyRound size={14} color={t.text} />
+        <Label>
+          {label} {stored ? "(sudah tersimpan)" : ""}
+        </Label>
+      </View>
+      <Field
+        accessibilityLabel={label}
+        secureTextEntry
+        autoComplete="off"
+        autoCapitalize="none"
+        autoCorrect={false}
+        spellCheck={false}
+        value={value}
+        onChangeText={onChange}
+        placeholder={stored ? "Kosongkan untuk mempertahankan key saat ini" : "Tempel API key"}
+        style={{ borderRadius: 10, paddingHorizontal: 12 }}
+      />
+      {stored ? (
+        <Button variant="danger" size="sm" disabled={disabled} onPress={onRemove} leading={Trash2} style={{ alignSelf: "flex-start" }}>
+          Hapus key
+        </Button>
+      ) : null}
+    </View>
   );
 }

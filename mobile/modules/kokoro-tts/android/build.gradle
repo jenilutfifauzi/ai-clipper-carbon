@@ -1,0 +1,91 @@
+import java.security.MessageDigest
+
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.kokorotts'
+version = '0.1.0'
+
+// Kokoro (backend/app/kokoro.py) reads with sherpa-onnx 1.13.8, the backend's release. Its native
+// library comes from that release's sherpa-onnx-static-link-onnxruntime-1.13.8.aar on GitHub (sherpa-onnx
+// publishes no Maven artifact of it; JitPack's com.github.k2-fsa:sherpa-onnx is the other AAR, which ships
+// its own libonnxruntime.so). This one links onnxruntime statically into libsherpa-onnx-jni.so for
+// arm64-v8a, armeabi-v7a and x86_64 (the ABIs the app is built for), exports none of onnxruntime's
+// symbols and ships no libonnxruntime.so for them, so it sits beside com.microsoft.onnxruntime's
+// libonnxruntime.so (modules/vision) without a clash. Its x86 build links onnxruntime dynamically and
+// is left out. Only the .so files are taken from the AAR; the Kotlin API they bind to is vendored
+// (src/main/java/com/k2fsa/sherpa/onnx/Tts.kt, the release's own file), not the AAR's classes.jar,
+// which would make a local .aar dependency (refused when a library's AAR is assembled).
+//
+// The AAR is fetched once, checked against its SHA-256, into Gradle's user home (so a `clean` keeps it),
+// when this project is configured.
+def sherpaVersion = '1.13.8'
+def sherpaAar = "sherpa-onnx-static-link-onnxruntime-${sherpaVersion}.aar"
+def sherpaUrl = "https://github.com/k2-fsa/sherpa-onnx/releases/download/v${sherpaVersion}/${sherpaAar}"
+def sherpaSha256 = 'b22c3fc1b6a45666d28892bb2f7694beeb77a8362d7ebd77c1a5431ec9435471'
+def sherpaAbis = ['arm64-v8a', 'armeabi-v7a', 'x86_64']
+def sherpaDir = new File(gradle.gradleUserHomeDir, "caches/ai-clipper/sherpa-onnx-${sherpaVersion}")
+def sherpaJniLibs = new File(sherpaDir, 'jniLibs')
+
+def sha256Of = { File file ->
+  def digest = MessageDigest.getInstance('SHA-256')
+  file.withInputStream { input ->
+    byte[] buffer = new byte[1 << 16]
+    int read
+    while ((read = input.read(buffer)) != -1) digest.update(buffer, 0, read)
+  }
+  digest.digest().encodeHex().toString()
+}
+
+def sherpaReady = sherpaAbis.every { new File(sherpaJniLibs, "${it}/libsherpa-onnx-jni.so").isFile() }
+if (!sherpaReady) {
+  sherpaDir.mkdirs()
+  def aar = new File(sherpaDir, sherpaAar)
+  if (!aar.isFile() || sha256Of(aar) != sherpaSha256) {
+    def part = new File(sherpaDir, "${sherpaAar}.part")
+    logger.lifecycle("kokoro-tts: downloading ${sherpaUrl}")
+    URI.create(sherpaUrl).toURL().withInputStream { input -> part.withOutputStream { output -> output << input } }
+    def got = sha256Of(part)
+    if (got != sherpaSha256) {
+      part.delete()
+      throw new GradleException("kokoro-tts: ${sherpaAar} has SHA-256 ${got}, not ${sherpaSha256}")
+    }
+    aar.delete()
+    if (!part.renameTo(aar)) throw new GradleException("kokoro-tts: couldn't move ${part} to ${aar}")
+  }
+  project.delete(sherpaJniLibs)
+  project.copy {
+    from(zipTree(aar)) {
+      include(sherpaAbis.collect { "jni/${it}/*.so" })
+      eachFile { it.path = it.path.substring('jni/'.length()) }
+    }
+    includeEmptyDirs = false
+    into sherpaJniLibs
+  }
+}
+
+dependencies {
+  // Kokoro's model comes as a .tar.bz2 (backend/app/kokoro.py's archive): its bzip2 is read with
+  // commons-compress; the tar is read by TarUnpacker.
+  implementation 'org.apache.commons:commons-compress:1.28.0'
+}
+
+android {
+  namespace "expo.modules.kokorotts"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+    // The JNI reads the vendored API's classes and fields by name: an app built with R8 keeps them.
+    consumerProguardFiles 'proguard-rules.pro'
+  }
+  sourceSets {
+    main {
+      jniLibs.srcDirs += [sherpaJniLibs]
+    }
+  }
+  lintOptions {
+    abortOnError false
+  }
+}

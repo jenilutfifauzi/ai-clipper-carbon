@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -7,7 +6,7 @@ import { Logo, ThemeToggle } from "./Shell";
 import { useTokens } from "./theme";
 
 // Signed out (main.tsx's SignedOutWelcome): the logo, Masuk, and why an account is needed.
-export function SignedOutWelcome({ onSignIn, children }: { onSignIn?: () => void; children?: ReactNode }) {
+export function SignedOutWelcome({ onSignIn }: { onSignIn: () => void }) {
   const t = useTokens();
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
@@ -17,11 +16,9 @@ export function SignedOutWelcome({ onSignIn, children }: { onSignIn?: () => void
           <Logo />
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
             <ThemeToggle />
-            {onSignIn ? (
-              <Button variant="ghost" size="sm" onPress={onSignIn}>
-                Masuk
-              </Button>
-            ) : null}
+            <Button variant="ghost" size="sm" onPress={onSignIn}>
+              Masuk
+            </Button>
           </View>
         </View>
         <View style={{ paddingHorizontal: 16, paddingVertical: 48, gap: 32 }}>
@@ -30,23 +27,18 @@ export function SignedOutWelcome({ onSignIn, children }: { onSignIn?: () => void
               AI Clipper
             </T>
             <T size="3xl" weight="600" role="header" style={{ marginTop: 12, letterSpacing: -0.75 }}>
-              {onSignIn ? "Masuk untuk melanjutkan" : "Login belum dikonfigurasi"}
+              Masuk untuk melanjutkan
             </T>
             <T tone="muted" style={{ marginTop: 16, lineHeight: 28 }}>
-              {onSignIn
-                ? "Autentikasi dikelola oleh Clerk. Minta akses akun kepada administrator aplikasi untuk mulai."
-                : "Build ini dibuat tanpa kunci Clerk dan alamat server, jadi AI Clipper belum tersedia. Render di perangkat tetap berfungsi."}
+              Autentikasi dikelola oleh Clerk. Minta akses akun kepada administrator aplikasi untuk mulai.
             </T>
           </View>
-          {onSignIn ? (
-            <Panel style={{ padding: 24, borderRadius: 16, backgroundColor: t.fill }}>
-              <T weight="600">Data akun</T>
-              <T size="sm" tone="muted" style={{ marginTop: 8, lineHeight: 24 }}>
-                Data baru dipisahkan untuk setiap akun. Data lama belum ditetapkan ke akun mana pun dan tidak akan dipindahkan otomatis.
-              </T>
-            </Panel>
-          ) : null}
-          {children}
+          <Panel style={{ padding: 24, borderRadius: 16, backgroundColor: t.fill }}>
+            <T weight="600">Data akun</T>
+            <T size="sm" tone="muted" style={{ marginTop: 8, lineHeight: 24 }}>
+              Data baru dipisahkan untuk setiap akun. Data lama belum ditetapkan ke akun mana pun dan tidak akan dipindahkan otomatis.
+            </T>
+          </Panel>
         </View>
       </SafeAreaView>
     </View>

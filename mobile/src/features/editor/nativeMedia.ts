@@ -1,7 +1,7 @@
 import { createVideoPlayer, type VideoPlayer, type VideoSource } from "expo-video";
 import { useEffect, useRef, useState } from "react";
 
-import { absoluteUrl, authToken, isOwnUrl } from "@/shared/api";
+import { absoluteUrl, isOwnUrl, mediaSource } from "@/shared/api";
 
 /**
  * The part of an HTMLMediaElement the web's preview modules use (playback.ts's decks, follow.ts,
@@ -213,8 +213,8 @@ const SEEK_SETTLE_MS = 140;
 
 /**
  * A player's source for `url` (a server path or a full URL): absolute, with the owner's token when
- * the server serves it (the browser sends its session cookie; a phone sends the Bearer token). Null
- * until the token is known, and for no URL.
+ * the server serves it (the browser sends its session cookie; a phone sends the Bearer token), or the
+ * local backend's file (mediaSource). Null until it is known, and for no URL.
  */
 export function useMediaSource(url: string | null | undefined): VideoSource {
   const [source, setSource] = useState<VideoSource>(null);
@@ -229,7 +229,10 @@ export function useMediaSource(url: string | null | undefined): VideoSource {
       setSource({ uri, useCaching: false });
       return;
     }
-    void authToken().then((token) => current && setSource({ uri, headers: token ? { Authorization: `Bearer ${token}` } : undefined }));
+    void mediaSource(uri).then(
+      (own) => current && setSource(own),
+      () => current && setSource(null),
+    );
     return () => {
       current = false;
     };

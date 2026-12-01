@@ -1,0 +1,1253 @@
+{
+ "transcript": {
+  "words": [
+   [
+    "Jadi",
+    1.0,
+    1.4
+   ],
+   [
+    "gue",
+    1.5,
+    1.9
+   ],
+   [
+    "pernah",
+    2.0,
+    2.4
+   ],
+   [
+    "rugi",
+    2.5,
+    2.9
+   ],
+   [
+    "lima",
+    3.0,
+    3.4
+   ],
+   [
+    "ratus",
+    3.5,
+    3.9
+   ],
+   [
+    "juta.",
+    4.0,
+    4.4
+   ],
+   [
+    "Serius?",
+    5.4,
+    5.8
+   ],
+   [
+    "Iya",
+    6.8,
+    7.2
+   ],
+   [
+    "beneran,",
+    7.3,
+    7.7
+   ],
+   [
+    "waktu",
+    7.8,
+    8.2
+   ],
+   [
+    "itu",
+    8.3,
+    8.7
+   ],
+   [
+    "umur",
+    8.8,
+    9.2
+   ],
+   [
+    "dua",
+    9.3,
+    9.7
+   ],
+   [
+    "puluh.",
+    9.8,
+    10.2
+   ],
+   [
+    "Terus",
+    11.2,
+    11.6
+   ],
+   [
+    "gue",
+    11.7,
+    12.1
+   ],
+   [
+    "bangkit",
+    12.2,
+    12.6
+   ],
+   [
+    "lagi",
+    12.7,
+    13.1
+   ],
+   [
+    "pelan",
+    13.2,
+    13.6
+   ],
+   [
+    "pelan.",
+    13.7,
+    14.1
+   ]
+  ]
+ },
+ "duration": 20.0,
+ "snaps": [
+  [
+   0,
+   20,
+   [
+    0.65,
+    14.55
+   ]
+  ],
+  [
+   2.2,
+   6.1,
+   [
+    1.9,
+    6.25
+   ]
+  ],
+  [
+   3.45,
+   3.5,
+   null
+  ],
+  [
+   12.6,
+   12.65,
+   null
+  ],
+  [
+   5.0,
+   5.4,
+   null
+  ],
+  [
+   0.5,
+   1.2,
+   [
+    0.65,
+    1.5
+   ]
+  ]
+ ],
+ "rewindows": [
+  [
+   [
+    {
+     "at": 0.0,
+     "value": 1.0,
+     "ease": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "at": 1.0,
+     "value": 2.0,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    },
+    {
+     "at": 3.0,
+     "value": 0.5,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    },
+    {
+     "at": 4.0,
+     "value": 1.5,
+     "ease": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   0,
+   4,
+   [
+    {
+     "at": 0.0,
+     "value": 1.0,
+     "ease": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "at": 1.0,
+     "value": 2.0,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    },
+    {
+     "at": 3.0,
+     "value": 0.5,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    },
+    {
+     "at": 4.0,
+     "value": 1.5,
+     "ease": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    }
+   ]
+  ],
+  [
+   [
+    {
+     "at": 0.0,
+     "value": 1.0,
+     "ease": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "at": 1.0,
+     "value": 2.0,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    },
+    {
+     "at": 3.0,
+     "value": 0.5,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    },
+    {
+     "at": 4.0,
+     "value": 1.5,
+     "ease": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   0.5,
+   3.5,
+   [
+    {
+     "at": 0.0,
+     "value": 1.5,
+     "ease": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "at": 0.5,
+     "value": 2.0,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    },
+    {
+     "at": 2.5,
+     "value": 0.5,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    },
+    {
+     "at": 3.0,
+     "value": 1.0,
+     "ease": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    }
+   ]
+  ],
+  [
+   [
+    {
+     "at": 0.0,
+     "value": 1.0,
+     "ease": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "at": 1.0,
+     "value": 2.0,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    },
+    {
+     "at": 3.0,
+     "value": 0.5,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    },
+    {
+     "at": 4.0,
+     "value": 1.5,
+     "ease": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   -0.3,
+   2.0,
+   [
+    {
+     "at": 0.3,
+     "value": 1.0,
+     "ease": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "at": 1.3,
+     "value": 2.0,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    },
+    {
+     "at": 2.3,
+     "value": 1.25,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    }
+   ]
+  ],
+  [
+   [
+    {
+     "at": 0.0,
+     "value": 1.0,
+     "ease": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "at": 1.0,
+     "value": 2.0,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    },
+    {
+     "at": 3.0,
+     "value": 0.5,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    },
+    {
+     "at": 4.0,
+     "value": 1.5,
+     "ease": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   1.0,
+   3.0,
+   [
+    {
+     "at": 0.0,
+     "value": 2.0,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    },
+    {
+     "at": 2.0,
+     "value": 0.5,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    }
+   ]
+  ],
+  [
+   [
+    {
+     "at": 0.0,
+     "value": 1.0,
+     "ease": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "at": 1.0,
+     "value": 2.0,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    },
+    {
+     "at": 3.0,
+     "value": 0.5,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    },
+    {
+     "at": 4.0,
+     "value": 1.5,
+     "ease": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   0.98,
+   3.02,
+   [
+    {
+     "at": 0.02,
+     "value": 2.0,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    },
+    {
+     "at": 2.02,
+     "value": 0.5,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    }
+   ]
+  ],
+  [
+   [
+    {
+     "at": 0.0,
+     "value": 1.0,
+     "ease": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "at": 1.0,
+     "value": 2.0,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    },
+    {
+     "at": 3.0,
+     "value": 0.5,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    },
+    {
+     "at": 4.0,
+     "value": 1.5,
+     "ease": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   2.0,
+   10.0,
+   [
+    {
+     "at": 0.0,
+     "value": 1.25,
+     "ease": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "at": 1.0,
+     "value": 0.5,
+     "ease": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ]
+    },
+    {
+     "at": 2.0,
+     "value": 1.5,
+     "ease": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    }
+   ]
+  ]
+ ],
+ "candidate": {
+  "id": "c1",
+  "start": 1.65,
+  "end": 7.65,
+  "predicted_score": 80,
+  "hook_strength": null,
+  "emotion": "",
+  "reason": "",
+  "retention_notes": "",
+  "hook_text": "",
+  "title": "",
+  "descriptions": {
+   "tiktok": "",
+   "instagram": "",
+   "shorts": ""
+  },
+  "hashtags": [],
+  "window_id": null,
+  "window_score": null,
+  "origin": "ai",
+  "layout": "auto",
+  "aspect": "9:16",
+  "selected": false,
+  "edited": false,
+  "preset_id": "default",
+  "style_overrides": {
+   "caption": {},
+   "hook": {},
+   "watermark": {}
+  },
+  "word_edits": [],
+  "cue_edits": [],
+  "hook_start": 0.0,
+  "hook_secs": 3.0,
+  "layout_overrides": [],
+  "hook_kicker": "",
+  "text_layers": [],
+  "shapes": [],
+  "music": [],
+  "source_volume": 1.0,
+  "segments": [],
+  "overlays": [],
+  "transitions": [],
+  "framing": null,
+  "grade": {
+   "adjust": {
+    "temperature": 6500.0,
+    "tint": 0.0,
+    "saturation": 0.0,
+    "exposure": 0.0,
+    "brightness": 0.0,
+    "contrast": 0.0,
+    "highlights": 0.0,
+    "shadows": 0.0,
+    "whites": 0.0,
+    "blacks": 0.0,
+    "sharpen": 0.0,
+    "fade": 0.0,
+    "vignette": 0.0
+   },
+   "look": null,
+   "intensity": 100.0
+  },
+  "adjustment_layers": [],
+  "revision": 1
+ },
+ "updates": [
+  {
+   "name": "trim",
+   "body": {
+    "start": 2.2,
+    "end": 6.1
+   },
+   "candidate": {
+    "id": "c1",
+    "start": 1.9,
+    "end": 6.25,
+    "predicted_score": 80,
+    "hook_strength": null,
+    "emotion": "",
+    "reason": "",
+    "retention_notes": "",
+    "hook_text": "",
+    "title": "",
+    "descriptions": {
+     "tiktok": "",
+     "instagram": "",
+     "shorts": ""
+    },
+    "hashtags": [],
+    "window_id": null,
+    "window_score": null,
+    "origin": "ai",
+    "layout": "auto",
+    "aspect": "9:16",
+    "selected": false,
+    "edited": true,
+    "preset_id": "default",
+    "style_overrides": {
+     "caption": {},
+     "hook": {},
+     "watermark": {}
+    },
+    "word_edits": [],
+    "cue_edits": [],
+    "hook_start": 0.0,
+    "hook_secs": 3.0,
+    "layout_overrides": [],
+    "hook_kicker": "",
+    "text_layers": [],
+    "shapes": [],
+    "music": [],
+    "source_volume": 1.0,
+    "segments": [],
+    "overlays": [],
+    "transitions": [],
+    "framing": null,
+    "grade": {
+     "adjust": {
+      "temperature": 6500.0,
+      "tint": 0.0,
+      "saturation": 0.0,
+      "exposure": 0.0,
+      "brightness": 0.0,
+      "contrast": 0.0,
+      "highlights": 0.0,
+      "shadows": 0.0,
+      "whites": 0.0,
+      "blacks": 0.0,
+      "sharpen": 0.0,
+      "fade": 0.0,
+      "vignette": 0.0
+     },
+     "look": null,
+     "intensity": 100.0
+    },
+    "adjustment_layers": [],
+    "revision": 2
+   }
+  },
+  {
+   "name": "no words",
+   "body": {
+    "start": 3.45,
+    "end": 3.5
+   },
+   "error": "No Words between 3.45 s and 3.5 s"
+  },
+  {
+   "name": "cut",
+   "body": {
+    "segments": [
+     {
+      "id": "s1",
+      "start": 1.1,
+      "end": 4.3,
+      "speed": 1.5,
+      "keys": {
+       "volume": [
+        {
+         "at": 0,
+         "value": 1
+        },
+        {
+         "at": 0.9,
+         "value": 1.4,
+         "ease": [
+          0.42,
+          0.0,
+          0.58,
+          1.0
+         ]
+        },
+        {
+         "at": 1.6,
+         "value": 0.2
+        },
+        {
+         "at": 2.1,
+         "value": 0.5
+        }
+       ]
+      }
+     },
+     {
+      "id": "s2",
+      "start": 6.05,
+      "end": 9.9,
+      "reverse": true,
+      "keys": {
+       "volume": [
+        {
+         "at": 0,
+         "value": 1
+        },
+        {
+         "at": 0.9,
+         "value": 1.4,
+         "ease": [
+          0.42,
+          0.0,
+          0.58,
+          1.0
+         ]
+        },
+        {
+         "at": 1.6,
+         "value": 0.2
+        },
+        {
+         "at": 2.1,
+         "value": 0.5
+        }
+       ]
+      }
+     },
+     {
+      "id": "s3",
+      "start": 12.2,
+      "end": 12.2,
+      "hold": 1.0
+     },
+     {
+      "id": "s4",
+      "start": 10.2,
+      "end": 12.2
+     }
+    ]
+   },
+   "candidate": {
+    "id": "c1",
+    "start": 0.65,
+    "end": 12.2,
+    "predicted_score": 80,
+    "hook_strength": null,
+    "emotion": "",
+    "reason": "",
+    "retention_notes": "",
+    "hook_text": "",
+    "title": "",
+    "descriptions": {
+     "tiktok": "",
+     "instagram": "",
+     "shorts": ""
+    },
+    "hashtags": [],
+    "window_id": null,
+    "window_score": null,
+    "origin": "ai",
+    "layout": "auto",
+    "aspect": "9:16",
+    "selected": false,
+    "edited": true,
+    "preset_id": "default",
+    "style_overrides": {
+     "caption": {},
+     "hook": {},
+     "watermark": {}
+    },
+    "word_edits": [],
+    "cue_edits": [],
+    "hook_start": 0.0,
+    "hook_secs": 3.0,
+    "layout_overrides": [],
+    "hook_kicker": "",
+    "text_layers": [],
+    "shapes": [],
+    "music": [],
+    "source_volume": 1.0,
+    "segments": [
+     {
+      "id": "s1",
+      "start": 0.65,
+      "end": 4.85,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.5,
+      "pitch": false,
+      "reverse": false,
+      "keys": {
+       "volume": [
+        {
+         "at": 0.3,
+         "value": 1.0,
+         "ease": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "at": 1.2,
+         "value": 1.4,
+         "ease": [
+          0.42,
+          0.0,
+          0.58,
+          1.0
+         ]
+        },
+        {
+         "at": 1.9,
+         "value": 0.2,
+         "ease": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "at": 2.4,
+         "value": 0.5,
+         "ease": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+         ]
+        }
+       ]
+      },
+      "hold": null,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "s2",
+      "start": 6.45,
+      "end": 10.65,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": true,
+      "keys": {
+       "volume": [
+        {
+         "at": 0.75,
+         "value": 1.0,
+         "ease": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "at": 1.65,
+         "value": 1.4,
+         "ease": [
+          0.42,
+          0.0,
+          0.58,
+          1.0
+         ]
+        },
+        {
+         "at": 2.35,
+         "value": 0.2,
+         "ease": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "at": 2.85,
+         "value": 0.5,
+         "ease": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+         ]
+        }
+       ]
+      },
+      "hold": null,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "s3",
+      "start": 12.2,
+      "end": 12.2,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": 1.0,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "s4",
+      "start": 10.85,
+      "end": 12.2,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": null,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     }
+    ],
+    "overlays": [],
+    "transitions": [],
+    "framing": null,
+    "grade": {
+     "adjust": {
+      "temperature": 6500.0,
+      "tint": 0.0,
+      "saturation": 0.0,
+      "exposure": 0.0,
+      "brightness": 0.0,
+      "contrast": 0.0,
+      "highlights": 0.0,
+      "shadows": 0.0,
+      "whites": 0.0,
+      "blacks": 0.0,
+      "sharpen": 0.0,
+      "fade": 0.0,
+      "vignette": 0.0
+     },
+     "look": null,
+     "intensity": 100.0
+    },
+    "adjustment_layers": [],
+    "revision": 2
+   }
+  },
+  {
+   "name": "as filmed",
+   "body": {
+    "segments": [
+     {
+      "id": "s1",
+      "start": 2.2,
+      "end": 6.1
+     }
+    ]
+   },
+   "candidate": {
+    "id": "c1",
+    "start": 1.9,
+    "end": 6.25,
+    "predicted_score": 80,
+    "hook_strength": null,
+    "emotion": "",
+    "reason": "",
+    "retention_notes": "",
+    "hook_text": "",
+    "title": "",
+    "descriptions": {
+     "tiktok": "",
+     "instagram": "",
+     "shorts": ""
+    },
+    "hashtags": [],
+    "window_id": null,
+    "window_score": null,
+    "origin": "ai",
+    "layout": "auto",
+    "aspect": "9:16",
+    "selected": false,
+    "edited": true,
+    "preset_id": "default",
+    "style_overrides": {
+     "caption": {},
+     "hook": {},
+     "watermark": {}
+    },
+    "word_edits": [],
+    "cue_edits": [],
+    "hook_start": 0.0,
+    "hook_secs": 3.0,
+    "layout_overrides": [],
+    "hook_kicker": "",
+    "text_layers": [],
+    "shapes": [],
+    "music": [],
+    "source_volume": 1.0,
+    "segments": [],
+    "overlays": [],
+    "transitions": [],
+    "framing": null,
+    "grade": {
+     "adjust": {
+      "temperature": 6500.0,
+      "tint": 0.0,
+      "saturation": 0.0,
+      "exposure": 0.0,
+      "brightness": 0.0,
+      "contrast": 0.0,
+      "highlights": 0.0,
+      "shadows": 0.0,
+      "whites": 0.0,
+      "blacks": 0.0,
+      "sharpen": 0.0,
+      "fade": 0.0,
+      "vignette": 0.0
+     },
+     "look": null,
+     "intensity": 100.0
+    },
+    "adjustment_layers": [],
+    "revision": 2
+   }
+  }
+ ],
+ "added": [
+  7.2,
+  10.65
+ ]
+}

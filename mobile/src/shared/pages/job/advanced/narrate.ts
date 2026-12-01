@@ -115,10 +115,10 @@ export interface NarrationListener {
 }
 
 /** How an engine is labelled in the tab: where its words go. */
-export const engineLabel = (engine: VoiceEngine) => (engine.local ? "On this Mac" : `${engine.service ?? engine.label} · cloud`);
+export const engineLabel = (engine: VoiceEngine) => (engine.local ? "On this phone" : `${engine.service ?? engine.label} · cloud`);
 
 /** An engine in the engine picker: a cloud one by its service ("Gemini · cloud"), a local one by its
- * name too ("Kokoro · On this Mac"). */
+ * name too ("Kokoro · On this phone"). */
 export const engineOption = (engine: VoiceEngine) => (engine.local ? `${engine.label} · ${engineLabel(engine)}` : engineLabel(engine));
 
 /**

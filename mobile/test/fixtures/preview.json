@@ -1,0 +1,7893 @@
+{
+ "items": {
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+   "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "name": "song.m4a",
+   "kind": "audio",
+   "width": null,
+   "height": null,
+   "duration": 180.0,
+   "has_audio": true,
+   "language": null
+  },
+  "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {
+   "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "name": "clip.mp4",
+   "kind": "video",
+   "width": 1280,
+   "height": 720,
+   "duration": 20.0,
+   "has_audio": true,
+   "language": null
+  },
+  "cccccccccccccccccccccccccccccccc": {
+   "id": "cccccccccccccccccccccccccccccccc",
+   "name": "still.png",
+   "kind": "image",
+   "width": 800,
+   "height": 600,
+   "duration": null,
+   "has_audio": false,
+   "language": null
+  }
+ },
+ "media_files": {
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": "/media/song.m4a",
+  "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": "/media/clip.mp4",
+  "cccccccccccccccccccccccccccccccc": "/media/still.png"
+ },
+ "transcript": {
+  "language": "id",
+  "source": "whisper",
+  "words": [
+   {
+    "text": "jadi",
+    "start": 1.0,
+    "end": 1.4
+   },
+   {
+    "text": "gue",
+    "start": 1.52,
+    "end": 1.92
+   },
+   {
+    "text": "pernah",
+    "start": 2.04,
+    "end": 2.44
+   },
+   {
+    "text": "rugi",
+    "start": 2.56,
+    "end": 2.96
+   },
+   {
+    "text": "lima",
+    "start": 3.08,
+    "end": 3.48
+   },
+   {
+    "text": "ratus",
+    "start": 3.6,
+    "end": 4.0
+   },
+   {
+    "text": "juta",
+    "start": 4.12,
+    "end": 4.52
+   },
+   {
+    "text": "serius",
+    "start": 4.64,
+    "end": 5.04
+   },
+   {
+    "text": "iya",
+    "start": 5.16,
+    "end": 5.56
+   },
+   {
+    "text": "beneran",
+    "start": 5.68,
+    "end": 6.08
+   },
+   {
+    "text": "waktu",
+    "start": 6.2,
+    "end": 6.6
+   },
+   {
+    "text": "itu",
+    "start": 6.72,
+    "end": 7.12
+   },
+   {
+    "text": "umur",
+    "start": 7.24,
+    "end": 7.64
+   },
+   {
+    "text": "dua",
+    "start": 7.76,
+    "end": 8.16
+   },
+   {
+    "text": "puluh",
+    "start": 8.28,
+    "end": 8.68
+   },
+   {
+    "text": "terus",
+    "start": 8.8,
+    "end": 9.2
+   },
+   {
+    "text": "gue",
+    "start": 9.32,
+    "end": 9.72
+   },
+   {
+    "text": "bangkit",
+    "start": 9.84,
+    "end": 10.24
+   },
+   {
+    "text": "lagi",
+    "start": 10.36,
+    "end": 10.76
+   },
+   {
+    "text": "pelan",
+    "start": 10.88,
+    "end": 11.28
+   },
+   {
+    "text": "pelan",
+    "start": 11.4,
+    "end": 11.8
+   },
+   {
+    "text": "dan",
+    "start": 11.92,
+    "end": 12.32
+   },
+   {
+    "text": "akhirnya",
+    "start": 12.44,
+    "end": 12.84
+   },
+   {
+    "text": "bisa",
+    "start": 12.96,
+    "end": 13.36
+   },
+   {
+    "text": "balik",
+    "start": 13.48,
+    "end": 13.88
+   },
+   {
+    "text": "modal",
+    "start": 14.0,
+    "end": 14.4
+   },
+   {
+    "text": "dalam",
+    "start": 14.52,
+    "end": 14.92
+   },
+   {
+    "text": "dua",
+    "start": 15.04,
+    "end": 15.44
+   },
+   {
+    "text": "tahun",
+    "start": 15.56,
+    "end": 15.96
+   }
+  ],
+  "segments": []
+ },
+ "files": {
+  "words/2000-6000.json": {
+   "start": 2.0,
+   "end": 6.0,
+   "language": "id",
+   "model": "ggml-small-q5_1",
+   "words": [
+    {
+     "text": "JADI",
+     "start": -0.99,
+     "end": -0.59
+    },
+    {
+     "text": "GUE",
+     "start": -0.47,
+     "end": -0.07
+    },
+    {
+     "text": "PERNAH",
+     "start": 0.05,
+     "end": 0.45
+    },
+    {
+     "text": "RUGI",
+     "start": 0.57,
+     "end": 0.97
+    },
+    {
+     "text": "LIMA",
+     "start": 1.09,
+     "end": 1.49
+    },
+    {
+     "text": "RATUS",
+     "start": 1.61,
+     "end": 2.01
+    },
+    {
+     "text": "JUTA",
+     "start": 2.13,
+     "end": 2.53
+    },
+    {
+     "text": "SERIUS",
+     "start": 2.65,
+     "end": 3.05
+    },
+    {
+     "text": "IYA",
+     "start": 3.17,
+     "end": 3.57
+    },
+    {
+     "text": "BENERAN",
+     "start": 3.69,
+     "end": 4.09
+    },
+    {
+     "text": "WAKTU",
+     "start": 4.21,
+     "end": 4.61
+    },
+    {
+     "text": "ITU",
+     "start": 4.73,
+     "end": 5.13
+    }
+   ]
+  }
+ },
+ "model": "ggml-small-q5_1",
+ "cases": [
+  {
+   "name": "plain",
+   "candidate": {
+    "id": "c1",
+    "start": 2.0,
+    "end": 14.0,
+    "predicted_score": null,
+    "hook_strength": null,
+    "emotion": "",
+    "reason": "",
+    "retention_notes": "",
+    "hook_text": "",
+    "title": "",
+    "descriptions": {
+     "tiktok": "",
+     "instagram": "",
+     "shorts": ""
+    },
+    "hashtags": [],
+    "window_id": null,
+    "window_score": null,
+    "origin": "manual",
+    "layout": "auto",
+    "aspect": "9:16",
+    "selected": false,
+    "edited": false,
+    "preset_id": "default",
+    "style_overrides": {
+     "caption": {},
+     "hook": {},
+     "watermark": {}
+    },
+    "word_edits": [],
+    "cue_edits": [],
+    "hook_start": 0.0,
+    "hook_secs": 3.0,
+    "layout_overrides": [],
+    "hook_kicker": "",
+    "text_layers": [],
+    "shapes": [],
+    "music": [],
+    "source_volume": 1.0,
+    "segments": [],
+    "overlays": [],
+    "transitions": [],
+    "framing": null,
+    "grade": {
+     "adjust": {
+      "temperature": 6500.0,
+      "tint": 0.0,
+      "saturation": 0.0,
+      "exposure": 0.0,
+      "brightness": 0.0,
+      "contrast": 0.0,
+      "highlights": 0.0,
+      "shadows": 0.0,
+      "whites": 0.0,
+      "blacks": 0.0,
+      "sharpen": 0.0,
+      "fade": 0.0,
+      "vignette": 0.0
+     },
+     "look": null,
+     "intensity": 100.0
+    },
+    "adjustment_layers": [],
+    "revision": 1
+   },
+   "metadata": {
+    "duration": 60.0,
+    "fps": 30.0,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264"
+   },
+   "captions": true,
+   "preview": {
+    "plan": {
+     "start": 2.0,
+     "end": 14.0,
+     "source_width": 1920,
+     "source_height": 1080,
+     "fps": 30.0,
+     "source_fps": 30.0,
+     "scenes": [
+      {
+       "start": 0.0,
+       "end": 12.0,
+       "layout": "track",
+       "panels": [
+        {
+         "area": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+         },
+         "crop_width": 608,
+         "crop_height": 1080,
+         "path": [
+          {
+           "at": 0.0,
+           "x": 656,
+           "y": 0
+          }
+         ],
+         "blur": false
+        }
+       ],
+       "picture": null,
+       "colour": null,
+       "framing": {
+        "transform": {
+         "x": 540.0,
+         "y": 960.0,
+         "scale": 3.1605,
+         "stretch_x": 1.0,
+         "stretch_y": 1.0,
+         "rotation": 0.0,
+         "flip_h": false,
+         "flip_v": false,
+         "opacity": 1.0
+        },
+        "crop": {
+         "left": 0.0,
+         "top": 0.0,
+         "right": 0.0,
+         "bottom": 0.0
+        },
+        "background": {
+         "kind": "blur",
+         "colour": "#000000",
+         "image": null
+        }
+       },
+       "image": null,
+       "keys_from": null,
+       "ignored": {}
+      }
+     ],
+     "width": 1080,
+     "height": 1920,
+     "safe_area": {
+      "x": 0,
+      "y": 232,
+      "width": 950,
+      "height": 1304
+     },
+     "captions": [
+      {
+       "start": 0.04,
+       "end": 1.08,
+       "lines": [
+        [
+         {
+          "text": "PERNAH",
+          "start": 0.04,
+          "end": 0.56
+         },
+         {
+          "text": "RUGI",
+          "start": 0.56,
+          "end": 1.08
+         }
+        ]
+       ],
+       "plain": [
+        "pernah rugi"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 2.24,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": false,
+       "low": 0.0,
+       "high": 1.08,
+       "speed": 1.0,
+       "word_ats": [
+        2.24,
+        2.76
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 1.08,
+       "end": 2.12,
+       "lines": [
+        [
+         {
+          "text": "LIMA",
+          "start": 1.08,
+          "end": 1.6
+         },
+         {
+          "text": "RATUS",
+          "start": 1.6,
+          "end": 2.12
+         }
+        ]
+       ],
+       "plain": [
+        "lima ratus"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 3.28,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 1.08,
+       "high": 2.12,
+       "speed": 1.0,
+       "word_ats": [
+        3.28,
+        3.8
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 2.12,
+       "end": 3.16,
+       "lines": [
+        [
+         {
+          "text": "JUTA",
+          "start": 2.12,
+          "end": 2.64
+         },
+         {
+          "text": "SERIUS",
+          "start": 2.64,
+          "end": 3.16
+         }
+        ]
+       ],
+       "plain": [
+        "juta serius"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 4.32,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 2.12,
+       "high": 3.16,
+       "speed": 1.0,
+       "word_ats": [
+        4.32,
+        4.84
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 3.16,
+       "end": 4.2,
+       "lines": [
+        [
+         {
+          "text": "IYA",
+          "start": 3.16,
+          "end": 3.68
+         },
+         {
+          "text": "BENERAN",
+          "start": 3.68,
+          "end": 4.2
+         }
+        ]
+       ],
+       "plain": [
+        "iya beneran"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 5.36,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 3.16,
+       "high": 4.2,
+       "speed": 1.0,
+       "word_ats": [
+        5.36,
+        5.88
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 4.2,
+       "end": 5.24,
+       "lines": [
+        [
+         {
+          "text": "WAKTU",
+          "start": 4.2,
+          "end": 4.72
+         },
+         {
+          "text": "ITU",
+          "start": 4.72,
+          "end": 5.24
+         }
+        ]
+       ],
+       "plain": [
+        "waktu itu"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 6.4,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 4.2,
+       "high": 5.24,
+       "speed": 1.0,
+       "word_ats": [
+        6.4,
+        6.92
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 5.24,
+       "end": 6.28,
+       "lines": [
+        [
+         {
+          "text": "UMUR",
+          "start": 5.24,
+          "end": 5.76
+         },
+         {
+          "text": "DUA",
+          "start": 5.76,
+          "end": 6.28
+         }
+        ]
+       ],
+       "plain": [
+        "umur dua"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 7.44,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 5.24,
+       "high": 6.28,
+       "speed": 1.0,
+       "word_ats": [
+        7.44,
+        7.96
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 6.28,
+       "end": 7.32,
+       "lines": [
+        [
+         {
+          "text": "PULUH",
+          "start": 6.28,
+          "end": 6.8
+         },
+         {
+          "text": "TERUS",
+          "start": 6.8,
+          "end": 7.32
+         }
+        ]
+       ],
+       "plain": [
+        "puluh terus"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 8.48,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 6.28,
+       "high": 7.32,
+       "speed": 1.0,
+       "word_ats": [
+        8.48,
+        9.0
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 7.32,
+       "end": 8.36,
+       "lines": [
+        [
+         {
+          "text": "GUE",
+          "start": 7.32,
+          "end": 7.84
+         },
+         {
+          "text": "BANGKIT",
+          "start": 7.84,
+          "end": 8.36
+         }
+        ]
+       ],
+       "plain": [
+        "gue bangkit"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 9.52,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 7.32,
+       "high": 8.36,
+       "speed": 1.0,
+       "word_ats": [
+        9.52,
+        10.04
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 8.36,
+       "end": 9.4,
+       "lines": [
+        [
+         {
+          "text": "LAGI",
+          "start": 8.36,
+          "end": 8.88
+         },
+         {
+          "text": "PELAN",
+          "start": 8.88,
+          "end": 9.4
+         }
+        ]
+       ],
+       "plain": [
+        "lagi pelan"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 10.56,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 8.36,
+       "high": 9.4,
+       "speed": 1.0,
+       "word_ats": [
+        10.56,
+        11.08
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 9.4,
+       "end": 10.44,
+       "lines": [
+        [
+         {
+          "text": "PELAN",
+          "start": 9.4,
+          "end": 9.92
+         },
+         {
+          "text": "DAN",
+          "start": 9.92,
+          "end": 10.44
+         }
+        ]
+       ],
+       "plain": [
+        "pelan dan"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 11.6,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 9.4,
+       "high": 10.44,
+       "speed": 1.0,
+       "word_ats": [
+        11.6,
+        12.12
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 10.44,
+       "end": 11.48,
+       "lines": [
+        [
+         {
+          "text": "AKHIRNYA",
+          "start": 10.44,
+          "end": 10.96
+         },
+         {
+          "text": "BISA",
+          "start": 10.96,
+          "end": 11.48
+         }
+        ]
+       ],
+       "plain": [
+        "akhirnya bisa"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 12.64,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 10.44,
+       "high": 11.48,
+       "speed": 1.0,
+       "word_ats": [
+        12.64,
+        13.16
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 11.48,
+       "end": 12.0,
+       "lines": [
+        [
+         {
+          "text": "BALIK",
+          "start": 11.48,
+          "end": 12.0
+         }
+        ]
+       ],
+       "plain": [
+        "balik"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 13.68,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 11.48,
+       "high": 12.0,
+       "speed": 1.0,
+       "word_ats": [
+        13.68
+       ],
+       "cue_edit_ats": [
+        null
+       ]
+      }
+     ],
+     "hook": null,
+     "caption_style": {
+      "font": "montserrat-extrabold",
+      "size": 110,
+      "colour": "#FFFFFF",
+      "active_colour": "#FF9F0A",
+      "outline": 7,
+      "outline_colour": "#000000",
+      "shadow": {
+       "colour": "#000000",
+       "opacity": 0.6,
+       "blur": 0.0,
+       "distance": 0.0,
+       "angle": 45.0
+      },
+      "tracking": 0.0,
+      "uppercase": true,
+      "highlight": "colour",
+      "padding_x": null,
+      "padding_y": null,
+      "radius": null,
+      "position": "auto",
+      "y": 1396,
+      "x": null,
+      "max_lines": 1,
+      "max_chars": 16,
+      "max_words": null,
+      "max_secs": 1.4,
+      "pause_secs": 0.5
+     },
+     "hook_style": {
+      "shape": "block",
+      "font": "montserrat-extrabold",
+      "size": 88,
+      "max_lines": 2,
+      "uppercase": false,
+      "align": "center",
+      "tracking": 0.0,
+      "line_height": 0.82,
+      "colour": "#FFFFFF",
+      "emphasis_colour": "#FFE600",
+      "outline": 0,
+      "outline_colour": "#000000",
+      "shadow": {
+       "colour": "#000000",
+       "opacity": 0.6,
+       "blur": 0.0,
+       "distance": 0.0,
+       "angle": 45.0
+      },
+      "box_colour": "#000000",
+      "box_opacity": 0.6,
+      "radius": 24,
+      "border": 0,
+      "border_colour": "#FFFFFF",
+      "panel": false,
+      "padding_x": null,
+      "padding_y": null,
+      "quote": false,
+      "quote_colour": "#22C55E",
+      "quote_place": "corner",
+      "kicker_colour": "#000000",
+      "kicker_box_colour": "#FFE600",
+      "position": "top",
+      "y": 232,
+      "x": null,
+      "animation_in": "none",
+      "animation_out": "fade",
+      "animation_ms": 200
+     },
+     "watermark": null,
+     "watermark_style": {
+      "kind": "none",
+      "text": "",
+      "font": "montserrat-extrabold",
+      "colour": "#FFFFFF",
+      "outline": true,
+      "logo": null,
+      "position": "top_right",
+      "x": 540,
+      "y": 960,
+      "size": 64,
+      "opacity": 0.8
+     },
+     "texts": [],
+     "audio": [],
+     "source_volume": 1.0,
+     "segments": [],
+     "overlays": [],
+     "behind": [],
+     "transitions": [],
+     "shapes": [],
+     "unused_cue_edits": [],
+     "cue_min_secs": 0.2,
+     "ducking": {
+      "lead_secs": 0.25,
+      "release_secs": 0.5,
+      "bridge_secs": 0.8
+     },
+     "grade": {
+      "adjust": {
+       "temperature": 6500.0,
+       "tint": 0.0,
+       "saturation": 0.0,
+       "exposure": 0.0,
+       "brightness": 0.0,
+       "contrast": 0.0,
+       "highlights": 0.0,
+       "shadows": 0.0,
+       "whites": 0.0,
+       "blacks": 0.0,
+       "sharpen": 0.0,
+       "fade": 0.0,
+       "vignette": 0.0
+      },
+      "look": null,
+      "intensity": 100.0
+     },
+     "adjustment_layers": []
+    },
+    "words": [
+     {
+      "text": "pernah",
+      "start": 0.04,
+      "end": 0.44,
+      "edit": null,
+      "at": 2.24,
+      "media": null
+     },
+     {
+      "text": "rugi",
+      "start": 0.56,
+      "end": 0.96,
+      "edit": null,
+      "at": 2.76,
+      "media": null
+     },
+     {
+      "text": "lima",
+      "start": 1.08,
+      "end": 1.48,
+      "edit": null,
+      "at": 3.28,
+      "media": null
+     },
+     {
+      "text": "ratus",
+      "start": 1.6,
+      "end": 2.0,
+      "edit": null,
+      "at": 3.8,
+      "media": null
+     },
+     {
+      "text": "juta",
+      "start": 2.12,
+      "end": 2.52,
+      "edit": null,
+      "at": 4.32,
+      "media": null
+     },
+     {
+      "text": "serius",
+      "start": 2.64,
+      "end": 3.04,
+      "edit": null,
+      "at": 4.84,
+      "media": null
+     },
+     {
+      "text": "iya",
+      "start": 3.16,
+      "end": 3.56,
+      "edit": null,
+      "at": 5.36,
+      "media": null
+     },
+     {
+      "text": "beneran",
+      "start": 3.68,
+      "end": 4.08,
+      "edit": null,
+      "at": 5.88,
+      "media": null
+     },
+     {
+      "text": "waktu",
+      "start": 4.2,
+      "end": 4.6,
+      "edit": null,
+      "at": 6.4,
+      "media": null
+     },
+     {
+      "text": "itu",
+      "start": 4.72,
+      "end": 5.12,
+      "edit": null,
+      "at": 6.92,
+      "media": null
+     },
+     {
+      "text": "umur",
+      "start": 5.24,
+      "end": 5.64,
+      "edit": null,
+      "at": 7.44,
+      "media": null
+     },
+     {
+      "text": "dua",
+      "start": 5.76,
+      "end": 6.16,
+      "edit": null,
+      "at": 7.96,
+      "media": null
+     },
+     {
+      "text": "puluh",
+      "start": 6.28,
+      "end": 6.68,
+      "edit": null,
+      "at": 8.48,
+      "media": null
+     },
+     {
+      "text": "terus",
+      "start": 6.8,
+      "end": 7.2,
+      "edit": null,
+      "at": 9.0,
+      "media": null
+     },
+     {
+      "text": "gue",
+      "start": 7.32,
+      "end": 7.72,
+      "edit": null,
+      "at": 9.52,
+      "media": null
+     },
+     {
+      "text": "bangkit",
+      "start": 7.84,
+      "end": 8.24,
+      "edit": null,
+      "at": 10.04,
+      "media": null
+     },
+     {
+      "text": "lagi",
+      "start": 8.36,
+      "end": 8.76,
+      "edit": null,
+      "at": 10.56,
+      "media": null
+     },
+     {
+      "text": "pelan",
+      "start": 8.88,
+      "end": 9.28,
+      "edit": null,
+      "at": 11.08,
+      "media": null
+     },
+     {
+      "text": "pelan",
+      "start": 9.4,
+      "end": 9.8,
+      "edit": null,
+      "at": 11.6,
+      "media": null
+     },
+     {
+      "text": "dan",
+      "start": 9.92,
+      "end": 10.32,
+      "edit": null,
+      "at": 12.12,
+      "media": null
+     },
+     {
+      "text": "akhirnya",
+      "start": 10.44,
+      "end": 10.84,
+      "edit": null,
+      "at": 12.64,
+      "media": null
+     },
+     {
+      "text": "bisa",
+      "start": 10.96,
+      "end": 11.36,
+      "edit": null,
+      "at": 13.16,
+      "media": null
+     },
+     {
+      "text": "balik",
+      "start": 11.48,
+      "end": 11.88,
+      "edit": null,
+      "at": 13.68,
+      "media": null
+     }
+    ],
+    "words_source": "transcript",
+    "words_status": {
+     "main": "transcript"
+    },
+    "words_errors": {},
+    "analysed": false,
+    "mattes": [],
+    "matte_copies": []
+   },
+   "command": [
+    "-hide_banner",
+    "-nostdin",
+    "-nostats",
+    "-v",
+    "error",
+    "-y",
+    "-progress",
+    "pipe:1",
+    "-ss",
+    "2.000",
+    "-t",
+    "12.000",
+    "-i",
+    "/job/master.mp4",
+    "-filter_complex",
+    "[0:v]crop@s0p0=w=608:h=1080:x=656:y=0,scale=1080:1920:flags=lanczos,setsar=1[frame];[frame]ass=filename=/job/clips/.out.part.ass:fontsdir=/job/clips/.out.part.fonts,format=yuv420p,split=2[v][still];[still]select='gte(t\\,1.000)',trim=end_frame=1[poster];[0:a:0]aresample=48000[a]",
+    "-map",
+    "[v]",
+    "-map",
+    "[a]",
+    "-map_metadata",
+    "-1",
+    "-map_chapters",
+    "-1",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "fast",
+    "-crf",
+    "20",
+    "-maxrate",
+    "12M",
+    "-bufsize",
+    "12M",
+    "-profile:v",
+    "high",
+    "-g",
+    "60",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "192k",
+    "-movflags",
+    "+faststart",
+    "-f",
+    "mp4",
+    "/job/clips/.out.part.mp4",
+    "-map",
+    "[poster]",
+    "-frames:v",
+    "1",
+    "-q:v",
+    "3",
+    "-f",
+    "image2",
+    "-update",
+    "1",
+    "/job/clips/.out.part.jpg"
+   ],
+   "script": "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\nScaledBorderAndShadow: yes\nYCbCr Matrix: None\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Caption,Montserrat ExtraBold,110,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,7,0,5,0,0,0,1\nStyle: Hook,Montserrat ExtraBold,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:00.04,0:00:00.56,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}PERNAH{\\c&HFFFFFF&} RUGI\nDialogue: 0,0:00:00.56,0:00:01.08,Caption,,0,0,0,,{\\pos(540,1396)}PERNAH {\\c&H0A9FFF&}RUGI{\\c&HFFFFFF&}\nDialogue: 0,0:00:01.08,0:00:01.60,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}LIMA{\\c&HFFFFFF&} RATUS\nDialogue: 0,0:00:01.60,0:00:02.12,Caption,,0,0,0,,{\\pos(540,1396)}LIMA {\\c&H0A9FFF&}RATUS{\\c&HFFFFFF&}\nDialogue: 0,0:00:02.12,0:00:02.64,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}JUTA{\\c&HFFFFFF&} SERIUS\nDialogue: 0,0:00:02.64,0:00:03.16,Caption,,0,0,0,,{\\pos(540,1396)}JUTA {\\c&H0A9FFF&}SERIUS{\\c&HFFFFFF&}\nDialogue: 0,0:00:03.16,0:00:03.68,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}IYA{\\c&HFFFFFF&} BENERAN\nDialogue: 0,0:00:03.68,0:00:04.20,Caption,,0,0,0,,{\\pos(540,1396)}IYA {\\c&H0A9FFF&}BENERAN{\\c&HFFFFFF&}\nDialogue: 0,0:00:04.20,0:00:04.72,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}WAKTU{\\c&HFFFFFF&} ITU\nDialogue: 0,0:00:04.72,0:00:05.24,Caption,,0,0,0,,{\\pos(540,1396)}WAKTU {\\c&H0A9FFF&}ITU{\\c&HFFFFFF&}\nDialogue: 0,0:00:05.24,0:00:05.76,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}UMUR{\\c&HFFFFFF&} DUA\nDialogue: 0,0:00:05.76,0:00:06.28,Caption,,0,0,0,,{\\pos(540,1396)}UMUR {\\c&H0A9FFF&}DUA{\\c&HFFFFFF&}\nDialogue: 0,0:00:06.28,0:00:06.80,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}PULUH{\\c&HFFFFFF&} TERUS\nDialogue: 0,0:00:06.80,0:00:07.32,Caption,,0,0,0,,{\\pos(540,1396)}PULUH {\\c&H0A9FFF&}TERUS{\\c&HFFFFFF&}\nDialogue: 0,0:00:07.32,0:00:07.84,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}GUE{\\c&HFFFFFF&} BANGKIT\nDialogue: 0,0:00:07.84,0:00:08.36,Caption,,0,0,0,,{\\pos(540,1396)}GUE {\\c&H0A9FFF&}BANGKIT{\\c&HFFFFFF&}\nDialogue: 0,0:00:08.36,0:00:08.88,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}LAGI{\\c&HFFFFFF&} PELAN\nDialogue: 0,0:00:08.88,0:00:09.40,Caption,,0,0,0,,{\\pos(540,1396)}LAGI {\\c&H0A9FFF&}PELAN{\\c&HFFFFFF&}\nDialogue: 0,0:00:09.40,0:00:09.92,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}PELAN{\\c&HFFFFFF&} DAN\nDialogue: 0,0:00:09.92,0:00:10.44,Caption,,0,0,0,,{\\pos(540,1396)}PELAN {\\c&H0A9FFF&}DAN{\\c&HFFFFFF&}\nDialogue: 0,0:00:10.44,0:00:10.96,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}AKHIRNYA{\\c&HFFFFFF&} BISA\nDialogue: 0,0:00:10.96,0:00:11.48,Caption,,0,0,0,,{\\pos(540,1396)}AKHIRNYA {\\c&H0A9FFF&}BISA{\\c&HFFFFFF&}\nDialogue: 0,0:00:11.48,0:00:12.00,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}BALIK{\\c&HFFFFFF&}\n"
+  },
+  {
+   "name": "hooked",
+   "candidate": {
+    "id": "c2",
+    "start": 2.0,
+    "end": 14.0,
+    "predicted_score": null,
+    "hook_strength": null,
+    "emotion": "",
+    "reason": "",
+    "retention_notes": "",
+    "hook_text": "Rugi 500 juta di umur 20",
+    "title": "Rugi",
+    "descriptions": {
+     "tiktok": "",
+     "instagram": "",
+     "shorts": ""
+    },
+    "hashtags": [],
+    "window_id": null,
+    "window_score": null,
+    "origin": "manual",
+    "layout": "auto",
+    "aspect": "9:16",
+    "selected": false,
+    "edited": false,
+    "preset_id": "default",
+    "style_overrides": {
+     "caption": {},
+     "hook": {},
+     "watermark": {}
+    },
+    "word_edits": [],
+    "cue_edits": [],
+    "hook_start": 0.0,
+    "hook_secs": 3.0,
+    "layout_overrides": [],
+    "hook_kicker": "",
+    "text_layers": [],
+    "shapes": [],
+    "music": [],
+    "source_volume": 1.0,
+    "segments": [],
+    "overlays": [],
+    "transitions": [],
+    "framing": null,
+    "grade": {
+     "adjust": {
+      "temperature": 6500.0,
+      "tint": 0.0,
+      "saturation": 0.0,
+      "exposure": 0.0,
+      "brightness": 0.0,
+      "contrast": 0.0,
+      "highlights": 0.0,
+      "shadows": 0.0,
+      "whites": 0.0,
+      "blacks": 0.0,
+      "sharpen": 0.0,
+      "fade": 0.0,
+      "vignette": 0.0
+     },
+     "look": null,
+     "intensity": 100.0
+    },
+    "adjustment_layers": [],
+    "revision": 1
+   },
+   "metadata": {
+    "duration": 60.0,
+    "fps": 30.0,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264"
+   },
+   "captions": true,
+   "preview": {
+    "plan": {
+     "start": 2.0,
+     "end": 14.0,
+     "source_width": 1920,
+     "source_height": 1080,
+     "fps": 30.0,
+     "source_fps": 30.0,
+     "scenes": [
+      {
+       "start": 0.0,
+       "end": 12.0,
+       "layout": "track",
+       "panels": [
+        {
+         "area": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+         },
+         "crop_width": 608,
+         "crop_height": 1080,
+         "path": [
+          {
+           "at": 0.0,
+           "x": 656,
+           "y": 0
+          }
+         ],
+         "blur": false
+        }
+       ],
+       "picture": null,
+       "colour": null,
+       "framing": {
+        "transform": {
+         "x": 540.0,
+         "y": 960.0,
+         "scale": 3.1605,
+         "stretch_x": 1.0,
+         "stretch_y": 1.0,
+         "rotation": 0.0,
+         "flip_h": false,
+         "flip_v": false,
+         "opacity": 1.0
+        },
+        "crop": {
+         "left": 0.0,
+         "top": 0.0,
+         "right": 0.0,
+         "bottom": 0.0
+        },
+        "background": {
+         "kind": "blur",
+         "colour": "#000000",
+         "image": null
+        }
+       },
+       "image": null,
+       "keys_from": null,
+       "ignored": {}
+      }
+     ],
+     "width": 1080,
+     "height": 1920,
+     "safe_area": {
+      "x": 0,
+      "y": 232,
+      "width": 950,
+      "height": 1304
+     },
+     "captions": [
+      {
+       "start": 0.04,
+       "end": 1.08,
+       "lines": [
+        [
+         {
+          "text": "PERNAH",
+          "start": 0.04,
+          "end": 0.56
+         },
+         {
+          "text": "RUGI",
+          "start": 0.56,
+          "end": 1.08
+         }
+        ]
+       ],
+       "plain": [
+        "pernah rugi"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 2.24,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": false,
+       "low": 0.0,
+       "high": 1.08,
+       "speed": 1.0,
+       "word_ats": [
+        2.24,
+        2.76
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 1.08,
+       "end": 2.12,
+       "lines": [
+        [
+         {
+          "text": "LIMA",
+          "start": 1.08,
+          "end": 1.6
+         },
+         {
+          "text": "RATUS",
+          "start": 1.6,
+          "end": 2.12
+         }
+        ]
+       ],
+       "plain": [
+        "lima ratus"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 3.28,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 1.08,
+       "high": 2.12,
+       "speed": 1.0,
+       "word_ats": [
+        3.28,
+        3.8
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 2.12,
+       "end": 3.16,
+       "lines": [
+        [
+         {
+          "text": "JUTA",
+          "start": 2.12,
+          "end": 2.64
+         },
+         {
+          "text": "SERIUS",
+          "start": 2.64,
+          "end": 3.16
+         }
+        ]
+       ],
+       "plain": [
+        "juta serius"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 4.32,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 2.12,
+       "high": 3.16,
+       "speed": 1.0,
+       "word_ats": [
+        4.32,
+        4.84
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 3.16,
+       "end": 4.2,
+       "lines": [
+        [
+         {
+          "text": "IYA",
+          "start": 3.16,
+          "end": 3.68
+         },
+         {
+          "text": "BENERAN",
+          "start": 3.68,
+          "end": 4.2
+         }
+        ]
+       ],
+       "plain": [
+        "iya beneran"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 5.36,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 3.16,
+       "high": 4.2,
+       "speed": 1.0,
+       "word_ats": [
+        5.36,
+        5.88
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 4.2,
+       "end": 5.24,
+       "lines": [
+        [
+         {
+          "text": "WAKTU",
+          "start": 4.2,
+          "end": 4.72
+         },
+         {
+          "text": "ITU",
+          "start": 4.72,
+          "end": 5.24
+         }
+        ]
+       ],
+       "plain": [
+        "waktu itu"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 6.4,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 4.2,
+       "high": 5.24,
+       "speed": 1.0,
+       "word_ats": [
+        6.4,
+        6.92
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 5.24,
+       "end": 6.28,
+       "lines": [
+        [
+         {
+          "text": "UMUR",
+          "start": 5.24,
+          "end": 5.76
+         },
+         {
+          "text": "DUA",
+          "start": 5.76,
+          "end": 6.28
+         }
+        ]
+       ],
+       "plain": [
+        "umur dua"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 7.44,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 5.24,
+       "high": 6.28,
+       "speed": 1.0,
+       "word_ats": [
+        7.44,
+        7.96
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 6.28,
+       "end": 7.32,
+       "lines": [
+        [
+         {
+          "text": "PULUH",
+          "start": 6.28,
+          "end": 6.8
+         },
+         {
+          "text": "TERUS",
+          "start": 6.8,
+          "end": 7.32
+         }
+        ]
+       ],
+       "plain": [
+        "puluh terus"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 8.48,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 6.28,
+       "high": 7.32,
+       "speed": 1.0,
+       "word_ats": [
+        8.48,
+        9.0
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 7.32,
+       "end": 8.36,
+       "lines": [
+        [
+         {
+          "text": "GUE",
+          "start": 7.32,
+          "end": 7.84
+         },
+         {
+          "text": "BANGKIT",
+          "start": 7.84,
+          "end": 8.36
+         }
+        ]
+       ],
+       "plain": [
+        "gue bangkit"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 9.52,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 7.32,
+       "high": 8.36,
+       "speed": 1.0,
+       "word_ats": [
+        9.52,
+        10.04
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 8.36,
+       "end": 9.4,
+       "lines": [
+        [
+         {
+          "text": "LAGI",
+          "start": 8.36,
+          "end": 8.88
+         },
+         {
+          "text": "PELAN",
+          "start": 8.88,
+          "end": 9.4
+         }
+        ]
+       ],
+       "plain": [
+        "lagi pelan"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 10.56,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 8.36,
+       "high": 9.4,
+       "speed": 1.0,
+       "word_ats": [
+        10.56,
+        11.08
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 9.4,
+       "end": 10.44,
+       "lines": [
+        [
+         {
+          "text": "PELAN",
+          "start": 9.4,
+          "end": 9.92
+         },
+         {
+          "text": "DAN",
+          "start": 9.92,
+          "end": 10.44
+         }
+        ]
+       ],
+       "plain": [
+        "pelan dan"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 11.6,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 9.4,
+       "high": 10.44,
+       "speed": 1.0,
+       "word_ats": [
+        11.6,
+        12.12
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 10.44,
+       "end": 11.48,
+       "lines": [
+        [
+         {
+          "text": "AKHIRNYA",
+          "start": 10.44,
+          "end": 10.96
+         },
+         {
+          "text": "BISA",
+          "start": 10.96,
+          "end": 11.48
+         }
+        ]
+       ],
+       "plain": [
+        "akhirnya bisa"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 12.64,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 10.44,
+       "high": 11.48,
+       "speed": 1.0,
+       "word_ats": [
+        12.64,
+        13.16
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 11.48,
+       "end": 12.0,
+       "lines": [
+        [
+         {
+          "text": "BALIK",
+          "start": 11.48,
+          "end": 12.0
+         }
+        ]
+       ],
+       "plain": [
+        "balik"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 13.68,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 11.48,
+       "high": 12.0,
+       "speed": 1.0,
+       "word_ats": [
+        13.68
+       ],
+       "cue_edit_ats": [
+        null
+       ]
+      }
+     ],
+     "hook": {
+      "lines": [
+       "Rugi 500 juta di umur 20"
+      ],
+      "start": 0.0,
+      "end": 3.0,
+      "area": {
+       "x": 133,
+       "y": 232,
+       "width": 813,
+       "height": 106
+      },
+      "size": 88.0,
+      "anchors": [
+       [
+        539.5,
+        297.4366197183099
+       ]
+      ],
+      "boxes": [
+       {
+        "x": 133,
+        "y": 232,
+        "width": 813,
+        "height": 106
+       }
+      ],
+      "emphasis": [
+       []
+      ],
+      "kicker": null,
+      "panel": null,
+      "quote": null
+     },
+     "caption_style": {
+      "font": "montserrat-extrabold",
+      "size": 110,
+      "colour": "#FFFFFF",
+      "active_colour": "#FF9F0A",
+      "outline": 7,
+      "outline_colour": "#000000",
+      "shadow": {
+       "colour": "#000000",
+       "opacity": 0.6,
+       "blur": 0.0,
+       "distance": 0.0,
+       "angle": 45.0
+      },
+      "tracking": 0.0,
+      "uppercase": true,
+      "highlight": "colour",
+      "padding_x": null,
+      "padding_y": null,
+      "radius": null,
+      "position": "auto",
+      "y": 1396,
+      "x": null,
+      "max_lines": 1,
+      "max_chars": 16,
+      "max_words": null,
+      "max_secs": 1.4,
+      "pause_secs": 0.5
+     },
+     "hook_style": {
+      "shape": "block",
+      "font": "montserrat-extrabold",
+      "size": 88,
+      "max_lines": 2,
+      "uppercase": false,
+      "align": "center",
+      "tracking": 0.0,
+      "line_height": 0.82,
+      "colour": "#FFFFFF",
+      "emphasis_colour": "#FFE600",
+      "outline": 0,
+      "outline_colour": "#000000",
+      "shadow": {
+       "colour": "#000000",
+       "opacity": 0.6,
+       "blur": 0.0,
+       "distance": 0.0,
+       "angle": 45.0
+      },
+      "box_colour": "#000000",
+      "box_opacity": 0.6,
+      "radius": 24,
+      "border": 0,
+      "border_colour": "#FFFFFF",
+      "panel": false,
+      "padding_x": null,
+      "padding_y": null,
+      "quote": false,
+      "quote_colour": "#22C55E",
+      "quote_place": "corner",
+      "kicker_colour": "#000000",
+      "kicker_box_colour": "#FFE600",
+      "position": "top",
+      "y": 232,
+      "x": null,
+      "animation_in": "none",
+      "animation_out": "fade",
+      "animation_ms": 200
+     },
+     "watermark": null,
+     "watermark_style": {
+      "kind": "none",
+      "text": "",
+      "font": "montserrat-extrabold",
+      "colour": "#FFFFFF",
+      "outline": true,
+      "logo": null,
+      "position": "top_right",
+      "x": 540,
+      "y": 960,
+      "size": 64,
+      "opacity": 0.8
+     },
+     "texts": [],
+     "audio": [],
+     "source_volume": 1.0,
+     "segments": [],
+     "overlays": [],
+     "behind": [],
+     "transitions": [],
+     "shapes": [],
+     "unused_cue_edits": [],
+     "cue_min_secs": 0.2,
+     "ducking": {
+      "lead_secs": 0.25,
+      "release_secs": 0.5,
+      "bridge_secs": 0.8
+     },
+     "grade": {
+      "adjust": {
+       "temperature": 6500.0,
+       "tint": 0.0,
+       "saturation": 0.0,
+       "exposure": 0.0,
+       "brightness": 0.0,
+       "contrast": 0.0,
+       "highlights": 0.0,
+       "shadows": 0.0,
+       "whites": 0.0,
+       "blacks": 0.0,
+       "sharpen": 0.0,
+       "fade": 0.0,
+       "vignette": 0.0
+      },
+      "look": null,
+      "intensity": 100.0
+     },
+     "adjustment_layers": []
+    },
+    "words": [
+     {
+      "text": "pernah",
+      "start": 0.04,
+      "end": 0.44,
+      "edit": null,
+      "at": 2.24,
+      "media": null
+     },
+     {
+      "text": "rugi",
+      "start": 0.56,
+      "end": 0.96,
+      "edit": null,
+      "at": 2.76,
+      "media": null
+     },
+     {
+      "text": "lima",
+      "start": 1.08,
+      "end": 1.48,
+      "edit": null,
+      "at": 3.28,
+      "media": null
+     },
+     {
+      "text": "ratus",
+      "start": 1.6,
+      "end": 2.0,
+      "edit": null,
+      "at": 3.8,
+      "media": null
+     },
+     {
+      "text": "juta",
+      "start": 2.12,
+      "end": 2.52,
+      "edit": null,
+      "at": 4.32,
+      "media": null
+     },
+     {
+      "text": "serius",
+      "start": 2.64,
+      "end": 3.04,
+      "edit": null,
+      "at": 4.84,
+      "media": null
+     },
+     {
+      "text": "iya",
+      "start": 3.16,
+      "end": 3.56,
+      "edit": null,
+      "at": 5.36,
+      "media": null
+     },
+     {
+      "text": "beneran",
+      "start": 3.68,
+      "end": 4.08,
+      "edit": null,
+      "at": 5.88,
+      "media": null
+     },
+     {
+      "text": "waktu",
+      "start": 4.2,
+      "end": 4.6,
+      "edit": null,
+      "at": 6.4,
+      "media": null
+     },
+     {
+      "text": "itu",
+      "start": 4.72,
+      "end": 5.12,
+      "edit": null,
+      "at": 6.92,
+      "media": null
+     },
+     {
+      "text": "umur",
+      "start": 5.24,
+      "end": 5.64,
+      "edit": null,
+      "at": 7.44,
+      "media": null
+     },
+     {
+      "text": "dua",
+      "start": 5.76,
+      "end": 6.16,
+      "edit": null,
+      "at": 7.96,
+      "media": null
+     },
+     {
+      "text": "puluh",
+      "start": 6.28,
+      "end": 6.68,
+      "edit": null,
+      "at": 8.48,
+      "media": null
+     },
+     {
+      "text": "terus",
+      "start": 6.8,
+      "end": 7.2,
+      "edit": null,
+      "at": 9.0,
+      "media": null
+     },
+     {
+      "text": "gue",
+      "start": 7.32,
+      "end": 7.72,
+      "edit": null,
+      "at": 9.52,
+      "media": null
+     },
+     {
+      "text": "bangkit",
+      "start": 7.84,
+      "end": 8.24,
+      "edit": null,
+      "at": 10.04,
+      "media": null
+     },
+     {
+      "text": "lagi",
+      "start": 8.36,
+      "end": 8.76,
+      "edit": null,
+      "at": 10.56,
+      "media": null
+     },
+     {
+      "text": "pelan",
+      "start": 8.88,
+      "end": 9.28,
+      "edit": null,
+      "at": 11.08,
+      "media": null
+     },
+     {
+      "text": "pelan",
+      "start": 9.4,
+      "end": 9.8,
+      "edit": null,
+      "at": 11.6,
+      "media": null
+     },
+     {
+      "text": "dan",
+      "start": 9.92,
+      "end": 10.32,
+      "edit": null,
+      "at": 12.12,
+      "media": null
+     },
+     {
+      "text": "akhirnya",
+      "start": 10.44,
+      "end": 10.84,
+      "edit": null,
+      "at": 12.64,
+      "media": null
+     },
+     {
+      "text": "bisa",
+      "start": 10.96,
+      "end": 11.36,
+      "edit": null,
+      "at": 13.16,
+      "media": null
+     },
+     {
+      "text": "balik",
+      "start": 11.48,
+      "end": 11.88,
+      "edit": null,
+      "at": 13.68,
+      "media": null
+     }
+    ],
+    "words_source": "transcript",
+    "words_status": {
+     "main": "transcript"
+    },
+    "words_errors": {},
+    "analysed": false,
+    "mattes": [],
+    "matte_copies": []
+   },
+   "command": [
+    "-hide_banner",
+    "-nostdin",
+    "-nostats",
+    "-v",
+    "error",
+    "-y",
+    "-progress",
+    "pipe:1",
+    "-ss",
+    "2.000",
+    "-t",
+    "12.000",
+    "-i",
+    "/job/master.mp4",
+    "-filter_complex",
+    "[0:v]crop@s0p0=w=608:h=1080:x=656:y=0,scale=1080:1920:flags=lanczos,setsar=1[frame];[frame]ass=filename=/job/clips/.out.part.ass:fontsdir=/job/clips/.out.part.fonts,format=yuv420p,split=2[v][still];[still]select='gte(t\\,1.000)',trim=end_frame=1[poster];[0:a:0]aresample=48000[a]",
+    "-map",
+    "[v]",
+    "-map",
+    "[a]",
+    "-map_metadata",
+    "-1",
+    "-map_chapters",
+    "-1",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "fast",
+    "-crf",
+    "20",
+    "-maxrate",
+    "12M",
+    "-bufsize",
+    "12M",
+    "-profile:v",
+    "high",
+    "-g",
+    "60",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "192k",
+    "-movflags",
+    "+faststart",
+    "-f",
+    "mp4",
+    "/job/clips/.out.part.mp4",
+    "-map",
+    "[poster]",
+    "-frames:v",
+    "1",
+    "-q:v",
+    "3",
+    "-f",
+    "image2",
+    "-update",
+    "1",
+    "/job/clips/.out.part.jpg"
+   ],
+   "script": "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\nScaledBorderAndShadow: yes\nYCbCr Matrix: None\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Caption,Montserrat ExtraBold,110,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,7,0,5,0,0,0,1\nStyle: Hook,Montserrat ExtraBold,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:00.04,0:00:00.56,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}PERNAH{\\c&HFFFFFF&} RUGI\nDialogue: 0,0:00:00.56,0:00:01.08,Caption,,0,0,0,,{\\pos(540,1396)}PERNAH {\\c&H0A9FFF&}RUGI{\\c&HFFFFFF&}\nDialogue: 0,0:00:01.08,0:00:01.60,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}LIMA{\\c&HFFFFFF&} RATUS\nDialogue: 0,0:00:01.60,0:00:02.12,Caption,,0,0,0,,{\\pos(540,1396)}LIMA {\\c&H0A9FFF&}RATUS{\\c&HFFFFFF&}\nDialogue: 0,0:00:02.12,0:00:02.64,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}JUTA{\\c&HFFFFFF&} SERIUS\nDialogue: 0,0:00:02.64,0:00:03.16,Caption,,0,0,0,,{\\pos(540,1396)}JUTA {\\c&H0A9FFF&}SERIUS{\\c&HFFFFFF&}\nDialogue: 0,0:00:03.16,0:00:03.68,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}IYA{\\c&HFFFFFF&} BENERAN\nDialogue: 0,0:00:03.68,0:00:04.20,Caption,,0,0,0,,{\\pos(540,1396)}IYA {\\c&H0A9FFF&}BENERAN{\\c&HFFFFFF&}\nDialogue: 0,0:00:04.20,0:00:04.72,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}WAKTU{\\c&HFFFFFF&} ITU\nDialogue: 0,0:00:04.72,0:00:05.24,Caption,,0,0,0,,{\\pos(540,1396)}WAKTU {\\c&H0A9FFF&}ITU{\\c&HFFFFFF&}\nDialogue: 0,0:00:05.24,0:00:05.76,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}UMUR{\\c&HFFFFFF&} DUA\nDialogue: 0,0:00:05.76,0:00:06.28,Caption,,0,0,0,,{\\pos(540,1396)}UMUR {\\c&H0A9FFF&}DUA{\\c&HFFFFFF&}\nDialogue: 0,0:00:06.28,0:00:06.80,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}PULUH{\\c&HFFFFFF&} TERUS\nDialogue: 0,0:00:06.80,0:00:07.32,Caption,,0,0,0,,{\\pos(540,1396)}PULUH {\\c&H0A9FFF&}TERUS{\\c&HFFFFFF&}\nDialogue: 0,0:00:07.32,0:00:07.84,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}GUE{\\c&HFFFFFF&} BANGKIT\nDialogue: 0,0:00:07.84,0:00:08.36,Caption,,0,0,0,,{\\pos(540,1396)}GUE {\\c&H0A9FFF&}BANGKIT{\\c&HFFFFFF&}\nDialogue: 0,0:00:08.36,0:00:08.88,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}LAGI{\\c&HFFFFFF&} PELAN\nDialogue: 0,0:00:08.88,0:00:09.40,Caption,,0,0,0,,{\\pos(540,1396)}LAGI {\\c&H0A9FFF&}PELAN{\\c&HFFFFFF&}\nDialogue: 0,0:00:09.40,0:00:09.92,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}PELAN{\\c&HFFFFFF&} DAN\nDialogue: 0,0:00:09.92,0:00:10.44,Caption,,0,0,0,,{\\pos(540,1396)}PELAN {\\c&H0A9FFF&}DAN{\\c&HFFFFFF&}\nDialogue: 0,0:00:10.44,0:00:10.96,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}AKHIRNYA{\\c&HFFFFFF&} BISA\nDialogue: 0,0:00:10.96,0:00:11.48,Caption,,0,0,0,,{\\pos(540,1396)}AKHIRNYA {\\c&H0A9FFF&}BISA{\\c&HFFFFFF&}\nDialogue: 0,0:00:11.48,0:00:12.00,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}BALIK{\\c&HFFFFFF&}\nDialogue: 1,0:00:00.00,0:00:03.00,Hook,,0,0,0,,{\\an7\\pos(133,232)\\p1\\c&H000000&\\alpha&H66&\\fad(0,200)}m 24 0 l 789 0 b 802.26 0 813 10.74 813 24 l 813 82 b 813 95.26 802.26 106 789 106 l 24 106 b 10.74 106 0 95.26 0 82 l 0 24 b 0 10.74 10.74 0 24 0{\\p0}\nDialogue: 2,0:00:00.00,0:00:03.00,Hook,,0,0,0,,{\\an5\\pos(539.5,279.0)\\fad(0,200)}Rugi 500 juta di umur 20\n"
+  },
+  {
+   "name": "edited",
+   "candidate": {
+    "id": "c3",
+    "start": 2.0,
+    "end": 14.0,
+    "predicted_score": null,
+    "hook_strength": null,
+    "emotion": "",
+    "reason": "",
+    "retention_notes": "",
+    "hook_text": "Bangkit lagi",
+    "title": "",
+    "descriptions": {
+     "tiktok": "",
+     "instagram": "",
+     "shorts": ""
+    },
+    "hashtags": [],
+    "window_id": null,
+    "window_score": null,
+    "origin": "manual",
+    "layout": "auto",
+    "aspect": "9:16",
+    "selected": false,
+    "edited": false,
+    "preset_id": "default",
+    "style_overrides": {
+     "caption": {},
+     "hook": {},
+     "watermark": {}
+    },
+    "word_edits": [
+     {
+      "at": 2.76,
+      "text": "RUGI",
+      "break_before": false,
+      "media": null,
+      "template": null
+     }
+    ],
+    "cue_edits": [],
+    "hook_start": 0.0,
+    "hook_secs": 3.0,
+    "layout_overrides": [],
+    "hook_kicker": "",
+    "text_layers": [],
+    "shapes": [],
+    "music": [],
+    "source_volume": 0.8,
+    "segments": [],
+    "overlays": [],
+    "transitions": [],
+    "framing": null,
+    "grade": {
+     "adjust": {
+      "temperature": 6500.0,
+      "tint": 0.0,
+      "saturation": 0.0,
+      "exposure": 0.0,
+      "brightness": 0.0,
+      "contrast": 0.0,
+      "highlights": 0.0,
+      "shadows": 0.0,
+      "whites": 0.0,
+      "blacks": 0.0,
+      "sharpen": 0.0,
+      "fade": 0.0,
+      "vignette": 0.0
+     },
+     "look": null,
+     "intensity": 100.0
+    },
+    "adjustment_layers": [],
+    "revision": 1
+   },
+   "metadata": {
+    "duration": 60.0,
+    "fps": 30.0,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264"
+   },
+   "captions": true,
+   "preview": {
+    "plan": {
+     "start": 2.0,
+     "end": 14.0,
+     "source_width": 1920,
+     "source_height": 1080,
+     "fps": 30.0,
+     "source_fps": 30.0,
+     "scenes": [
+      {
+       "start": 0.0,
+       "end": 12.0,
+       "layout": "track",
+       "panels": [
+        {
+         "area": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+         },
+         "crop_width": 608,
+         "crop_height": 1080,
+         "path": [
+          {
+           "at": 0.0,
+           "x": 656,
+           "y": 0
+          }
+         ],
+         "blur": false
+        }
+       ],
+       "picture": null,
+       "colour": null,
+       "framing": {
+        "transform": {
+         "x": 540.0,
+         "y": 960.0,
+         "scale": 3.1605,
+         "stretch_x": 1.0,
+         "stretch_y": 1.0,
+         "rotation": 0.0,
+         "flip_h": false,
+         "flip_v": false,
+         "opacity": 1.0
+        },
+        "crop": {
+         "left": 0.0,
+         "top": 0.0,
+         "right": 0.0,
+         "bottom": 0.0
+        },
+        "background": {
+         "kind": "blur",
+         "colour": "#000000",
+         "image": null
+        }
+       },
+       "image": null,
+       "keys_from": null,
+       "ignored": {}
+      }
+     ],
+     "width": 1080,
+     "height": 1920,
+     "safe_area": {
+      "x": 0,
+      "y": 232,
+      "width": 950,
+      "height": 1304
+     },
+     "captions": [
+      {
+       "start": 0.04,
+       "end": 1.08,
+       "lines": [
+        [
+         {
+          "text": "PERNAH",
+          "start": 0.04,
+          "end": 0.56
+         },
+         {
+          "text": "RUGI",
+          "start": 0.56,
+          "end": 1.08
+         }
+        ]
+       ],
+       "plain": [
+        "pernah RUGI"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 2.24,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": false,
+       "low": 0.0,
+       "high": 1.08,
+       "speed": 1.0,
+       "word_ats": [
+        2.24,
+        2.76
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 1.08,
+       "end": 2.12,
+       "lines": [
+        [
+         {
+          "text": "LIMA",
+          "start": 1.08,
+          "end": 1.6
+         },
+         {
+          "text": "RATUS",
+          "start": 1.6,
+          "end": 2.12
+         }
+        ]
+       ],
+       "plain": [
+        "lima ratus"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 3.28,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 1.08,
+       "high": 2.12,
+       "speed": 1.0,
+       "word_ats": [
+        3.28,
+        3.8
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 2.12,
+       "end": 3.16,
+       "lines": [
+        [
+         {
+          "text": "JUTA",
+          "start": 2.12,
+          "end": 2.64
+         },
+         {
+          "text": "SERIUS",
+          "start": 2.64,
+          "end": 3.16
+         }
+        ]
+       ],
+       "plain": [
+        "juta serius"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 4.32,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 2.12,
+       "high": 3.16,
+       "speed": 1.0,
+       "word_ats": [
+        4.32,
+        4.84
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 3.16,
+       "end": 4.2,
+       "lines": [
+        [
+         {
+          "text": "IYA",
+          "start": 3.16,
+          "end": 3.68
+         },
+         {
+          "text": "BENERAN",
+          "start": 3.68,
+          "end": 4.2
+         }
+        ]
+       ],
+       "plain": [
+        "iya beneran"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 5.36,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 3.16,
+       "high": 4.2,
+       "speed": 1.0,
+       "word_ats": [
+        5.36,
+        5.88
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 4.2,
+       "end": 5.24,
+       "lines": [
+        [
+         {
+          "text": "WAKTU",
+          "start": 4.2,
+          "end": 4.72
+         },
+         {
+          "text": "ITU",
+          "start": 4.72,
+          "end": 5.24
+         }
+        ]
+       ],
+       "plain": [
+        "waktu itu"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 6.4,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 4.2,
+       "high": 5.24,
+       "speed": 1.0,
+       "word_ats": [
+        6.4,
+        6.92
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 5.24,
+       "end": 6.28,
+       "lines": [
+        [
+         {
+          "text": "UMUR",
+          "start": 5.24,
+          "end": 5.76
+         },
+         {
+          "text": "DUA",
+          "start": 5.76,
+          "end": 6.28
+         }
+        ]
+       ],
+       "plain": [
+        "umur dua"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 7.44,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 5.24,
+       "high": 6.28,
+       "speed": 1.0,
+       "word_ats": [
+        7.44,
+        7.96
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 6.28,
+       "end": 7.32,
+       "lines": [
+        [
+         {
+          "text": "PULUH",
+          "start": 6.28,
+          "end": 6.8
+         },
+         {
+          "text": "TERUS",
+          "start": 6.8,
+          "end": 7.32
+         }
+        ]
+       ],
+       "plain": [
+        "puluh terus"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 8.48,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 6.28,
+       "high": 7.32,
+       "speed": 1.0,
+       "word_ats": [
+        8.48,
+        9.0
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 7.32,
+       "end": 8.36,
+       "lines": [
+        [
+         {
+          "text": "GUE",
+          "start": 7.32,
+          "end": 7.84
+         },
+         {
+          "text": "BANGKIT",
+          "start": 7.84,
+          "end": 8.36
+         }
+        ]
+       ],
+       "plain": [
+        "gue bangkit"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 9.52,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 7.32,
+       "high": 8.36,
+       "speed": 1.0,
+       "word_ats": [
+        9.52,
+        10.04
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 8.36,
+       "end": 9.4,
+       "lines": [
+        [
+         {
+          "text": "LAGI",
+          "start": 8.36,
+          "end": 8.88
+         },
+         {
+          "text": "PELAN",
+          "start": 8.88,
+          "end": 9.4
+         }
+        ]
+       ],
+       "plain": [
+        "lagi pelan"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 10.56,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 8.36,
+       "high": 9.4,
+       "speed": 1.0,
+       "word_ats": [
+        10.56,
+        11.08
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 9.4,
+       "end": 10.44,
+       "lines": [
+        [
+         {
+          "text": "PELAN",
+          "start": 9.4,
+          "end": 9.92
+         },
+         {
+          "text": "DAN",
+          "start": 9.92,
+          "end": 10.44
+         }
+        ]
+       ],
+       "plain": [
+        "pelan dan"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 11.6,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 9.4,
+       "high": 10.44,
+       "speed": 1.0,
+       "word_ats": [
+        11.6,
+        12.12
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 10.44,
+       "end": 11.48,
+       "lines": [
+        [
+         {
+          "text": "AKHIRNYA",
+          "start": 10.44,
+          "end": 10.96
+         },
+         {
+          "text": "BISA",
+          "start": 10.96,
+          "end": 11.48
+         }
+        ]
+       ],
+       "plain": [
+        "akhirnya bisa"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 12.64,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 10.44,
+       "high": 11.48,
+       "speed": 1.0,
+       "word_ats": [
+        12.64,
+        13.16
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 11.48,
+       "end": 12.0,
+       "lines": [
+        [
+         {
+          "text": "BALIK",
+          "start": 11.48,
+          "end": 12.0
+         }
+        ]
+       ],
+       "plain": [
+        "balik"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 13.68,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 11.48,
+       "high": 12.0,
+       "speed": 1.0,
+       "word_ats": [
+        13.68
+       ],
+       "cue_edit_ats": [
+        null
+       ]
+      }
+     ],
+     "hook": {
+      "lines": [
+       "Bangkit lagi"
+      ],
+      "start": 0.0,
+      "end": 3.0,
+      "area": {
+       "x": 321,
+       "y": 232,
+       "width": 438,
+       "height": 106
+      },
+      "size": 88.0,
+      "anchors": [
+       [
+        540.0,
+        297.4366197183099
+       ]
+      ],
+      "boxes": [
+       {
+        "x": 321,
+        "y": 232,
+        "width": 438,
+        "height": 106
+       }
+      ],
+      "emphasis": [
+       []
+      ],
+      "kicker": null,
+      "panel": null,
+      "quote": null
+     },
+     "caption_style": {
+      "font": "montserrat-extrabold",
+      "size": 110,
+      "colour": "#FFFFFF",
+      "active_colour": "#FF9F0A",
+      "outline": 7,
+      "outline_colour": "#000000",
+      "shadow": {
+       "colour": "#000000",
+       "opacity": 0.6,
+       "blur": 0.0,
+       "distance": 0.0,
+       "angle": 45.0
+      },
+      "tracking": 0.0,
+      "uppercase": true,
+      "highlight": "colour",
+      "padding_x": null,
+      "padding_y": null,
+      "radius": null,
+      "position": "auto",
+      "y": 1396,
+      "x": null,
+      "max_lines": 1,
+      "max_chars": 16,
+      "max_words": null,
+      "max_secs": 1.4,
+      "pause_secs": 0.5
+     },
+     "hook_style": {
+      "shape": "block",
+      "font": "montserrat-extrabold",
+      "size": 88,
+      "max_lines": 2,
+      "uppercase": false,
+      "align": "center",
+      "tracking": 0.0,
+      "line_height": 0.82,
+      "colour": "#FFFFFF",
+      "emphasis_colour": "#FFE600",
+      "outline": 0,
+      "outline_colour": "#000000",
+      "shadow": {
+       "colour": "#000000",
+       "opacity": 0.6,
+       "blur": 0.0,
+       "distance": 0.0,
+       "angle": 45.0
+      },
+      "box_colour": "#000000",
+      "box_opacity": 0.6,
+      "radius": 24,
+      "border": 0,
+      "border_colour": "#FFFFFF",
+      "panel": false,
+      "padding_x": null,
+      "padding_y": null,
+      "quote": false,
+      "quote_colour": "#22C55E",
+      "quote_place": "corner",
+      "kicker_colour": "#000000",
+      "kicker_box_colour": "#FFE600",
+      "position": "top",
+      "y": 232,
+      "x": null,
+      "animation_in": "none",
+      "animation_out": "fade",
+      "animation_ms": 200
+     },
+     "watermark": null,
+     "watermark_style": {
+      "kind": "none",
+      "text": "",
+      "font": "montserrat-extrabold",
+      "colour": "#FFFFFF",
+      "outline": true,
+      "logo": null,
+      "position": "top_right",
+      "x": 540,
+      "y": 960,
+      "size": 64,
+      "opacity": 0.8
+     },
+     "texts": [],
+     "audio": [],
+     "source_volume": 0.8,
+     "segments": [],
+     "overlays": [],
+     "behind": [],
+     "transitions": [],
+     "shapes": [],
+     "unused_cue_edits": [],
+     "cue_min_secs": 0.2,
+     "ducking": {
+      "lead_secs": 0.25,
+      "release_secs": 0.5,
+      "bridge_secs": 0.8
+     },
+     "grade": {
+      "adjust": {
+       "temperature": 6500.0,
+       "tint": 0.0,
+       "saturation": 0.0,
+       "exposure": 0.0,
+       "brightness": 0.0,
+       "contrast": 0.0,
+       "highlights": 0.0,
+       "shadows": 0.0,
+       "whites": 0.0,
+       "blacks": 0.0,
+       "sharpen": 0.0,
+       "fade": 0.0,
+       "vignette": 0.0
+      },
+      "look": null,
+      "intensity": 100.0
+     },
+     "adjustment_layers": []
+    },
+    "words": [
+     {
+      "text": "pernah",
+      "start": 0.04,
+      "end": 0.44,
+      "edit": null,
+      "at": 2.24,
+      "media": null
+     },
+     {
+      "text": "rugi",
+      "start": 0.56,
+      "end": 0.96,
+      "edit": {
+       "at": 2.76,
+       "text": "RUGI",
+       "break_before": false,
+       "media": null,
+       "template": null
+      },
+      "at": 2.76,
+      "media": null
+     },
+     {
+      "text": "lima",
+      "start": 1.08,
+      "end": 1.48,
+      "edit": null,
+      "at": 3.28,
+      "media": null
+     },
+     {
+      "text": "ratus",
+      "start": 1.6,
+      "end": 2.0,
+      "edit": null,
+      "at": 3.8,
+      "media": null
+     },
+     {
+      "text": "juta",
+      "start": 2.12,
+      "end": 2.52,
+      "edit": null,
+      "at": 4.32,
+      "media": null
+     },
+     {
+      "text": "serius",
+      "start": 2.64,
+      "end": 3.04,
+      "edit": null,
+      "at": 4.84,
+      "media": null
+     },
+     {
+      "text": "iya",
+      "start": 3.16,
+      "end": 3.56,
+      "edit": null,
+      "at": 5.36,
+      "media": null
+     },
+     {
+      "text": "beneran",
+      "start": 3.68,
+      "end": 4.08,
+      "edit": null,
+      "at": 5.88,
+      "media": null
+     },
+     {
+      "text": "waktu",
+      "start": 4.2,
+      "end": 4.6,
+      "edit": null,
+      "at": 6.4,
+      "media": null
+     },
+     {
+      "text": "itu",
+      "start": 4.72,
+      "end": 5.12,
+      "edit": null,
+      "at": 6.92,
+      "media": null
+     },
+     {
+      "text": "umur",
+      "start": 5.24,
+      "end": 5.64,
+      "edit": null,
+      "at": 7.44,
+      "media": null
+     },
+     {
+      "text": "dua",
+      "start": 5.76,
+      "end": 6.16,
+      "edit": null,
+      "at": 7.96,
+      "media": null
+     },
+     {
+      "text": "puluh",
+      "start": 6.28,
+      "end": 6.68,
+      "edit": null,
+      "at": 8.48,
+      "media": null
+     },
+     {
+      "text": "terus",
+      "start": 6.8,
+      "end": 7.2,
+      "edit": null,
+      "at": 9.0,
+      "media": null
+     },
+     {
+      "text": "gue",
+      "start": 7.32,
+      "end": 7.72,
+      "edit": null,
+      "at": 9.52,
+      "media": null
+     },
+     {
+      "text": "bangkit",
+      "start": 7.84,
+      "end": 8.24,
+      "edit": null,
+      "at": 10.04,
+      "media": null
+     },
+     {
+      "text": "lagi",
+      "start": 8.36,
+      "end": 8.76,
+      "edit": null,
+      "at": 10.56,
+      "media": null
+     },
+     {
+      "text": "pelan",
+      "start": 8.88,
+      "end": 9.28,
+      "edit": null,
+      "at": 11.08,
+      "media": null
+     },
+     {
+      "text": "pelan",
+      "start": 9.4,
+      "end": 9.8,
+      "edit": null,
+      "at": 11.6,
+      "media": null
+     },
+     {
+      "text": "dan",
+      "start": 9.92,
+      "end": 10.32,
+      "edit": null,
+      "at": 12.12,
+      "media": null
+     },
+     {
+      "text": "akhirnya",
+      "start": 10.44,
+      "end": 10.84,
+      "edit": null,
+      "at": 12.64,
+      "media": null
+     },
+     {
+      "text": "bisa",
+      "start": 10.96,
+      "end": 11.36,
+      "edit": null,
+      "at": 13.16,
+      "media": null
+     },
+     {
+      "text": "balik",
+      "start": 11.48,
+      "end": 11.88,
+      "edit": null,
+      "at": 13.68,
+      "media": null
+     }
+    ],
+    "words_source": "transcript",
+    "words_status": {
+     "main": "transcript"
+    },
+    "words_errors": {},
+    "analysed": false,
+    "mattes": [],
+    "matte_copies": []
+   },
+   "command": [
+    "-hide_banner",
+    "-nostdin",
+    "-nostats",
+    "-v",
+    "error",
+    "-y",
+    "-progress",
+    "pipe:1",
+    "-ss",
+    "2.000",
+    "-t",
+    "12.000",
+    "-i",
+    "/job/master.mp4",
+    "-filter_complex",
+    "[0:v]crop@s0p0=w=608:h=1080:x=656:y=0,scale=1080:1920:flags=lanczos,setsar=1[frame];[frame]ass=filename=/job/clips/.out.part.ass:fontsdir=/job/clips/.out.part.fonts,format=yuv420p,split=2[v][still];[still]select='gte(t\\,1.000)',trim=end_frame=1[poster];[0:a:0]volume=0.8[mix];[mix]aresample=48000[a]",
+    "-map",
+    "[v]",
+    "-map",
+    "[a]",
+    "-map_metadata",
+    "-1",
+    "-map_chapters",
+    "-1",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "fast",
+    "-crf",
+    "20",
+    "-maxrate",
+    "12M",
+    "-bufsize",
+    "12M",
+    "-profile:v",
+    "high",
+    "-g",
+    "60",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "192k",
+    "-movflags",
+    "+faststart",
+    "-f",
+    "mp4",
+    "/job/clips/.out.part.mp4",
+    "-map",
+    "[poster]",
+    "-frames:v",
+    "1",
+    "-q:v",
+    "3",
+    "-f",
+    "image2",
+    "-update",
+    "1",
+    "/job/clips/.out.part.jpg"
+   ],
+   "script": "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\nScaledBorderAndShadow: yes\nYCbCr Matrix: None\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Caption,Montserrat ExtraBold,110,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,7,0,5,0,0,0,1\nStyle: Hook,Montserrat ExtraBold,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:00.04,0:00:00.56,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}PERNAH{\\c&HFFFFFF&} RUGI\nDialogue: 0,0:00:00.56,0:00:01.08,Caption,,0,0,0,,{\\pos(540,1396)}PERNAH {\\c&H0A9FFF&}RUGI{\\c&HFFFFFF&}\nDialogue: 0,0:00:01.08,0:00:01.60,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}LIMA{\\c&HFFFFFF&} RATUS\nDialogue: 0,0:00:01.60,0:00:02.12,Caption,,0,0,0,,{\\pos(540,1396)}LIMA {\\c&H0A9FFF&}RATUS{\\c&HFFFFFF&}\nDialogue: 0,0:00:02.12,0:00:02.64,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}JUTA{\\c&HFFFFFF&} SERIUS\nDialogue: 0,0:00:02.64,0:00:03.16,Caption,,0,0,0,,{\\pos(540,1396)}JUTA {\\c&H0A9FFF&}SERIUS{\\c&HFFFFFF&}\nDialogue: 0,0:00:03.16,0:00:03.68,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}IYA{\\c&HFFFFFF&} BENERAN\nDialogue: 0,0:00:03.68,0:00:04.20,Caption,,0,0,0,,{\\pos(540,1396)}IYA {\\c&H0A9FFF&}BENERAN{\\c&HFFFFFF&}\nDialogue: 0,0:00:04.20,0:00:04.72,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}WAKTU{\\c&HFFFFFF&} ITU\nDialogue: 0,0:00:04.72,0:00:05.24,Caption,,0,0,0,,{\\pos(540,1396)}WAKTU {\\c&H0A9FFF&}ITU{\\c&HFFFFFF&}\nDialogue: 0,0:00:05.24,0:00:05.76,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}UMUR{\\c&HFFFFFF&} DUA\nDialogue: 0,0:00:05.76,0:00:06.28,Caption,,0,0,0,,{\\pos(540,1396)}UMUR {\\c&H0A9FFF&}DUA{\\c&HFFFFFF&}\nDialogue: 0,0:00:06.28,0:00:06.80,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}PULUH{\\c&HFFFFFF&} TERUS\nDialogue: 0,0:00:06.80,0:00:07.32,Caption,,0,0,0,,{\\pos(540,1396)}PULUH {\\c&H0A9FFF&}TERUS{\\c&HFFFFFF&}\nDialogue: 0,0:00:07.32,0:00:07.84,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}GUE{\\c&HFFFFFF&} BANGKIT\nDialogue: 0,0:00:07.84,0:00:08.36,Caption,,0,0,0,,{\\pos(540,1396)}GUE {\\c&H0A9FFF&}BANGKIT{\\c&HFFFFFF&}\nDialogue: 0,0:00:08.36,0:00:08.88,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}LAGI{\\c&HFFFFFF&} PELAN\nDialogue: 0,0:00:08.88,0:00:09.40,Caption,,0,0,0,,{\\pos(540,1396)}LAGI {\\c&H0A9FFF&}PELAN{\\c&HFFFFFF&}\nDialogue: 0,0:00:09.40,0:00:09.92,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}PELAN{\\c&HFFFFFF&} DAN\nDialogue: 0,0:00:09.92,0:00:10.44,Caption,,0,0,0,,{\\pos(540,1396)}PELAN {\\c&H0A9FFF&}DAN{\\c&HFFFFFF&}\nDialogue: 0,0:00:10.44,0:00:10.96,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}AKHIRNYA{\\c&HFFFFFF&} BISA\nDialogue: 0,0:00:10.96,0:00:11.48,Caption,,0,0,0,,{\\pos(540,1396)}AKHIRNYA {\\c&H0A9FFF&}BISA{\\c&HFFFFFF&}\nDialogue: 0,0:00:11.48,0:00:12.00,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}BALIK{\\c&HFFFFFF&}\nDialogue: 1,0:00:00.00,0:00:03.00,Hook,,0,0,0,,{\\an7\\pos(321,232)\\p1\\c&H000000&\\alpha&H66&\\fad(0,200)}m 24 0 l 414 0 b 427.26 0 438 10.74 438 24 l 438 82 b 438 95.26 427.26 106 414 106 l 24 106 b 10.74 106 0 95.26 0 82 l 0 24 b 0 10.74 10.74 0 24 0{\\p0}\nDialogue: 2,0:00:00.00,0:00:03.00,Hook,,0,0,0,,{\\an5\\pos(540,279.0)\\fad(0,200)}Bangkit lagi\n"
+  },
+  {
+   "name": "cut",
+   "candidate": {
+    "id": "c4",
+    "start": 2.0,
+    "end": 14.0,
+    "predicted_score": null,
+    "hook_strength": null,
+    "emotion": "",
+    "reason": "",
+    "retention_notes": "",
+    "hook_text": "",
+    "title": "",
+    "descriptions": {
+     "tiktok": "",
+     "instagram": "",
+     "shorts": ""
+    },
+    "hashtags": [],
+    "window_id": null,
+    "window_score": null,
+    "origin": "manual",
+    "layout": "auto",
+    "aspect": "9:16",
+    "selected": false,
+    "edited": false,
+    "preset_id": "default",
+    "style_overrides": {
+     "caption": {},
+     "hook": {},
+     "watermark": {}
+    },
+    "word_edits": [],
+    "cue_edits": [],
+    "hook_start": 0.0,
+    "hook_secs": 3.0,
+    "layout_overrides": [],
+    "hook_kicker": "",
+    "text_layers": [],
+    "shapes": [],
+    "music": [],
+    "source_volume": 1.0,
+    "segments": [
+     {
+      "id": "s1",
+      "start": 2.0,
+      "end": 6.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": null,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "s2",
+      "start": 8.0,
+      "end": 12.5,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.5,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": null,
+      "captions": null,
+      "fade_in": 0.3,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "s3",
+      "start": 12.5,
+      "end": 12.5,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": 1.0,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     }
+    ],
+    "overlays": [],
+    "transitions": [
+     {
+      "after": "s1",
+      "kind": "fade",
+      "secs": 0.5,
+      "sound": "linear",
+      "strength": null,
+      "colour": null,
+      "template": null
+     }
+    ],
+    "framing": null,
+    "grade": {
+     "adjust": {
+      "temperature": 6500.0,
+      "tint": 0.0,
+      "saturation": 0.0,
+      "exposure": 0.0,
+      "brightness": 0.0,
+      "contrast": 0.0,
+      "highlights": 0.0,
+      "shadows": 0.0,
+      "whites": 0.0,
+      "blacks": 0.0,
+      "sharpen": 0.0,
+      "fade": 0.0,
+      "vignette": 0.0
+     },
+     "look": null,
+     "intensity": 100.0
+    },
+    "adjustment_layers": [],
+    "revision": 1
+   },
+   "metadata": {
+    "duration": 60.0,
+    "fps": 30.0,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264"
+   },
+   "captions": true,
+   "preview": {
+    "plan": {
+     "start": 2.0,
+     "end": 14.0,
+     "source_width": 1920,
+     "source_height": 1080,
+     "fps": 30.0,
+     "source_fps": 30.0,
+     "scenes": [
+      {
+       "start": 0.0,
+       "end": 4.0,
+       "layout": "track",
+       "panels": [
+        {
+         "area": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+         },
+         "crop_width": 608,
+         "crop_height": 1080,
+         "path": [
+          {
+           "at": 0.0,
+           "x": 656,
+           "y": 0
+          }
+         ],
+         "blur": false
+        }
+       ],
+       "picture": null,
+       "colour": null,
+       "framing": {
+        "transform": {
+         "x": 540.0,
+         "y": 960.0,
+         "scale": 3.1605,
+         "stretch_x": 1.0,
+         "stretch_y": 1.0,
+         "rotation": 0.0,
+         "flip_h": false,
+         "flip_v": false,
+         "opacity": 1.0
+        },
+        "crop": {
+         "left": 0.0,
+         "top": 0.0,
+         "right": 0.0,
+         "bottom": 0.0
+        },
+        "background": {
+         "kind": "blur",
+         "colour": "#000000",
+         "image": null
+        }
+       },
+       "image": null,
+       "keys_from": null,
+       "ignored": {}
+      },
+      {
+       "start": 3.5,
+       "end": 6.5,
+       "layout": "track",
+       "panels": [
+        {
+         "area": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+         },
+         "crop_width": 608,
+         "crop_height": 1080,
+         "path": [
+          {
+           "at": 3.5,
+           "x": 656,
+           "y": 0
+          }
+         ],
+         "blur": false
+        }
+       ],
+       "picture": null,
+       "colour": null,
+       "framing": {
+        "transform": {
+         "x": 540.0,
+         "y": 960.0,
+         "scale": 3.1605,
+         "stretch_x": 1.0,
+         "stretch_y": 1.0,
+         "rotation": 0.0,
+         "flip_h": false,
+         "flip_v": false,
+         "opacity": 1.0
+        },
+        "crop": {
+         "left": 0.0,
+         "top": 0.0,
+         "right": 0.0,
+         "bottom": 0.0
+        },
+        "background": {
+         "kind": "blur",
+         "colour": "#000000",
+         "image": null
+        }
+       },
+       "image": null,
+       "keys_from": null,
+       "ignored": {}
+      },
+      {
+       "start": 6.5,
+       "end": 7.5,
+       "layout": "track",
+       "panels": [
+        {
+         "area": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+         },
+         "crop_width": 608,
+         "crop_height": 1080,
+         "path": [
+          {
+           "at": 6.5,
+           "x": 656,
+           "y": 0
+          }
+         ],
+         "blur": false
+        }
+       ],
+       "picture": null,
+       "colour": null,
+       "framing": {
+        "transform": {
+         "x": 540.0,
+         "y": 960.0,
+         "scale": 3.1605,
+         "stretch_x": 1.0,
+         "stretch_y": 1.0,
+         "rotation": 0.0,
+         "flip_h": false,
+         "flip_v": false,
+         "opacity": 1.0
+        },
+        "crop": {
+         "left": 0.0,
+         "top": 0.0,
+         "right": 0.0,
+         "bottom": 0.0
+        },
+        "background": {
+         "kind": "blur",
+         "colour": "#000000",
+         "image": null
+        }
+       },
+       "image": null,
+       "keys_from": null,
+       "ignored": {}
+      }
+     ],
+     "width": 1080,
+     "height": 1920,
+     "safe_area": {
+      "x": 0,
+      "y": 232,
+      "width": 950,
+      "height": 1304
+     },
+     "captions": [
+      {
+       "start": 0.05,
+       "end": 1.09,
+       "lines": [
+        [
+         {
+          "text": "PERNAH",
+          "start": 0.05,
+          "end": 0.57
+         },
+         {
+          "text": "RUGI",
+          "start": 0.57,
+          "end": 1.09
+         }
+        ]
+       ],
+       "plain": [
+        "PERNAH RUGI"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 2.25,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": false,
+       "low": 0.0,
+       "high": 1.09,
+       "speed": 1.0,
+       "word_ats": [
+        2.25,
+        2.77
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 1.09,
+       "end": 2.13,
+       "lines": [
+        [
+         {
+          "text": "LIMA",
+          "start": 1.09,
+          "end": 1.61
+         },
+         {
+          "text": "RATUS",
+          "start": 1.61,
+          "end": 2.13
+         }
+        ]
+       ],
+       "plain": [
+        "LIMA RATUS"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 3.29,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 1.09,
+       "high": 2.13,
+       "speed": 1.0,
+       "word_ats": [
+        3.29,
+        3.81
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 2.13,
+       "end": 3.17,
+       "lines": [
+        [
+         {
+          "text": "JUTA",
+          "start": 2.13,
+          "end": 2.65
+         },
+         {
+          "text": "SERIUS",
+          "start": 2.65,
+          "end": 3.17
+         }
+        ]
+       ],
+       "plain": [
+        "JUTA SERIUS"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 4.33,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 2.13,
+       "high": 3.17,
+       "speed": 1.0,
+       "word_ats": [
+        4.33,
+        4.85
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 3.17,
+       "end": 3.75,
+       "lines": [
+        [
+         {
+          "text": "IYA",
+          "start": 3.17,
+          "end": 3.75
+         }
+        ]
+       ],
+       "plain": [
+        "IYA"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 5.37,
+        "media": null
+       },
+       "edited": false,
+       "joinable": true,
+       "needs_join": true,
+       "low": 3.17,
+       "high": 3.75,
+       "speed": 1.0,
+       "word_ats": [
+        5.37
+       ],
+       "cue_edit_ats": [
+        null
+       ]
+      },
+      {
+       "start": 3.75,
+       "end": 4.727,
+       "lines": [
+        [
+         {
+          "text": "PULUH",
+          "start": 3.75,
+          "end": 4.033
+         },
+         {
+          "text": "TERUS",
+          "start": 4.033,
+          "end": 4.38
+         },
+         {
+          "text": "GUE",
+          "start": 4.38,
+          "end": 4.727
+         }
+        ]
+       ],
+       "plain": [
+        "puluh terus gue"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 8.48,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": false,
+       "low": 3.75,
+       "high": 4.727,
+       "speed": 1.5,
+       "word_ats": [
+        8.48,
+        9.0,
+        9.52
+       ],
+       "cue_edit_ats": [
+        null,
+        null,
+        null
+       ]
+      },
+      {
+       "start": 4.727,
+       "end": 5.42,
+       "lines": [
+        [
+         {
+          "text": "BANGKIT",
+          "start": 4.727,
+          "end": 5.073
+         },
+         {
+          "text": "LAGI",
+          "start": 5.073,
+          "end": 5.42
+         }
+        ]
+       ],
+       "plain": [
+        "bangkit lagi"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 10.04,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": false,
+       "low": 4.727,
+       "high": 5.42,
+       "speed": 1.5,
+       "word_ats": [
+        10.04,
+        10.56
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 5.42,
+       "end": 6.5,
+       "lines": [
+        [
+         {
+          "text": "PELAN",
+          "start": 5.42,
+          "end": 5.767
+         },
+         {
+          "text": "PELAN",
+          "start": 5.767,
+          "end": 6.113
+         },
+         {
+          "text": "DAN",
+          "start": 6.113,
+          "end": 6.5
+         }
+        ]
+       ],
+       "plain": [
+        "pelan pelan dan"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 11.08,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": false,
+       "low": 5.42,
+       "high": 6.5,
+       "speed": 1.5,
+       "word_ats": [
+        11.08,
+        11.6,
+        12.12
+       ],
+       "cue_edit_ats": [
+        null,
+        null,
+        null
+       ]
+      }
+     ],
+     "hook": null,
+     "caption_style": {
+      "font": "montserrat-extrabold",
+      "size": 110,
+      "colour": "#FFFFFF",
+      "active_colour": "#FF9F0A",
+      "outline": 7,
+      "outline_colour": "#000000",
+      "shadow": {
+       "colour": "#000000",
+       "opacity": 0.6,
+       "blur": 0.0,
+       "distance": 0.0,
+       "angle": 45.0
+      },
+      "tracking": 0.0,
+      "uppercase": true,
+      "highlight": "colour",
+      "padding_x": null,
+      "padding_y": null,
+      "radius": null,
+      "position": "auto",
+      "y": 1396,
+      "x": null,
+      "max_lines": 1,
+      "max_chars": 16,
+      "max_words": null,
+      "max_secs": 1.4,
+      "pause_secs": 0.5
+     },
+     "hook_style": {
+      "shape": "block",
+      "font": "montserrat-extrabold",
+      "size": 88,
+      "max_lines": 2,
+      "uppercase": false,
+      "align": "center",
+      "tracking": 0.0,
+      "line_height": 0.82,
+      "colour": "#FFFFFF",
+      "emphasis_colour": "#FFE600",
+      "outline": 0,
+      "outline_colour": "#000000",
+      "shadow": {
+       "colour": "#000000",
+       "opacity": 0.6,
+       "blur": 0.0,
+       "distance": 0.0,
+       "angle": 45.0
+      },
+      "box_colour": "#000000",
+      "box_opacity": 0.6,
+      "radius": 24,
+      "border": 0,
+      "border_colour": "#FFFFFF",
+      "panel": false,
+      "padding_x": null,
+      "padding_y": null,
+      "quote": false,
+      "quote_colour": "#22C55E",
+      "quote_place": "corner",
+      "kicker_colour": "#000000",
+      "kicker_box_colour": "#FFE600",
+      "position": "top",
+      "y": 232,
+      "x": null,
+      "animation_in": "none",
+      "animation_out": "fade",
+      "animation_ms": 200
+     },
+     "watermark": null,
+     "watermark_style": {
+      "kind": "none",
+      "text": "",
+      "font": "montserrat-extrabold",
+      "colour": "#FFFFFF",
+      "outline": true,
+      "logo": null,
+      "position": "top_right",
+      "x": 540,
+      "y": 960,
+      "size": 64,
+      "opacity": 0.8
+     },
+     "texts": [],
+     "audio": [],
+     "source_volume": 1.0,
+     "segments": [
+      {
+       "start": 0.0,
+       "end": 4.0,
+       "source_start": 2.0,
+       "source_end": 6.0,
+       "media": null,
+       "volume": 1.0,
+       "silent": false,
+       "scenes": 1,
+       "gain": [],
+       "id": "s1",
+       "speed": 1.0,
+       "reverse": false,
+       "hold": null,
+       "pitch": false,
+       "read_from": null,
+       "fade_in": 0.0,
+       "fade_out": 0.0,
+       "muted": false,
+       "grade": {
+        "adjust": {
+         "temperature": 6500.0,
+         "tint": 0.0,
+         "saturation": 0.0,
+         "exposure": 0.0,
+         "brightness": 0.0,
+         "contrast": 0.0,
+         "highlights": 0.0,
+         "shadows": 0.0,
+         "whites": 0.0,
+         "blacks": 0.0,
+         "sharpen": 0.0,
+         "fade": 0.0,
+         "vignette": 0.0
+        },
+        "look": null,
+        "intensity": 100.0
+       },
+       "audio_effects": [],
+       "video_effects": [],
+       "background_removal": null,
+       "background": null,
+       "matte": null
+      },
+      {
+       "start": 3.5,
+       "end": 6.5,
+       "source_start": 8.0,
+       "source_end": 12.5,
+       "media": null,
+       "volume": 1.0,
+       "silent": false,
+       "scenes": 1,
+       "gain": [],
+       "id": "s2",
+       "speed": 1.5,
+       "reverse": false,
+       "hold": null,
+       "pitch": false,
+       "read_from": null,
+       "fade_in": 0.3,
+       "fade_out": 0.0,
+       "muted": false,
+       "grade": {
+        "adjust": {
+         "temperature": 6500.0,
+         "tint": 0.0,
+         "saturation": 0.0,
+         "exposure": 0.0,
+         "brightness": 0.0,
+         "contrast": 0.0,
+         "highlights": 0.0,
+         "shadows": 0.0,
+         "whites": 0.0,
+         "blacks": 0.0,
+         "sharpen": 0.0,
+         "fade": 0.0,
+         "vignette": 0.0
+        },
+        "look": null,
+        "intensity": 100.0
+       },
+       "audio_effects": [],
+       "video_effects": [],
+       "background_removal": null,
+       "background": null,
+       "matte": null
+      },
+      {
+       "start": 6.5,
+       "end": 7.5,
+       "source_start": 12.5,
+       "source_end": 12.5,
+       "media": null,
+       "volume": 1.0,
+       "silent": false,
+       "scenes": 1,
+       "gain": [],
+       "id": "s3",
+       "speed": 1.0,
+       "reverse": false,
+       "hold": 1.0,
+       "pitch": false,
+       "read_from": null,
+       "fade_in": 0.0,
+       "fade_out": 0.0,
+       "muted": false,
+       "grade": {
+        "adjust": {
+         "temperature": 6500.0,
+         "tint": 0.0,
+         "saturation": 0.0,
+         "exposure": 0.0,
+         "brightness": 0.0,
+         "contrast": 0.0,
+         "highlights": 0.0,
+         "shadows": 0.0,
+         "whites": 0.0,
+         "blacks": 0.0,
+         "sharpen": 0.0,
+         "fade": 0.0,
+         "vignette": 0.0
+        },
+        "look": null,
+        "intensity": 100.0
+       },
+       "audio_effects": [],
+       "video_effects": [],
+       "background_removal": null,
+       "background": null,
+       "matte": null
+      }
+     ],
+     "overlays": [],
+     "behind": [],
+     "transitions": [
+      {
+       "kind": "fade",
+       "start": 3.5,
+       "end": 4.0,
+       "sound": "linear",
+       "strength": null,
+       "colour": null
+      }
+     ],
+     "shapes": [],
+     "unused_cue_edits": [],
+     "cue_min_secs": 0.2,
+     "ducking": {
+      "lead_secs": 0.25,
+      "release_secs": 0.5,
+      "bridge_secs": 0.8
+     },
+     "grade": {
+      "adjust": {
+       "temperature": 6500.0,
+       "tint": 0.0,
+       "saturation": 0.0,
+       "exposure": 0.0,
+       "brightness": 0.0,
+       "contrast": 0.0,
+       "highlights": 0.0,
+       "shadows": 0.0,
+       "whites": 0.0,
+       "blacks": 0.0,
+       "sharpen": 0.0,
+       "fade": 0.0,
+       "vignette": 0.0
+      },
+      "look": null,
+      "intensity": 100.0
+     },
+     "adjustment_layers": []
+    },
+    "words": [
+     {
+      "text": "PERNAH",
+      "start": 0.05,
+      "end": 0.45,
+      "edit": null,
+      "at": 2.25,
+      "media": null
+     },
+     {
+      "text": "RUGI",
+      "start": 0.57,
+      "end": 0.97,
+      "edit": null,
+      "at": 2.77,
+      "media": null
+     },
+     {
+      "text": "LIMA",
+      "start": 1.09,
+      "end": 1.49,
+      "edit": null,
+      "at": 3.29,
+      "media": null
+     },
+     {
+      "text": "RATUS",
+      "start": 1.61,
+      "end": 2.01,
+      "edit": null,
+      "at": 3.81,
+      "media": null
+     },
+     {
+      "text": "JUTA",
+      "start": 2.13,
+      "end": 2.53,
+      "edit": null,
+      "at": 4.33,
+      "media": null
+     },
+     {
+      "text": "SERIUS",
+      "start": 2.65,
+      "end": 3.05,
+      "edit": null,
+      "at": 4.85,
+      "media": null
+     },
+     {
+      "text": "IYA",
+      "start": 3.17,
+      "end": 3.57,
+      "edit": null,
+      "at": 5.37,
+      "media": null
+     },
+     {
+      "text": "BENERAN",
+      "start": 3.69,
+      "end": 4.09,
+      "edit": null,
+      "at": 5.89,
+      "media": null
+     },
+     {
+      "text": "puluh",
+      "start": 4.187,
+      "end": 4.453,
+      "edit": null,
+      "at": 8.48,
+      "media": null
+     },
+     {
+      "text": "terus",
+      "start": 4.533,
+      "end": 4.8,
+      "edit": null,
+      "at": 9.0,
+      "media": null
+     },
+     {
+      "text": "gue",
+      "start": 4.88,
+      "end": 5.147,
+      "edit": null,
+      "at": 9.52,
+      "media": null
+     },
+     {
+      "text": "bangkit",
+      "start": 5.227,
+      "end": 5.493,
+      "edit": null,
+      "at": 10.04,
+      "media": null
+     },
+     {
+      "text": "lagi",
+      "start": 5.573,
+      "end": 5.84,
+      "edit": null,
+      "at": 10.56,
+      "media": null
+     },
+     {
+      "text": "pelan",
+      "start": 5.92,
+      "end": 6.187,
+      "edit": null,
+      "at": 11.08,
+      "media": null
+     },
+     {
+      "text": "pelan",
+      "start": 6.267,
+      "end": 6.533,
+      "edit": null,
+      "at": 11.6,
+      "media": null
+     },
+     {
+      "text": "dan",
+      "start": 6.613,
+      "end": 6.88,
+      "edit": null,
+      "at": 12.12,
+      "media": null
+     }
+    ],
+    "words_source": "transcript",
+    "words_status": {
+     "s1": "clip",
+     "s2": "transcript",
+     "s3": "none"
+    },
+    "words_errors": {},
+    "analysed": false,
+    "mattes": [],
+    "matte_copies": []
+   },
+   "command": [
+    "-hide_banner",
+    "-nostdin",
+    "-nostats",
+    "-v",
+    "error",
+    "-y",
+    "-progress",
+    "pipe:1",
+    "-ss",
+    "2.000",
+    "-t",
+    "4.000",
+    "-i",
+    "/job/master.mp4",
+    "-ss",
+    "8.000",
+    "-t",
+    "4.500",
+    "-i",
+    "/job/master.mp4",
+    "-ss",
+    "12.500",
+    "-t",
+    "0.500",
+    "-i",
+    "/job/master.mp4",
+    "-filter_complex",
+    "[0:v]crop@g0s0p0=w=608:h=1080:x=656:y=0,scale=1080:1920:flags=lanczos,setsar=1[g0];[1:v]settb=AVTB,setpts=(PTS-STARTPTS)/1.5-3.33333e-05/TB,fps=30:round=up,crop@g1s0p0=w=608:h=1080:x=656:y=0,scale=1080:1920:flags=lanczos,setsar=1[g1];[2:v]trim=end_frame=1,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=1.000,trim=duration=1.000,crop@g2s0p0=w=608:h=1080:x=656:y=0,scale=1080:1920:flags=lanczos,setsar=1[g2];[g0]fps=30,settb=AVTB,format=yuv420p[n0];[g1]fps=30,settb=AVTB,format=yuv420p[n1];[g2]fps=30,settb=AVTB,format=yuv420p[n2];[n0][n1]xfade=transition=fade:duration=0.500:offset=3.500[vj1];[vj1][n2]concat=n=2:v=1:a=0[frame];[frame]ass=filename=/job/clips/.out.part.ass:fontsdir=/job/clips/.out.part.fonts,format=yuv420p,split=2[v][still];[still]select='gte(t\\,1.000)',trim=end_frame=1[poster];[0:a:0]volume=1,aformat=sample_rates=48000:channel_layouts=stereo[a0];[1:a:0]atempo=1.5,asetpts=PTS-STARTPTS,volume=1,afade=t=in:st=0:d=0.3,aformat=sample_rates=48000:channel_layouts=stereo[a1];anullsrc=r=48000:cl=stereo,atrim=duration=1.000[a2];[a0][a1]acrossfade=d=0.500[aj1];[aj1][a2]concat=n=2:v=0:a=1[srcv];[srcv]aresample=48000[a]",
+    "-map",
+    "[v]",
+    "-map",
+    "[a]",
+    "-map_metadata",
+    "-1",
+    "-map_chapters",
+    "-1",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "fast",
+    "-crf",
+    "20",
+    "-maxrate",
+    "12M",
+    "-bufsize",
+    "12M",
+    "-profile:v",
+    "high",
+    "-g",
+    "60",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "192k",
+    "-movflags",
+    "+faststart",
+    "-f",
+    "mp4",
+    "/job/clips/.out.part.mp4",
+    "-map",
+    "[poster]",
+    "-frames:v",
+    "1",
+    "-q:v",
+    "3",
+    "-f",
+    "image2",
+    "-update",
+    "1",
+    "/job/clips/.out.part.jpg"
+   ],
+   "script": "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\nScaledBorderAndShadow: yes\nYCbCr Matrix: None\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Caption,Montserrat ExtraBold,110,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,7,0,5,0,0,0,1\nStyle: Hook,Montserrat ExtraBold,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:00.05,0:00:00.57,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}PERNAH{\\c&HFFFFFF&} RUGI\nDialogue: 0,0:00:00.57,0:00:01.09,Caption,,0,0,0,,{\\pos(540,1396)}PERNAH {\\c&H0A9FFF&}RUGI{\\c&HFFFFFF&}\nDialogue: 0,0:00:01.09,0:00:01.61,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}LIMA{\\c&HFFFFFF&} RATUS\nDialogue: 0,0:00:01.61,0:00:02.13,Caption,,0,0,0,,{\\pos(540,1396)}LIMA {\\c&H0A9FFF&}RATUS{\\c&HFFFFFF&}\nDialogue: 0,0:00:02.13,0:00:02.65,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}JUTA{\\c&HFFFFFF&} SERIUS\nDialogue: 0,0:00:02.65,0:00:03.17,Caption,,0,0,0,,{\\pos(540,1396)}JUTA {\\c&H0A9FFF&}SERIUS{\\c&HFFFFFF&}\nDialogue: 0,0:00:03.17,0:00:03.75,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}IYA{\\c&HFFFFFF&}\nDialogue: 0,0:00:03.75,0:00:04.03,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}PULUH{\\c&HFFFFFF&} TERUS GUE\nDialogue: 0,0:00:04.03,0:00:04.38,Caption,,0,0,0,,{\\pos(540,1396)}PULUH {\\c&H0A9FFF&}TERUS{\\c&HFFFFFF&} GUE\nDialogue: 0,0:00:04.38,0:00:04.73,Caption,,0,0,0,,{\\pos(540,1396)}PULUH TERUS {\\c&H0A9FFF&}GUE{\\c&HFFFFFF&}\nDialogue: 0,0:00:04.73,0:00:05.07,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}BANGKIT{\\c&HFFFFFF&} LAGI\nDialogue: 0,0:00:05.07,0:00:05.42,Caption,,0,0,0,,{\\pos(540,1396)}BANGKIT {\\c&H0A9FFF&}LAGI{\\c&HFFFFFF&}\nDialogue: 0,0:00:05.42,0:00:05.77,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}PELAN{\\c&HFFFFFF&} PELAN DAN\nDialogue: 0,0:00:05.77,0:00:06.11,Caption,,0,0,0,,{\\pos(540,1396)}PELAN {\\c&H0A9FFF&}PELAN{\\c&HFFFFFF&} DAN\nDialogue: 0,0:00:06.11,0:00:06.50,Caption,,0,0,0,,{\\pos(540,1396)}PELAN PELAN {\\c&H0A9FFF&}DAN{\\c&HFFFFFF&}\n"
+  },
+  {
+   "name": "manual",
+   "candidate": {
+    "id": "c5",
+    "start": 2.0,
+    "end": 14.0,
+    "predicted_score": null,
+    "hook_strength": null,
+    "emotion": "",
+    "reason": "",
+    "retention_notes": "",
+    "hook_text": "",
+    "title": "",
+    "descriptions": {
+     "tiktok": "",
+     "instagram": "",
+     "shorts": ""
+    },
+    "hashtags": [],
+    "window_id": null,
+    "window_score": null,
+    "origin": "manual",
+    "layout": "manual",
+    "aspect": "1:1",
+    "selected": false,
+    "edited": false,
+    "preset_id": "default",
+    "style_overrides": {
+     "caption": {},
+     "hook": {},
+     "watermark": {}
+    },
+    "word_edits": [],
+    "cue_edits": [],
+    "hook_start": 0.0,
+    "hook_secs": 3.0,
+    "layout_overrides": [],
+    "hook_kicker": "",
+    "text_layers": [],
+    "shapes": [],
+    "music": [],
+    "source_volume": 1.0,
+    "segments": [],
+    "overlays": [],
+    "transitions": [],
+    "framing": null,
+    "grade": {
+     "adjust": {
+      "temperature": 6500.0,
+      "tint": 0.0,
+      "saturation": 0.0,
+      "exposure": 0.0,
+      "brightness": 0.0,
+      "contrast": 0.0,
+      "highlights": 0.0,
+      "shadows": 0.0,
+      "whites": 0.0,
+      "blacks": 0.0,
+      "sharpen": 0.0,
+      "fade": 0.0,
+      "vignette": 0.0
+     },
+     "look": null,
+     "intensity": 100.0
+    },
+    "adjustment_layers": [],
+    "revision": 1
+   },
+   "metadata": {
+    "duration": 60.0,
+    "fps": 25.0,
+    "width": 1080,
+    "height": 1920,
+    "codec": "h264"
+   },
+   "captions": true,
+   "preview": {
+    "plan": {
+     "start": 2.0,
+     "end": 14.0,
+     "source_width": 1080,
+     "source_height": 1920,
+     "fps": 25.0,
+     "source_fps": 25.0,
+     "scenes": [
+      {
+       "start": 0.0,
+       "end": 12.0,
+       "layout": "manual",
+       "panels": [
+        {
+         "area": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1080
+         },
+         "crop_width": 1080,
+         "crop_height": 1080,
+         "path": [
+          {
+           "at": 0.0,
+           "x": 0,
+           "y": 420
+          }
+         ],
+         "blur": true
+        }
+       ],
+       "picture": {
+        "crop": {
+         "x": 0,
+         "y": 0,
+         "width": 1080,
+         "height": 1920
+        },
+        "item_size": [
+         1080,
+         1920
+        ],
+        "width": 608,
+        "height": 1080,
+        "centre": [
+         540.0,
+         540.0
+        ],
+        "rotation": 0.0,
+        "flip_h": false,
+        "flip_v": false,
+        "opacity": 1.0,
+        "bounds": {
+         "x": 236,
+         "y": 0,
+         "width": 608,
+         "height": 1080
+        },
+        "radius": 0.0,
+        "border": null,
+        "shadow": null,
+        "motion": {},
+        "unscaled": null
+       },
+       "colour": null,
+       "framing": {
+        "transform": {
+         "x": 540.0,
+         "y": 540.0,
+         "scale": 1.0,
+         "stretch_x": 1.0,
+         "stretch_y": 1.0,
+         "rotation": 0.0,
+         "flip_h": false,
+         "flip_v": false,
+         "opacity": 1.0
+        },
+        "crop": {
+         "left": 0.0,
+         "top": 0.0,
+         "right": 0.0,
+         "bottom": 0.0
+        },
+        "background": {
+         "kind": "blur",
+         "colour": "#000000",
+         "image": null
+        }
+       },
+       "image": null,
+       "keys_from": null,
+       "ignored": {}
+      }
+     ],
+     "width": 1080,
+     "height": 1080,
+     "safe_area": {
+      "x": 54,
+      "y": 54,
+      "width": 972,
+      "height": 972
+     },
+     "captions": [
+      {
+       "start": 0.04,
+       "end": 1.08,
+       "lines": [
+        [
+         {
+          "text": "PERNAH",
+          "start": 0.04,
+          "end": 0.56
+         },
+         {
+          "text": "RUGI",
+          "start": 0.56,
+          "end": 1.08
+         }
+        ]
+       ],
+       "plain": [
+        "pernah rugi"
+       ],
+       "area": {
+        "x": 130,
+        "y": 786,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 2.24,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": false,
+       "low": 0.0,
+       "high": 1.08,
+       "speed": 1.0,
+       "word_ats": [
+        2.24,
+        2.76
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 1.08,
+       "end": 2.12,
+       "lines": [
+        [
+         {
+          "text": "LIMA",
+          "start": 1.08,
+          "end": 1.6
+         },
+         {
+          "text": "RATUS",
+          "start": 1.6,
+          "end": 2.12
+         }
+        ]
+       ],
+       "plain": [
+        "lima ratus"
+       ],
+       "area": {
+        "x": 130,
+        "y": 786,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 3.28,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 1.08,
+       "high": 2.12,
+       "speed": 1.0,
+       "word_ats": [
+        3.28,
+        3.8
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 2.12,
+       "end": 3.16,
+       "lines": [
+        [
+         {
+          "text": "JUTA",
+          "start": 2.12,
+          "end": 2.64
+         },
+         {
+          "text": "SERIUS",
+          "start": 2.64,
+          "end": 3.16
+         }
+        ]
+       ],
+       "plain": [
+        "juta serius"
+       ],
+       "area": {
+        "x": 130,
+        "y": 786,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 4.32,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 2.12,
+       "high": 3.16,
+       "speed": 1.0,
+       "word_ats": [
+        4.32,
+        4.84
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 3.16,
+       "end": 4.2,
+       "lines": [
+        [
+         {
+          "text": "IYA",
+          "start": 3.16,
+          "end": 3.68
+         },
+         {
+          "text": "BENERAN",
+          "start": 3.68,
+          "end": 4.2
+         }
+        ]
+       ],
+       "plain": [
+        "iya beneran"
+       ],
+       "area": {
+        "x": 130,
+        "y": 786,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 5.36,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 3.16,
+       "high": 4.2,
+       "speed": 1.0,
+       "word_ats": [
+        5.36,
+        5.88
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 4.2,
+       "end": 5.24,
+       "lines": [
+        [
+         {
+          "text": "WAKTU",
+          "start": 4.2,
+          "end": 4.72
+         },
+         {
+          "text": "ITU",
+          "start": 4.72,
+          "end": 5.24
+         }
+        ]
+       ],
+       "plain": [
+        "waktu itu"
+       ],
+       "area": {
+        "x": 130,
+        "y": 786,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 6.4,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 4.2,
+       "high": 5.24,
+       "speed": 1.0,
+       "word_ats": [
+        6.4,
+        6.92
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 5.24,
+       "end": 6.28,
+       "lines": [
+        [
+         {
+          "text": "UMUR",
+          "start": 5.24,
+          "end": 5.76
+         },
+         {
+          "text": "DUA",
+          "start": 5.76,
+          "end": 6.28
+         }
+        ]
+       ],
+       "plain": [
+        "umur dua"
+       ],
+       "area": {
+        "x": 130,
+        "y": 786,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 7.44,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 5.24,
+       "high": 6.28,
+       "speed": 1.0,
+       "word_ats": [
+        7.44,
+        7.96
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 6.28,
+       "end": 7.32,
+       "lines": [
+        [
+         {
+          "text": "PULUH",
+          "start": 6.28,
+          "end": 6.8
+         },
+         {
+          "text": "TERUS",
+          "start": 6.8,
+          "end": 7.32
+         }
+        ]
+       ],
+       "plain": [
+        "puluh terus"
+       ],
+       "area": {
+        "x": 130,
+        "y": 786,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 8.48,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 6.28,
+       "high": 7.32,
+       "speed": 1.0,
+       "word_ats": [
+        8.48,
+        9.0
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 7.32,
+       "end": 8.36,
+       "lines": [
+        [
+         {
+          "text": "GUE",
+          "start": 7.32,
+          "end": 7.84
+         },
+         {
+          "text": "BANGKIT",
+          "start": 7.84,
+          "end": 8.36
+         }
+        ]
+       ],
+       "plain": [
+        "gue bangkit"
+       ],
+       "area": {
+        "x": 130,
+        "y": 786,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 9.52,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 7.32,
+       "high": 8.36,
+       "speed": 1.0,
+       "word_ats": [
+        9.52,
+        10.04
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 8.36,
+       "end": 9.4,
+       "lines": [
+        [
+         {
+          "text": "LAGI",
+          "start": 8.36,
+          "end": 8.88
+         },
+         {
+          "text": "PELAN",
+          "start": 8.88,
+          "end": 9.4
+         }
+        ]
+       ],
+       "plain": [
+        "lagi pelan"
+       ],
+       "area": {
+        "x": 130,
+        "y": 786,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 10.56,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 8.36,
+       "high": 9.4,
+       "speed": 1.0,
+       "word_ats": [
+        10.56,
+        11.08
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 9.4,
+       "end": 10.44,
+       "lines": [
+        [
+         {
+          "text": "PELAN",
+          "start": 9.4,
+          "end": 9.92
+         },
+         {
+          "text": "DAN",
+          "start": 9.92,
+          "end": 10.44
+         }
+        ]
+       ],
+       "plain": [
+        "pelan dan"
+       ],
+       "area": {
+        "x": 130,
+        "y": 786,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 11.6,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 9.4,
+       "high": 10.44,
+       "speed": 1.0,
+       "word_ats": [
+        11.6,
+        12.12
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 10.44,
+       "end": 11.48,
+       "lines": [
+        [
+         {
+          "text": "AKHIRNYA",
+          "start": 10.44,
+          "end": 10.96
+         },
+         {
+          "text": "BISA",
+          "start": 10.96,
+          "end": 11.48
+         }
+        ]
+       ],
+       "plain": [
+        "akhirnya bisa"
+       ],
+       "area": {
+        "x": 130,
+        "y": 786,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 12.64,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 10.44,
+       "high": 11.48,
+       "speed": 1.0,
+       "word_ats": [
+        12.64,
+        13.16
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 11.48,
+       "end": 12.0,
+       "lines": [
+        [
+         {
+          "text": "BALIK",
+          "start": 11.48,
+          "end": 12.0
+         }
+        ]
+       ],
+       "plain": [
+        "balik"
+       ],
+       "area": {
+        "x": 130,
+        "y": 786,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 13.68,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 11.48,
+       "high": 12.0,
+       "speed": 1.0,
+       "word_ats": [
+        13.68
+       ],
+       "cue_edit_ats": [
+        null
+       ]
+      }
+     ],
+     "hook": null,
+     "caption_style": {
+      "font": "montserrat-extrabold",
+      "size": 110,
+      "colour": "#FFFFFF",
+      "active_colour": "#FF9F0A",
+      "outline": 7,
+      "outline_colour": "#000000",
+      "shadow": {
+       "colour": "#000000",
+       "opacity": 0.6,
+       "blur": 0.0,
+       "distance": 0.0,
+       "angle": 45.0
+      },
+      "tracking": 0.0,
+      "uppercase": true,
+      "highlight": "colour",
+      "padding_x": null,
+      "padding_y": null,
+      "radius": null,
+      "position": "auto",
+      "y": 1396,
+      "x": null,
+      "max_lines": 1,
+      "max_chars": 16,
+      "max_words": null,
+      "max_secs": 1.4,
+      "pause_secs": 0.5
+     },
+     "hook_style": {
+      "shape": "block",
+      "font": "montserrat-extrabold",
+      "size": 88,
+      "max_lines": 2,
+      "uppercase": false,
+      "align": "center",
+      "tracking": 0.0,
+      "line_height": 0.82,
+      "colour": "#FFFFFF",
+      "emphasis_colour": "#FFE600",
+      "outline": 0,
+      "outline_colour": "#000000",
+      "shadow": {
+       "colour": "#000000",
+       "opacity": 0.6,
+       "blur": 0.0,
+       "distance": 0.0,
+       "angle": 45.0
+      },
+      "box_colour": "#000000",
+      "box_opacity": 0.6,
+      "radius": 24,
+      "border": 0,
+      "border_colour": "#FFFFFF",
+      "panel": false,
+      "padding_x": null,
+      "padding_y": null,
+      "quote": false,
+      "quote_colour": "#22C55E",
+      "quote_place": "corner",
+      "kicker_colour": "#000000",
+      "kicker_box_colour": "#FFE600",
+      "position": "top",
+      "y": 232,
+      "x": null,
+      "animation_in": "none",
+      "animation_out": "fade",
+      "animation_ms": 200
+     },
+     "watermark": null,
+     "watermark_style": {
+      "kind": "none",
+      "text": "",
+      "font": "montserrat-extrabold",
+      "colour": "#FFFFFF",
+      "outline": true,
+      "logo": null,
+      "position": "top_right",
+      "x": 540,
+      "y": 960,
+      "size": 64,
+      "opacity": 0.8
+     },
+     "texts": [],
+     "audio": [],
+     "source_volume": 1.0,
+     "segments": [],
+     "overlays": [],
+     "behind": [],
+     "transitions": [],
+     "shapes": [],
+     "unused_cue_edits": [],
+     "cue_min_secs": 0.2,
+     "ducking": {
+      "lead_secs": 0.25,
+      "release_secs": 0.5,
+      "bridge_secs": 0.8
+     },
+     "grade": {
+      "adjust": {
+       "temperature": 6500.0,
+       "tint": 0.0,
+       "saturation": 0.0,
+       "exposure": 0.0,
+       "brightness": 0.0,
+       "contrast": 0.0,
+       "highlights": 0.0,
+       "shadows": 0.0,
+       "whites": 0.0,
+       "blacks": 0.0,
+       "sharpen": 0.0,
+       "fade": 0.0,
+       "vignette": 0.0
+      },
+      "look": null,
+      "intensity": 100.0
+     },
+     "adjustment_layers": []
+    },
+    "words": [
+     {
+      "text": "pernah",
+      "start": 0.04,
+      "end": 0.44,
+      "edit": null,
+      "at": 2.24,
+      "media": null
+     },
+     {
+      "text": "rugi",
+      "start": 0.56,
+      "end": 0.96,
+      "edit": null,
+      "at": 2.76,
+      "media": null
+     },
+     {
+      "text": "lima",
+      "start": 1.08,
+      "end": 1.48,
+      "edit": null,
+      "at": 3.28,
+      "media": null
+     },
+     {
+      "text": "ratus",
+      "start": 1.6,
+      "end": 2.0,
+      "edit": null,
+      "at": 3.8,
+      "media": null
+     },
+     {
+      "text": "juta",
+      "start": 2.12,
+      "end": 2.52,
+      "edit": null,
+      "at": 4.32,
+      "media": null
+     },
+     {
+      "text": "serius",
+      "start": 2.64,
+      "end": 3.04,
+      "edit": null,
+      "at": 4.84,
+      "media": null
+     },
+     {
+      "text": "iya",
+      "start": 3.16,
+      "end": 3.56,
+      "edit": null,
+      "at": 5.36,
+      "media": null
+     },
+     {
+      "text": "beneran",
+      "start": 3.68,
+      "end": 4.08,
+      "edit": null,
+      "at": 5.88,
+      "media": null
+     },
+     {
+      "text": "waktu",
+      "start": 4.2,
+      "end": 4.6,
+      "edit": null,
+      "at": 6.4,
+      "media": null
+     },
+     {
+      "text": "itu",
+      "start": 4.72,
+      "end": 5.12,
+      "edit": null,
+      "at": 6.92,
+      "media": null
+     },
+     {
+      "text": "umur",
+      "start": 5.24,
+      "end": 5.64,
+      "edit": null,
+      "at": 7.44,
+      "media": null
+     },
+     {
+      "text": "dua",
+      "start": 5.76,
+      "end": 6.16,
+      "edit": null,
+      "at": 7.96,
+      "media": null
+     },
+     {
+      "text": "puluh",
+      "start": 6.28,
+      "end": 6.68,
+      "edit": null,
+      "at": 8.48,
+      "media": null
+     },
+     {
+      "text": "terus",
+      "start": 6.8,
+      "end": 7.2,
+      "edit": null,
+      "at": 9.0,
+      "media": null
+     },
+     {
+      "text": "gue",
+      "start": 7.32,
+      "end": 7.72,
+      "edit": null,
+      "at": 9.52,
+      "media": null
+     },
+     {
+      "text": "bangkit",
+      "start": 7.84,
+      "end": 8.24,
+      "edit": null,
+      "at": 10.04,
+      "media": null
+     },
+     {
+      "text": "lagi",
+      "start": 8.36,
+      "end": 8.76,
+      "edit": null,
+      "at": 10.56,
+      "media": null
+     },
+     {
+      "text": "pelan",
+      "start": 8.88,
+      "end": 9.28,
+      "edit": null,
+      "at": 11.08,
+      "media": null
+     },
+     {
+      "text": "pelan",
+      "start": 9.4,
+      "end": 9.8,
+      "edit": null,
+      "at": 11.6,
+      "media": null
+     },
+     {
+      "text": "dan",
+      "start": 9.92,
+      "end": 10.32,
+      "edit": null,
+      "at": 12.12,
+      "media": null
+     },
+     {
+      "text": "akhirnya",
+      "start": 10.44,
+      "end": 10.84,
+      "edit": null,
+      "at": 12.64,
+      "media": null
+     },
+     {
+      "text": "bisa",
+      "start": 10.96,
+      "end": 11.36,
+      "edit": null,
+      "at": 13.16,
+      "media": null
+     },
+     {
+      "text": "balik",
+      "start": 11.48,
+      "end": 11.88,
+      "edit": null,
+      "at": 13.68,
+      "media": null
+     }
+    ],
+    "words_source": "transcript",
+    "words_status": {
+     "main": "transcript"
+    },
+    "words_errors": {},
+    "analysed": false,
+    "mattes": [],
+    "matte_copies": []
+   },
+   "command": [
+    "-hide_banner",
+    "-nostdin",
+    "-nostats",
+    "-v",
+    "error",
+    "-y",
+    "-progress",
+    "pipe:1",
+    "-ss",
+    "2.000",
+    "-t",
+    "12.000",
+    "-i",
+    "/job/master.mp4",
+    "-filter_complex",
+    "[0:v]split=2[s0b][s0f];[s0b]crop@s0p0=w=1080:h=1080:x=0:y=420,scale=270:270,gblur=sigma=10,eq=brightness=-0.1,scale=1080:1080,setsar=1[s0l];[s0f]scale=608:1080:flags=lanczos[s0q];[s0l][s0q]overlay=x=540-overlay_w/2:y=540-overlay_h/2[frame];[frame]ass=filename=/job/clips/.out.part.ass:fontsdir=/job/clips/.out.part.fonts,format=yuv420p,split=2[v][still];[still]select='gte(t\\,1.000)',trim=end_frame=1[poster];[0:a:0]aresample=48000[a]",
+    "-map",
+    "[v]",
+    "-map",
+    "[a]",
+    "-map_metadata",
+    "-1",
+    "-map_chapters",
+    "-1",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "fast",
+    "-crf",
+    "20",
+    "-maxrate",
+    "6750k",
+    "-bufsize",
+    "6750k",
+    "-profile:v",
+    "high",
+    "-g",
+    "50",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "192k",
+    "-movflags",
+    "+faststart",
+    "-f",
+    "mp4",
+    "/job/clips/.out.part.mp4",
+    "-map",
+    "[poster]",
+    "-frames:v",
+    "1",
+    "-q:v",
+    "3",
+    "-f",
+    "image2",
+    "-update",
+    "1",
+    "/job/clips/.out.part.jpg"
+   ],
+   "script": "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1080\nWrapStyle: 2\nScaledBorderAndShadow: yes\nYCbCr Matrix: None\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Caption,Montserrat ExtraBold,110,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,7,0,5,0,0,0,1\nStyle: Hook,Montserrat ExtraBold,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:00.04,0:00:00.56,Caption,,0,0,0,,{\\pos(540,886)}{\\c&H0A9FFF&}PERNAH{\\c&HFFFFFF&} RUGI\nDialogue: 0,0:00:00.56,0:00:01.08,Caption,,0,0,0,,{\\pos(540,886)}PERNAH {\\c&H0A9FFF&}RUGI{\\c&HFFFFFF&}\nDialogue: 0,0:00:01.08,0:00:01.60,Caption,,0,0,0,,{\\pos(540,886)}{\\c&H0A9FFF&}LIMA{\\c&HFFFFFF&} RATUS\nDialogue: 0,0:00:01.60,0:00:02.12,Caption,,0,0,0,,{\\pos(540,886)}LIMA {\\c&H0A9FFF&}RATUS{\\c&HFFFFFF&}\nDialogue: 0,0:00:02.12,0:00:02.64,Caption,,0,0,0,,{\\pos(540,886)}{\\c&H0A9FFF&}JUTA{\\c&HFFFFFF&} SERIUS\nDialogue: 0,0:00:02.64,0:00:03.16,Caption,,0,0,0,,{\\pos(540,886)}JUTA {\\c&H0A9FFF&}SERIUS{\\c&HFFFFFF&}\nDialogue: 0,0:00:03.16,0:00:03.68,Caption,,0,0,0,,{\\pos(540,886)}{\\c&H0A9FFF&}IYA{\\c&HFFFFFF&} BENERAN\nDialogue: 0,0:00:03.68,0:00:04.20,Caption,,0,0,0,,{\\pos(540,886)}IYA {\\c&H0A9FFF&}BENERAN{\\c&HFFFFFF&}\nDialogue: 0,0:00:04.20,0:00:04.72,Caption,,0,0,0,,{\\pos(540,886)}{\\c&H0A9FFF&}WAKTU{\\c&HFFFFFF&} ITU\nDialogue: 0,0:00:04.72,0:00:05.24,Caption,,0,0,0,,{\\pos(540,886)}WAKTU {\\c&H0A9FFF&}ITU{\\c&HFFFFFF&}\nDialogue: 0,0:00:05.24,0:00:05.76,Caption,,0,0,0,,{\\pos(540,886)}{\\c&H0A9FFF&}UMUR{\\c&HFFFFFF&} DUA\nDialogue: 0,0:00:05.76,0:00:06.28,Caption,,0,0,0,,{\\pos(540,886)}UMUR {\\c&H0A9FFF&}DUA{\\c&HFFFFFF&}\nDialogue: 0,0:00:06.28,0:00:06.80,Caption,,0,0,0,,{\\pos(540,886)}{\\c&H0A9FFF&}PULUH{\\c&HFFFFFF&} TERUS\nDialogue: 0,0:00:06.80,0:00:07.32,Caption,,0,0,0,,{\\pos(540,886)}PULUH {\\c&H0A9FFF&}TERUS{\\c&HFFFFFF&}\nDialogue: 0,0:00:07.32,0:00:07.84,Caption,,0,0,0,,{\\pos(540,886)}{\\c&H0A9FFF&}GUE{\\c&HFFFFFF&} BANGKIT\nDialogue: 0,0:00:07.84,0:00:08.36,Caption,,0,0,0,,{\\pos(540,886)}GUE {\\c&H0A9FFF&}BANGKIT{\\c&HFFFFFF&}\nDialogue: 0,0:00:08.36,0:00:08.88,Caption,,0,0,0,,{\\pos(540,886)}{\\c&H0A9FFF&}LAGI{\\c&HFFFFFF&} PELAN\nDialogue: 0,0:00:08.88,0:00:09.40,Caption,,0,0,0,,{\\pos(540,886)}LAGI {\\c&H0A9FFF&}PELAN{\\c&HFFFFFF&}\nDialogue: 0,0:00:09.40,0:00:09.92,Caption,,0,0,0,,{\\pos(540,886)}{\\c&H0A9FFF&}PELAN{\\c&HFFFFFF&} DAN\nDialogue: 0,0:00:09.92,0:00:10.44,Caption,,0,0,0,,{\\pos(540,886)}PELAN {\\c&H0A9FFF&}DAN{\\c&HFFFFFF&}\nDialogue: 0,0:00:10.44,0:00:10.96,Caption,,0,0,0,,{\\pos(540,886)}{\\c&H0A9FFF&}AKHIRNYA{\\c&HFFFFFF&} BISA\nDialogue: 0,0:00:10.96,0:00:11.48,Caption,,0,0,0,,{\\pos(540,886)}AKHIRNYA {\\c&H0A9FFF&}BISA{\\c&HFFFFFF&}\nDialogue: 0,0:00:11.48,0:00:12.00,Caption,,0,0,0,,{\\pos(540,886)}{\\c&H0A9FFF&}BALIK{\\c&HFFFFFF&}\n"
+  },
+  {
+   "name": "captions off",
+   "candidate": {
+    "id": "c6",
+    "start": 2.0,
+    "end": 14.0,
+    "predicted_score": null,
+    "hook_strength": null,
+    "emotion": "",
+    "reason": "",
+    "retention_notes": "",
+    "hook_text": "",
+    "title": "",
+    "descriptions": {
+     "tiktok": "",
+     "instagram": "",
+     "shorts": ""
+    },
+    "hashtags": [],
+    "window_id": null,
+    "window_score": null,
+    "origin": "manual",
+    "layout": "auto",
+    "aspect": "9:16",
+    "selected": false,
+    "edited": false,
+    "preset_id": "default",
+    "style_overrides": {
+     "caption": {},
+     "hook": {},
+     "watermark": {}
+    },
+    "word_edits": [],
+    "cue_edits": [],
+    "hook_start": 0.0,
+    "hook_secs": 3.0,
+    "layout_overrides": [],
+    "hook_kicker": "",
+    "text_layers": [],
+    "shapes": [],
+    "music": [],
+    "source_volume": 1.0,
+    "segments": [],
+    "overlays": [],
+    "transitions": [],
+    "framing": null,
+    "grade": {
+     "adjust": {
+      "temperature": 6500.0,
+      "tint": 0.0,
+      "saturation": 0.0,
+      "exposure": 0.0,
+      "brightness": 0.0,
+      "contrast": 0.0,
+      "highlights": 0.0,
+      "shadows": 0.0,
+      "whites": 0.0,
+      "blacks": 0.0,
+      "sharpen": 0.0,
+      "fade": 0.0,
+      "vignette": 0.0
+     },
+     "look": null,
+     "intensity": 100.0
+    },
+    "adjustment_layers": [],
+    "revision": 1
+   },
+   "metadata": {
+    "duration": 60.0,
+    "fps": 30.0,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264"
+   },
+   "captions": false,
+   "preview": {
+    "plan": {
+     "start": 2.0,
+     "end": 14.0,
+     "source_width": 1920,
+     "source_height": 1080,
+     "fps": 30.0,
+     "source_fps": 30.0,
+     "scenes": [
+      {
+       "start": 0.0,
+       "end": 12.0,
+       "layout": "track",
+       "panels": [
+        {
+         "area": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+         },
+         "crop_width": 608,
+         "crop_height": 1080,
+         "path": [
+          {
+           "at": 0.0,
+           "x": 656,
+           "y": 0
+          }
+         ],
+         "blur": false
+        }
+       ],
+       "picture": null,
+       "colour": null,
+       "framing": {
+        "transform": {
+         "x": 540.0,
+         "y": 960.0,
+         "scale": 3.1605,
+         "stretch_x": 1.0,
+         "stretch_y": 1.0,
+         "rotation": 0.0,
+         "flip_h": false,
+         "flip_v": false,
+         "opacity": 1.0
+        },
+        "crop": {
+         "left": 0.0,
+         "top": 0.0,
+         "right": 0.0,
+         "bottom": 0.0
+        },
+        "background": {
+         "kind": "blur",
+         "colour": "#000000",
+         "image": null
+        }
+       },
+       "image": null,
+       "keys_from": null,
+       "ignored": {}
+      }
+     ],
+     "width": 1080,
+     "height": 1920,
+     "safe_area": {
+      "x": 0,
+      "y": 232,
+      "width": 950,
+      "height": 1304
+     },
+     "captions": [],
+     "hook": null,
+     "caption_style": {
+      "font": "montserrat-extrabold",
+      "size": 110,
+      "colour": "#FFFFFF",
+      "active_colour": "#FF9F0A",
+      "outline": 7,
+      "outline_colour": "#000000",
+      "shadow": {
+       "colour": "#000000",
+       "opacity": 0.6,
+       "blur": 0.0,
+       "distance": 0.0,
+       "angle": 45.0
+      },
+      "tracking": 0.0,
+      "uppercase": true,
+      "highlight": "colour",
+      "padding_x": null,
+      "padding_y": null,
+      "radius": null,
+      "position": "auto",
+      "y": 1396,
+      "x": null,
+      "max_lines": 1,
+      "max_chars": 16,
+      "max_words": null,
+      "max_secs": 1.4,
+      "pause_secs": 0.5
+     },
+     "hook_style": {
+      "shape": "block",
+      "font": "montserrat-extrabold",
+      "size": 88,
+      "max_lines": 2,
+      "uppercase": false,
+      "align": "center",
+      "tracking": 0.0,
+      "line_height": 0.82,
+      "colour": "#FFFFFF",
+      "emphasis_colour": "#FFE600",
+      "outline": 0,
+      "outline_colour": "#000000",
+      "shadow": {
+       "colour": "#000000",
+       "opacity": 0.6,
+       "blur": 0.0,
+       "distance": 0.0,
+       "angle": 45.0
+      },
+      "box_colour": "#000000",
+      "box_opacity": 0.6,
+      "radius": 24,
+      "border": 0,
+      "border_colour": "#FFFFFF",
+      "panel": false,
+      "padding_x": null,
+      "padding_y": null,
+      "quote": false,
+      "quote_colour": "#22C55E",
+      "quote_place": "corner",
+      "kicker_colour": "#000000",
+      "kicker_box_colour": "#FFE600",
+      "position": "top",
+      "y": 232,
+      "x": null,
+      "animation_in": "none",
+      "animation_out": "fade",
+      "animation_ms": 200
+     },
+     "watermark": null,
+     "watermark_style": {
+      "kind": "none",
+      "text": "",
+      "font": "montserrat-extrabold",
+      "colour": "#FFFFFF",
+      "outline": true,
+      "logo": null,
+      "position": "top_right",
+      "x": 540,
+      "y": 960,
+      "size": 64,
+      "opacity": 0.8
+     },
+     "texts": [],
+     "audio": [],
+     "source_volume": 1.0,
+     "segments": [],
+     "overlays": [],
+     "behind": [],
+     "transitions": [],
+     "shapes": [],
+     "unused_cue_edits": [],
+     "cue_min_secs": 0.2,
+     "ducking": {
+      "lead_secs": 0.25,
+      "release_secs": 0.5,
+      "bridge_secs": 0.8
+     },
+     "grade": {
+      "adjust": {
+       "temperature": 6500.0,
+       "tint": 0.0,
+       "saturation": 0.0,
+       "exposure": 0.0,
+       "brightness": 0.0,
+       "contrast": 0.0,
+       "highlights": 0.0,
+       "shadows": 0.0,
+       "whites": 0.0,
+       "blacks": 0.0,
+       "sharpen": 0.0,
+       "fade": 0.0,
+       "vignette": 0.0
+      },
+      "look": null,
+      "intensity": 100.0
+     },
+     "adjustment_layers": []
+    },
+    "words": [
+     {
+      "text": "pernah",
+      "start": 0.04,
+      "end": 0.44,
+      "edit": null,
+      "at": 2.24,
+      "media": null
+     },
+     {
+      "text": "rugi",
+      "start": 0.56,
+      "end": 0.96,
+      "edit": null,
+      "at": 2.76,
+      "media": null
+     },
+     {
+      "text": "lima",
+      "start": 1.08,
+      "end": 1.48,
+      "edit": null,
+      "at": 3.28,
+      "media": null
+     },
+     {
+      "text": "ratus",
+      "start": 1.6,
+      "end": 2.0,
+      "edit": null,
+      "at": 3.8,
+      "media": null
+     },
+     {
+      "text": "juta",
+      "start": 2.12,
+      "end": 2.52,
+      "edit": null,
+      "at": 4.32,
+      "media": null
+     },
+     {
+      "text": "serius",
+      "start": 2.64,
+      "end": 3.04,
+      "edit": null,
+      "at": 4.84,
+      "media": null
+     },
+     {
+      "text": "iya",
+      "start": 3.16,
+      "end": 3.56,
+      "edit": null,
+      "at": 5.36,
+      "media": null
+     },
+     {
+      "text": "beneran",
+      "start": 3.68,
+      "end": 4.08,
+      "edit": null,
+      "at": 5.88,
+      "media": null
+     },
+     {
+      "text": "waktu",
+      "start": 4.2,
+      "end": 4.6,
+      "edit": null,
+      "at": 6.4,
+      "media": null
+     },
+     {
+      "text": "itu",
+      "start": 4.72,
+      "end": 5.12,
+      "edit": null,
+      "at": 6.92,
+      "media": null
+     },
+     {
+      "text": "umur",
+      "start": 5.24,
+      "end": 5.64,
+      "edit": null,
+      "at": 7.44,
+      "media": null
+     },
+     {
+      "text": "dua",
+      "start": 5.76,
+      "end": 6.16,
+      "edit": null,
+      "at": 7.96,
+      "media": null
+     },
+     {
+      "text": "puluh",
+      "start": 6.28,
+      "end": 6.68,
+      "edit": null,
+      "at": 8.48,
+      "media": null
+     },
+     {
+      "text": "terus",
+      "start": 6.8,
+      "end": 7.2,
+      "edit": null,
+      "at": 9.0,
+      "media": null
+     },
+     {
+      "text": "gue",
+      "start": 7.32,
+      "end": 7.72,
+      "edit": null,
+      "at": 9.52,
+      "media": null
+     },
+     {
+      "text": "bangkit",
+      "start": 7.84,
+      "end": 8.24,
+      "edit": null,
+      "at": 10.04,
+      "media": null
+     },
+     {
+      "text": "lagi",
+      "start": 8.36,
+      "end": 8.76,
+      "edit": null,
+      "at": 10.56,
+      "media": null
+     },
+     {
+      "text": "pelan",
+      "start": 8.88,
+      "end": 9.28,
+      "edit": null,
+      "at": 11.08,
+      "media": null
+     },
+     {
+      "text": "pelan",
+      "start": 9.4,
+      "end": 9.8,
+      "edit": null,
+      "at": 11.6,
+      "media": null
+     },
+     {
+      "text": "dan",
+      "start": 9.92,
+      "end": 10.32,
+      "edit": null,
+      "at": 12.12,
+      "media": null
+     },
+     {
+      "text": "akhirnya",
+      "start": 10.44,
+      "end": 10.84,
+      "edit": null,
+      "at": 12.64,
+      "media": null
+     },
+     {
+      "text": "bisa",
+      "start": 10.96,
+      "end": 11.36,
+      "edit": null,
+      "at": 13.16,
+      "media": null
+     },
+     {
+      "text": "balik",
+      "start": 11.48,
+      "end": 11.88,
+      "edit": null,
+      "at": 13.68,
+      "media": null
+     }
+    ],
+    "words_source": "transcript",
+    "words_status": {
+     "main": "none"
+    },
+    "words_errors": {},
+    "analysed": false,
+    "mattes": [],
+    "matte_copies": []
+   },
+   "command": [
+    "-hide_banner",
+    "-nostdin",
+    "-nostats",
+    "-v",
+    "error",
+    "-y",
+    "-progress",
+    "pipe:1",
+    "-ss",
+    "2.000",
+    "-t",
+    "12.000",
+    "-i",
+    "/job/master.mp4",
+    "-filter_complex",
+    "[0:v]crop@s0p0=w=608:h=1080:x=656:y=0,scale=1080:1920:flags=lanczos,setsar=1[frame];[frame]format=yuv420p,split=2[v][still];[still]select='gte(t\\,1.000)',trim=end_frame=1[poster];[0:a:0]aresample=48000[a]",
+    "-map",
+    "[v]",
+    "-map",
+    "[a]",
+    "-map_metadata",
+    "-1",
+    "-map_chapters",
+    "-1",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "fast",
+    "-crf",
+    "20",
+    "-maxrate",
+    "12M",
+    "-bufsize",
+    "12M",
+    "-profile:v",
+    "high",
+    "-g",
+    "60",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "192k",
+    "-movflags",
+    "+faststart",
+    "-f",
+    "mp4",
+    "/job/clips/.out.part.mp4",
+    "-map",
+    "[poster]",
+    "-frames:v",
+    "1",
+    "-q:v",
+    "3",
+    "-f",
+    "image2",
+    "-update",
+    "1",
+    "/job/clips/.out.part.jpg"
+   ],
+   "script": null
+  },
+  {
+   "name": "music and overlays",
+   "candidate": {
+    "id": "c7",
+    "start": 2.0,
+    "end": 14.0,
+    "predicted_score": null,
+    "hook_strength": null,
+    "emotion": "",
+    "reason": "",
+    "retention_notes": "",
+    "hook_text": "Dengar ini",
+    "title": "",
+    "descriptions": {
+     "tiktok": "",
+     "instagram": "",
+     "shorts": ""
+    },
+    "hashtags": [],
+    "window_id": null,
+    "window_score": null,
+    "origin": "manual",
+    "layout": "auto",
+    "aspect": "9:16",
+    "selected": false,
+    "edited": false,
+    "preset_id": "default",
+    "style_overrides": {
+     "caption": {},
+     "hook": {},
+     "watermark": {}
+    },
+    "word_edits": [],
+    "cue_edits": [],
+    "hook_start": 0.0,
+    "hook_secs": 3.0,
+    "layout_overrides": [],
+    "hook_kicker": "",
+    "text_layers": [],
+    "shapes": [],
+    "music": [
+     {
+      "id": "m1",
+      "media": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "start": 0.5,
+      "secs": 8.0,
+      "offset": 3.0,
+      "volume": 0.5,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "fade_in": 1.0,
+      "fade_out": 2.0,
+      "keys": {},
+      "muted": false,
+      "duck": -12.0,
+      "speech": false,
+      "detached_from": null,
+      "audio_effects": [],
+      "template": null
+     },
+     {
+      "id": "m2",
+      "media": null,
+      "start": 9.0,
+      "secs": 2.0,
+      "offset": 30.0,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "keys": {},
+      "muted": false,
+      "duck": null,
+      "speech": false,
+      "detached_from": null,
+      "audio_effects": [],
+      "template": null
+     }
+    ],
+    "source_volume": 1.0,
+    "segments": [],
+    "overlays": [
+     {
+      "id": "o1",
+      "media": "cccccccccccccccccccccccccccccccc",
+      "start": 1.0,
+      "secs": 4.0,
+      "offset": 0.0,
+      "transform": {
+       "x": 0.5,
+       "y": 0.3,
+       "scale": 0.4,
+       "stretch_x": 1.0,
+       "stretch_y": 1.0,
+       "rotation": 0.0,
+       "flip_h": false,
+       "flip_v": false,
+       "opacity": 1.0
+      },
+      "crop": {
+       "left": 0.0,
+       "top": 0.0,
+       "right": 0.0,
+       "bottom": 0.0
+      },
+      "volume": 0.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "radius": 0.0,
+      "border": null,
+      "shadow": null,
+      "keys": {},
+      "animation_in": "none",
+      "animation_out": "none",
+      "animation_ms": 300,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "blend": "normal",
+      "template": null,
+      "behind": false,
+      "background_removal": null
+     },
+     {
+      "id": "o2",
+      "media": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "start": 6.0,
+      "secs": 3.0,
+      "offset": 2.0,
+      "transform": {
+       "x": 540.0,
+       "y": 960.0,
+       "scale": 0.5,
+       "stretch_x": 1.0,
+       "stretch_y": 1.0,
+       "rotation": 0.0,
+       "flip_h": false,
+       "flip_v": false,
+       "opacity": 1.0
+      },
+      "crop": {
+       "left": 0.0,
+       "top": 0.0,
+       "right": 0.0,
+       "bottom": 0.0
+      },
+      "volume": 0.7,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "radius": 0.0,
+      "border": null,
+      "shadow": null,
+      "keys": {},
+      "animation_in": "none",
+      "animation_out": "none",
+      "animation_ms": 300,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "blend": "normal",
+      "template": null,
+      "behind": false,
+      "background_removal": null
+     }
+    ],
+    "transitions": [],
+    "framing": null,
+    "grade": {
+     "adjust": {
+      "temperature": 6500.0,
+      "tint": 0.0,
+      "saturation": 10.0,
+      "exposure": 0.3,
+      "brightness": 0.0,
+      "contrast": 12.0,
+      "highlights": 0.0,
+      "shadows": 0.0,
+      "whites": 0.0,
+      "blacks": 0.0,
+      "sharpen": 0.0,
+      "fade": 0.0,
+      "vignette": 0.0
+     },
+     "look": null,
+     "intensity": 100.0
+    },
+    "adjustment_layers": [],
+    "revision": 1
+   },
+   "metadata": {
+    "duration": 60.0,
+    "fps": 30.0,
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264"
+   },
+   "captions": true,
+   "preview": {
+    "plan": {
+     "start": 2.0,
+     "end": 14.0,
+     "source_width": 1920,
+     "source_height": 1080,
+     "fps": 30.0,
+     "source_fps": 30.0,
+     "scenes": [
+      {
+       "start": 0.0,
+       "end": 12.0,
+       "layout": "track",
+       "panels": [
+        {
+         "area": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+         },
+         "crop_width": 608,
+         "crop_height": 1080,
+         "path": [
+          {
+           "at": 0.0,
+           "x": 656,
+           "y": 0
+          }
+         ],
+         "blur": false
+        }
+       ],
+       "picture": null,
+       "colour": null,
+       "framing": {
+        "transform": {
+         "x": 540.0,
+         "y": 960.0,
+         "scale": 3.1605,
+         "stretch_x": 1.0,
+         "stretch_y": 1.0,
+         "rotation": 0.0,
+         "flip_h": false,
+         "flip_v": false,
+         "opacity": 1.0
+        },
+        "crop": {
+         "left": 0.0,
+         "top": 0.0,
+         "right": 0.0,
+         "bottom": 0.0
+        },
+        "background": {
+         "kind": "blur",
+         "colour": "#000000",
+         "image": null
+        }
+       },
+       "image": null,
+       "keys_from": null,
+       "ignored": {}
+      }
+     ],
+     "width": 1080,
+     "height": 1920,
+     "safe_area": {
+      "x": 0,
+      "y": 232,
+      "width": 950,
+      "height": 1304
+     },
+     "captions": [
+      {
+       "start": 0.04,
+       "end": 1.08,
+       "lines": [
+        [
+         {
+          "text": "PERNAH",
+          "start": 0.04,
+          "end": 0.56
+         },
+         {
+          "text": "RUGI",
+          "start": 0.56,
+          "end": 1.08
+         }
+        ]
+       ],
+       "plain": [
+        "pernah rugi"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 2.24,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": false,
+       "low": 0.0,
+       "high": 1.08,
+       "speed": 1.0,
+       "word_ats": [
+        2.24,
+        2.76
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 1.08,
+       "end": 2.12,
+       "lines": [
+        [
+         {
+          "text": "LIMA",
+          "start": 1.08,
+          "end": 1.6
+         },
+         {
+          "text": "RATUS",
+          "start": 1.6,
+          "end": 2.12
+         }
+        ]
+       ],
+       "plain": [
+        "lima ratus"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 3.28,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 1.08,
+       "high": 2.12,
+       "speed": 1.0,
+       "word_ats": [
+        3.28,
+        3.8
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 2.12,
+       "end": 3.16,
+       "lines": [
+        [
+         {
+          "text": "JUTA",
+          "start": 2.12,
+          "end": 2.64
+         },
+         {
+          "text": "SERIUS",
+          "start": 2.64,
+          "end": 3.16
+         }
+        ]
+       ],
+       "plain": [
+        "juta serius"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 4.32,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 2.12,
+       "high": 3.16,
+       "speed": 1.0,
+       "word_ats": [
+        4.32,
+        4.84
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 3.16,
+       "end": 4.2,
+       "lines": [
+        [
+         {
+          "text": "IYA",
+          "start": 3.16,
+          "end": 3.68
+         },
+         {
+          "text": "BENERAN",
+          "start": 3.68,
+          "end": 4.2
+         }
+        ]
+       ],
+       "plain": [
+        "iya beneran"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 5.36,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 3.16,
+       "high": 4.2,
+       "speed": 1.0,
+       "word_ats": [
+        5.36,
+        5.88
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 4.2,
+       "end": 5.24,
+       "lines": [
+        [
+         {
+          "text": "WAKTU",
+          "start": 4.2,
+          "end": 4.72
+         },
+         {
+          "text": "ITU",
+          "start": 4.72,
+          "end": 5.24
+         }
+        ]
+       ],
+       "plain": [
+        "waktu itu"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 6.4,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 4.2,
+       "high": 5.24,
+       "speed": 1.0,
+       "word_ats": [
+        6.4,
+        6.92
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 5.24,
+       "end": 6.28,
+       "lines": [
+        [
+         {
+          "text": "UMUR",
+          "start": 5.24,
+          "end": 5.76
+         },
+         {
+          "text": "DUA",
+          "start": 5.76,
+          "end": 6.28
+         }
+        ]
+       ],
+       "plain": [
+        "umur dua"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 7.44,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 5.24,
+       "high": 6.28,
+       "speed": 1.0,
+       "word_ats": [
+        7.44,
+        7.96
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 6.28,
+       "end": 7.32,
+       "lines": [
+        [
+         {
+          "text": "PULUH",
+          "start": 6.28,
+          "end": 6.8
+         },
+         {
+          "text": "TERUS",
+          "start": 6.8,
+          "end": 7.32
+         }
+        ]
+       ],
+       "plain": [
+        "puluh terus"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 8.48,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 6.28,
+       "high": 7.32,
+       "speed": 1.0,
+       "word_ats": [
+        8.48,
+        9.0
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 7.32,
+       "end": 8.36,
+       "lines": [
+        [
+         {
+          "text": "GUE",
+          "start": 7.32,
+          "end": 7.84
+         },
+         {
+          "text": "BANGKIT",
+          "start": 7.84,
+          "end": 8.36
+         }
+        ]
+       ],
+       "plain": [
+        "gue bangkit"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 9.52,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 7.32,
+       "high": 8.36,
+       "speed": 1.0,
+       "word_ats": [
+        9.52,
+        10.04
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 8.36,
+       "end": 9.4,
+       "lines": [
+        [
+         {
+          "text": "LAGI",
+          "start": 8.36,
+          "end": 8.88
+         },
+         {
+          "text": "PELAN",
+          "start": 8.88,
+          "end": 9.4
+         }
+        ]
+       ],
+       "plain": [
+        "lagi pelan"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 10.56,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 8.36,
+       "high": 9.4,
+       "speed": 1.0,
+       "word_ats": [
+        10.56,
+        11.08
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 9.4,
+       "end": 10.44,
+       "lines": [
+        [
+         {
+          "text": "PELAN",
+          "start": 9.4,
+          "end": 9.92
+         },
+         {
+          "text": "DAN",
+          "start": 9.92,
+          "end": 10.44
+         }
+        ]
+       ],
+       "plain": [
+        "pelan dan"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 11.6,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 9.4,
+       "high": 10.44,
+       "speed": 1.0,
+       "word_ats": [
+        11.6,
+        12.12
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 10.44,
+       "end": 11.48,
+       "lines": [
+        [
+         {
+          "text": "AKHIRNYA",
+          "start": 10.44,
+          "end": 10.96
+         },
+         {
+          "text": "BISA",
+          "start": 10.96,
+          "end": 11.48
+         }
+        ]
+       ],
+       "plain": [
+        "akhirnya bisa"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 12.64,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 10.44,
+       "high": 11.48,
+       "speed": 1.0,
+       "word_ats": [
+        12.64,
+        13.16
+       ],
+       "cue_edit_ats": [
+        null,
+        null
+       ]
+      },
+      {
+       "start": 11.48,
+       "end": 12.0,
+       "lines": [
+        [
+         {
+          "text": "BALIK",
+          "start": 11.48,
+          "end": 12.0
+         }
+        ]
+       ],
+       "plain": [
+        "balik"
+       ],
+       "area": {
+        "x": 130,
+        "y": 1296,
+        "width": 820,
+        "height": 200
+       },
+       "size": 110.0,
+       "key": {
+        "at": 13.68,
+        "media": null
+       },
+       "edited": false,
+       "joinable": false,
+       "needs_join": true,
+       "low": 11.48,
+       "high": 12.0,
+       "speed": 1.0,
+       "word_ats": [
+        13.68
+       ],
+       "cue_edit_ats": [
+        null
+       ]
+      }
+     ],
+     "hook": {
+      "lines": [
+       "Dengar ini"
+      ],
+      "start": 0.0,
+      "end": 3.0,
+      "area": {
+       "x": 347,
+       "y": 232,
+       "width": 385,
+       "height": 106
+      },
+      "size": 88.0,
+      "anchors": [
+       [
+        539.5,
+        297.4366197183099
+       ]
+      ],
+      "boxes": [
+       {
+        "x": 347,
+        "y": 232,
+        "width": 385,
+        "height": 106
+       }
+      ],
+      "emphasis": [
+       []
+      ],
+      "kicker": null,
+      "panel": null,
+      "quote": null
+     },
+     "caption_style": {
+      "font": "montserrat-extrabold",
+      "size": 110,
+      "colour": "#FFFFFF",
+      "active_colour": "#FF9F0A",
+      "outline": 7,
+      "outline_colour": "#000000",
+      "shadow": {
+       "colour": "#000000",
+       "opacity": 0.6,
+       "blur": 0.0,
+       "distance": 0.0,
+       "angle": 45.0
+      },
+      "tracking": 0.0,
+      "uppercase": true,
+      "highlight": "colour",
+      "padding_x": null,
+      "padding_y": null,
+      "radius": null,
+      "position": "auto",
+      "y": 1396,
+      "x": null,
+      "max_lines": 1,
+      "max_chars": 16,
+      "max_words": null,
+      "max_secs": 1.4,
+      "pause_secs": 0.5
+     },
+     "hook_style": {
+      "shape": "block",
+      "font": "montserrat-extrabold",
+      "size": 88,
+      "max_lines": 2,
+      "uppercase": false,
+      "align": "center",
+      "tracking": 0.0,
+      "line_height": 0.82,
+      "colour": "#FFFFFF",
+      "emphasis_colour": "#FFE600",
+      "outline": 0,
+      "outline_colour": "#000000",
+      "shadow": {
+       "colour": "#000000",
+       "opacity": 0.6,
+       "blur": 0.0,
+       "distance": 0.0,
+       "angle": 45.0
+      },
+      "box_colour": "#000000",
+      "box_opacity": 0.6,
+      "radius": 24,
+      "border": 0,
+      "border_colour": "#FFFFFF",
+      "panel": false,
+      "padding_x": null,
+      "padding_y": null,
+      "quote": false,
+      "quote_colour": "#22C55E",
+      "quote_place": "corner",
+      "kicker_colour": "#000000",
+      "kicker_box_colour": "#FFE600",
+      "position": "top",
+      "y": 232,
+      "x": null,
+      "animation_in": "none",
+      "animation_out": "fade",
+      "animation_ms": 200
+     },
+     "watermark": null,
+     "watermark_style": {
+      "kind": "none",
+      "text": "",
+      "font": "montserrat-extrabold",
+      "colour": "#FFFFFF",
+      "outline": true,
+      "logo": null,
+      "position": "top_right",
+      "x": 540,
+      "y": 960,
+      "size": 64,
+      "opacity": 0.8
+     },
+     "texts": [],
+     "audio": [
+      {
+       "media": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "start": 0.5,
+       "end": 8.5,
+       "offset": 3.0,
+       "volume": 0.5,
+       "fade_in": 1.0,
+       "fade_out": 2.0,
+       "gain": [],
+       "id": "m1",
+       "speed": 1.0,
+       "pitch": false,
+       "reverse": false,
+       "muted": false,
+       "source": false,
+       "duck": -12.0,
+       "speech_spans": [
+        [
+         0.04,
+         11.88
+        ]
+       ],
+       "ducked": [
+        [
+         0.5,
+         8.5
+        ]
+       ],
+       "speech": false,
+       "detached_from": null,
+       "audio_effects": []
+      },
+      {
+       "media": null,
+       "start": 9.0,
+       "end": 11.0,
+       "offset": 30.0,
+       "volume": 1.0,
+       "fade_in": 0.0,
+       "fade_out": 0.0,
+       "gain": [],
+       "id": "m2",
+       "speed": 1.0,
+       "pitch": false,
+       "reverse": false,
+       "muted": false,
+       "source": true,
+       "duck": null,
+       "speech_spans": [],
+       "ducked": [],
+       "speech": false,
+       "detached_from": null,
+       "audio_effects": []
+      },
+      {
+       "media": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "start": 6.0,
+       "end": 9.0,
+       "offset": 2.0,
+       "volume": 0.7,
+       "fade_in": 0.0,
+       "fade_out": 0.0,
+       "gain": [],
+       "id": "o2",
+       "speed": 1.0,
+       "pitch": false,
+       "reverse": false,
+       "muted": false,
+       "source": false,
+       "duck": null,
+       "speech_spans": [],
+       "ducked": [],
+       "speech": false,
+       "detached_from": null,
+       "audio_effects": []
+      }
+     ],
+     "source_volume": 1.0,
+     "segments": [],
+     "overlays": [
+      {
+       "media": "cccccccccccccccccccccccccccccccc",
+       "picture": {
+        "crop": {
+         "x": 0,
+         "y": 0,
+         "width": 800,
+         "height": 600
+        },
+        "item_size": [
+         800,
+         600
+        ],
+        "width": 432,
+        "height": 324,
+        "centre": [
+         0.5,
+         0.3
+        ],
+        "rotation": 0.0,
+        "flip_h": false,
+        "flip_v": false,
+        "opacity": 1.0,
+        "bounds": {
+         "x": -216,
+         "y": -162,
+         "width": 432,
+         "height": 324
+        },
+        "radius": 0.0,
+        "border": null,
+        "shadow": null,
+        "motion": {},
+        "unscaled": null
+       },
+       "start": 1.0,
+       "end": 5.0,
+       "offset": 0.0,
+       "image": true,
+       "id": "o1",
+       "speed": 1.0,
+       "pitch": false,
+       "reverse": false,
+       "animation_in": "none",
+       "animation_out": "none",
+       "animation_ms": 300,
+       "grade": {
+        "adjust": {
+         "temperature": 6500.0,
+         "tint": 0.0,
+         "saturation": 0.0,
+         "exposure": 0.0,
+         "brightness": 0.0,
+         "contrast": 0.0,
+         "highlights": 0.0,
+         "shadows": 0.0,
+         "whites": 0.0,
+         "blacks": 0.0,
+         "sharpen": 0.0,
+         "fade": 0.0,
+         "vignette": 0.0
+        },
+        "look": null,
+        "intensity": 100.0
+       },
+       "video_effects": [],
+       "blend": "normal",
+       "background_removal": null,
+       "matte": null
+      },
+      {
+       "media": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "picture": {
+        "crop": {
+         "x": 0,
+         "y": 0,
+         "width": 1280,
+         "height": 720
+        },
+        "item_size": [
+         1280,
+         720
+        ],
+        "width": 540,
+        "height": 304,
+        "centre": [
+         540.0,
+         960.0
+        ],
+        "rotation": 0.0,
+        "flip_h": false,
+        "flip_v": false,
+        "opacity": 1.0,
+        "bounds": {
+         "x": 270,
+         "y": 808,
+         "width": 540,
+         "height": 304
+        },
+        "radius": 0.0,
+        "border": null,
+        "shadow": null,
+        "motion": {},
+        "unscaled": null
+       },
+       "start": 6.0,
+       "end": 9.0,
+       "offset": 2.0,
+       "image": false,
+       "id": "o2",
+       "speed": 1.0,
+       "pitch": false,
+       "reverse": false,
+       "animation_in": "none",
+       "animation_out": "none",
+       "animation_ms": 300,
+       "grade": {
+        "adjust": {
+         "temperature": 6500.0,
+         "tint": 0.0,
+         "saturation": 0.0,
+         "exposure": 0.0,
+         "brightness": 0.0,
+         "contrast": 0.0,
+         "highlights": 0.0,
+         "shadows": 0.0,
+         "whites": 0.0,
+         "blacks": 0.0,
+         "sharpen": 0.0,
+         "fade": 0.0,
+         "vignette": 0.0
+        },
+        "look": null,
+        "intensity": 100.0
+       },
+       "video_effects": [],
+       "blend": "normal",
+       "background_removal": null,
+       "matte": null
+      }
+     ],
+     "behind": [],
+     "transitions": [],
+     "shapes": [],
+     "unused_cue_edits": [],
+     "cue_min_secs": 0.2,
+     "ducking": {
+      "lead_secs": 0.25,
+      "release_secs": 0.5,
+      "bridge_secs": 0.8
+     },
+     "grade": {
+      "adjust": {
+       "temperature": 6500.0,
+       "tint": 0.0,
+       "saturation": 10.0,
+       "exposure": 0.3,
+       "brightness": 0.0,
+       "contrast": 12.0,
+       "highlights": 0.0,
+       "shadows": 0.0,
+       "whites": 0.0,
+       "blacks": 0.0,
+       "sharpen": 0.0,
+       "fade": 0.0,
+       "vignette": 0.0
+      },
+      "look": null,
+      "intensity": 100.0
+     },
+     "adjustment_layers": []
+    },
+    "words": [
+     {
+      "text": "pernah",
+      "start": 0.04,
+      "end": 0.44,
+      "edit": null,
+      "at": 2.24,
+      "media": null
+     },
+     {
+      "text": "rugi",
+      "start": 0.56,
+      "end": 0.96,
+      "edit": null,
+      "at": 2.76,
+      "media": null
+     },
+     {
+      "text": "lima",
+      "start": 1.08,
+      "end": 1.48,
+      "edit": null,
+      "at": 3.28,
+      "media": null
+     },
+     {
+      "text": "ratus",
+      "start": 1.6,
+      "end": 2.0,
+      "edit": null,
+      "at": 3.8,
+      "media": null
+     },
+     {
+      "text": "juta",
+      "start": 2.12,
+      "end": 2.52,
+      "edit": null,
+      "at": 4.32,
+      "media": null
+     },
+     {
+      "text": "serius",
+      "start": 2.64,
+      "end": 3.04,
+      "edit": null,
+      "at": 4.84,
+      "media": null
+     },
+     {
+      "text": "iya",
+      "start": 3.16,
+      "end": 3.56,
+      "edit": null,
+      "at": 5.36,
+      "media": null
+     },
+     {
+      "text": "beneran",
+      "start": 3.68,
+      "end": 4.08,
+      "edit": null,
+      "at": 5.88,
+      "media": null
+     },
+     {
+      "text": "waktu",
+      "start": 4.2,
+      "end": 4.6,
+      "edit": null,
+      "at": 6.4,
+      "media": null
+     },
+     {
+      "text": "itu",
+      "start": 4.72,
+      "end": 5.12,
+      "edit": null,
+      "at": 6.92,
+      "media": null
+     },
+     {
+      "text": "umur",
+      "start": 5.24,
+      "end": 5.64,
+      "edit": null,
+      "at": 7.44,
+      "media": null
+     },
+     {
+      "text": "dua",
+      "start": 5.76,
+      "end": 6.16,
+      "edit": null,
+      "at": 7.96,
+      "media": null
+     },
+     {
+      "text": "puluh",
+      "start": 6.28,
+      "end": 6.68,
+      "edit": null,
+      "at": 8.48,
+      "media": null
+     },
+     {
+      "text": "terus",
+      "start": 6.8,
+      "end": 7.2,
+      "edit": null,
+      "at": 9.0,
+      "media": null
+     },
+     {
+      "text": "gue",
+      "start": 7.32,
+      "end": 7.72,
+      "edit": null,
+      "at": 9.52,
+      "media": null
+     },
+     {
+      "text": "bangkit",
+      "start": 7.84,
+      "end": 8.24,
+      "edit": null,
+      "at": 10.04,
+      "media": null
+     },
+     {
+      "text": "lagi",
+      "start": 8.36,
+      "end": 8.76,
+      "edit": null,
+      "at": 10.56,
+      "media": null
+     },
+     {
+      "text": "pelan",
+      "start": 8.88,
+      "end": 9.28,
+      "edit": null,
+      "at": 11.08,
+      "media": null
+     },
+     {
+      "text": "pelan",
+      "start": 9.4,
+      "end": 9.8,
+      "edit": null,
+      "at": 11.6,
+      "media": null
+     },
+     {
+      "text": "dan",
+      "start": 9.92,
+      "end": 10.32,
+      "edit": null,
+      "at": 12.12,
+      "media": null
+     },
+     {
+      "text": "akhirnya",
+      "start": 10.44,
+      "end": 10.84,
+      "edit": null,
+      "at": 12.64,
+      "media": null
+     },
+     {
+      "text": "bisa",
+      "start": 10.96,
+      "end": 11.36,
+      "edit": null,
+      "at": 13.16,
+      "media": null
+     },
+     {
+      "text": "balik",
+      "start": 11.48,
+      "end": 11.88,
+      "edit": null,
+      "at": 13.68,
+      "media": null
+     }
+    ],
+    "words_source": "transcript",
+    "words_status": {
+     "main": "transcript"
+    },
+    "words_errors": {},
+    "analysed": false,
+    "mattes": [],
+    "matte_copies": []
+   },
+   "command": [
+    "-hide_banner",
+    "-nostdin",
+    "-nostats",
+    "-v",
+    "error",
+    "-y",
+    "-progress",
+    "pipe:1",
+    "-ss",
+    "2.000",
+    "-t",
+    "12.000",
+    "-i",
+    "/job/master.mp4",
+    "-i",
+    "/media/song.m4a",
+    "-ss",
+    "30.000",
+    "-t",
+    "2.000",
+    "-i",
+    "/job/master.mp4",
+    "-i",
+    "/media/clip.mp4",
+    "-i",
+    "/media/still.png",
+    "-ss",
+    "2.000",
+    "-t",
+    "3.000",
+    "-i",
+    "/media/clip.mp4",
+    "-filter_complex",
+    "[0:v]crop@s0p0=w=608:h=1080:x=656:y=0,scale=1080:1920:flags=lanczos,setsar=1[frame];[frame]format=rgb24,curves=r='0.000004/0.000000 0.003925/0.002384 0.007847/0.005242 0.011769/0.008319 0.015690/0.011550 0.019612/0.014905 0.023533/0.018363 0.027455/0.021911 0.031376/0.025540 0.035298/0.029154 0.039220/0.032595 0.043141/0.035970 0.047063/0.039399 0.050984/0.042872 0.054906/0.046386 0.058827/0.049939 0.062749/0.053530 0.066671/0.057156 0.070592/0.060817 0.074514/0.064512 0.078435/0.068238 0.082357/0.071996 0.086278/0.075783 0.090200/0.079600 0.094122/0.083444 0.098043/0.087316 0.101965/0.091215 0.105886/0.095139 0.109808/0.099088 0.113729/0.103062 0.117651/0.107060 0.121573/0.111081 0.125494/0.115125 0.129416/0.119191 0.133337/0.123279 0.137259/0.127388 0.141180/0.131518 0.145102/0.135667 0.149024/0.139837 0.152945/0.144026 0.156867/0.148234 0.160788/0.152460 0.164710/0.156705 0.168631/0.160967 0.172553/0.165247 0.176475/0.169544 0.180396/0.173857 0.184318/0.178187 0.188239/0.182533 0.192161/0.186894 0.196082/0.191271 0.200004/0.195663 0.203925/0.200070 0.207847/0.204491 0.211769/0.208926 0.215690/0.213375 0.219612/0.217838 0.223533/0.222313 0.227455/0.226802 0.231376/0.231304 0.235298/0.235818 0.239220/0.240344 0.243141/0.244882 0.247063/0.249432 0.250984/0.253993 0.254906/0.258565 0.258827/0.263149 0.262749/0.267743 0.266671/0.272347 0.270592/0.276961 0.274514/0.281586 0.278435/0.286220 0.282357/0.290863 0.286278/0.295516 0.290200/0.300177 0.294122/0.304848 0.298043/0.309527 0.301965/0.314214 0.305886/0.318909 0.309808/0.323612 0.313729/0.328323 0.317651/0.333041 0.321573/0.337767 0.325494/0.342499 0.329416/0.347238 0.333337/0.351984 0.337259/0.356736 0.341180/0.361494 0.345102/0.366257 0.349024/0.371027 0.352945/0.375802 0.356867/0.380582 0.360788/0.385368 0.364710/0.390158 0.368631/0.394952 0.372553/0.399752 0.376475/0.404555 0.380396/0.409362 0.384318/0.414174 0.388239/0.418988 0.392161/0.423806 0.396082/0.428628 0.400004/0.433452 0.403925/0.438279 0.407847/0.443109 0.411769/0.447941 0.415690/0.452775 0.419612/0.457611 0.423533/0.462449 0.427455/0.467289 0.431376/0.472130 0.435298/0.476972 0.439220/0.481814 0.443141/0.486658 0.447063/0.491502 0.450984/0.496347 0.454906/0.501192 0.458827/0.506037 0.462749/0.510881 0.466671/0.515725 0.470592/0.520568 0.474514/0.525411 0.478435/0.530252 0.482357/0.535093 0.486278/0.539931 0.490200/0.544768 0.494122/0.549604 0.498043/0.554437 0.501965/0.559268 0.505886/0.564096 0.509808/0.568922 0.513729/0.573745 0.517651/0.578564 0.521573/0.583381 0.525494/0.588194 0.529416/0.593003 0.533337/0.597809 0.537259/0.602610 0.541180/0.607407 0.545102/0.612200 0.549024/0.616987 0.552945/0.621770 0.556867/0.626548 0.560788/0.631320 0.564710/0.636087 0.568631/0.640848 0.572553/0.645603 0.576475/0.650352 0.580396/0.655094 0.584318/0.659830 0.588239/0.664559 0.592161/0.669281 0.596082/0.673995 0.600004/0.678702 0.603925/0.683402 0.607847/0.688093 0.611769/0.692776 0.615690/0.697451 0.619612/0.702117 0.623533/0.706775 0.627455/0.711423 0.631376/0.716062 0.635298/0.720691 0.639220/0.725310 0.643141/0.729920 0.647063/0.734519 0.650984/0.739108 0.654906/0.743686 0.658827/0.748252 0.662749/0.752808 0.666671/0.757352 0.670592/0.761884 0.674514/0.766405 0.678435/0.770913 0.682357/0.775408 0.686278/0.779890 0.690200/0.784360 0.694122/0.788816 0.698043/0.793258 0.701965/0.797686 0.705886/0.802100 0.709808/0.806500 0.713729/0.810884 0.717651/0.815253 0.721573/0.819607 0.725494/0.823945 0.729416/0.828267 0.733337/0.832572 0.737259/0.836861 0.741180/0.841132 0.745102/0.845386 0.749024/0.849621 0.752945/0.853839 0.756867/0.858037 0.760788/0.862217 0.764710/0.866377 0.768631/0.870517 0.772553/0.874636 0.776475/0.878735 0.780396/0.882812 0.784318/0.886867 0.788239/0.890900 0.792161/0.894910 0.796082/0.898896 0.800004/0.902858 0.803925/0.906795 0.807847/0.910707 0.811769/0.914592 0.815690/0.918451 0.819612/0.922282 0.823533/0.926084 0.827455/0.929857 0.831376/0.933599 0.835298/0.937310 0.839220/0.940988 0.843141/0.944633 0.847063/0.948242 0.850984/0.951814 0.854906/0.955348 0.858827/0.958842 0.862749/0.962294 0.866671/0.965701 0.870592/0.969060 0.874514/0.972369 0.878435/0.975624 0.882357/0.978821 0.886278/0.981952 0.890200/0.985013 0.894122/0.987993 0.898043/0.990878 0.901965/0.993650 0.905886/0.996275 0.909808/0.998677 0.913729/1.000000 0.917651/1.000000 0.921573/1.000000 0.925494/1.000000 0.929416/1.000000 0.933337/1.000000 0.937259/1.000000 0.941180/1.000000 0.945102/1.000000 0.949024/1.000000 0.952945/1.000000 0.956867/1.000000 0.960788/1.000000 0.964710/1.000000 0.968631/1.000000 0.972553/1.000000 0.976475/1.000000 0.980396/1.000000 0.984318/1.000000 0.988239/1.000000 0.992161/1.000000 0.996082/1.000000 1.000000/1.000000':g='0.000004/0.000000 0.003925/0.002384 0.007847/0.005242 0.011769/0.008319 0.015690/0.011550 0.019612/0.014905 0.023533/0.018363 0.027455/0.021911 0.031376/0.025540 0.035298/0.029154 0.039220/0.032595 0.043141/0.035970 0.047063/0.039399 0.050984/0.042872 0.054906/0.046386 0.058827/0.049939 0.062749/0.053530 0.066671/0.057156 0.070592/0.060817 0.074514/0.064512 0.078435/0.068238 0.082357/0.071996 0.086278/0.075783 0.090200/0.079600 0.094122/0.083444 0.098043/0.087316 0.101965/0.091215 0.105886/0.095139 0.109808/0.099088 0.113729/0.103062 0.117651/0.107060 0.121573/0.111081 0.125494/0.115125 0.129416/0.119191 0.133337/0.123279 0.137259/0.127388 0.141180/0.131518 0.145102/0.135667 0.149024/0.139837 0.152945/0.144026 0.156867/0.148234 0.160788/0.152460 0.164710/0.156705 0.168631/0.160967 0.172553/0.165247 0.176475/0.169544 0.180396/0.173857 0.184318/0.178187 0.188239/0.182533 0.192161/0.186894 0.196082/0.191271 0.200004/0.195663 0.203925/0.200070 0.207847/0.204491 0.211769/0.208926 0.215690/0.213375 0.219612/0.217838 0.223533/0.222313 0.227455/0.226802 0.231376/0.231304 0.235298/0.235818 0.239220/0.240344 0.243141/0.244882 0.247063/0.249432 0.250984/0.253993 0.254906/0.258565 0.258827/0.263149 0.262749/0.267743 0.266671/0.272347 0.270592/0.276961 0.274514/0.281586 0.278435/0.286220 0.282357/0.290863 0.286278/0.295516 0.290200/0.300177 0.294122/0.304848 0.298043/0.309527 0.301965/0.314214 0.305886/0.318909 0.309808/0.323612 0.313729/0.328323 0.317651/0.333041 0.321573/0.337767 0.325494/0.342499 0.329416/0.347238 0.333337/0.351984 0.337259/0.356736 0.341180/0.361494 0.345102/0.366257 0.349024/0.371027 0.352945/0.375802 0.356867/0.380582 0.360788/0.385368 0.364710/0.390158 0.368631/0.394952 0.372553/0.399752 0.376475/0.404555 0.380396/0.409362 0.384318/0.414174 0.388239/0.418988 0.392161/0.423806 0.396082/0.428628 0.400004/0.433452 0.403925/0.438279 0.407847/0.443109 0.411769/0.447941 0.415690/0.452775 0.419612/0.457611 0.423533/0.462449 0.427455/0.467289 0.431376/0.472130 0.435298/0.476972 0.439220/0.481814 0.443141/0.486658 0.447063/0.491502 0.450984/0.496347 0.454906/0.501192 0.458827/0.506037 0.462749/0.510881 0.466671/0.515725 0.470592/0.520568 0.474514/0.525411 0.478435/0.530252 0.482357/0.535093 0.486278/0.539931 0.490200/0.544768 0.494122/0.549604 0.498043/0.554437 0.501965/0.559268 0.505886/0.564096 0.509808/0.568922 0.513729/0.573745 0.517651/0.578564 0.521573/0.583381 0.525494/0.588194 0.529416/0.593003 0.533337/0.597809 0.537259/0.602610 0.541180/0.607407 0.545102/0.612200 0.549024/0.616987 0.552945/0.621770 0.556867/0.626548 0.560788/0.631320 0.564710/0.636087 0.568631/0.640848 0.572553/0.645603 0.576475/0.650352 0.580396/0.655094 0.584318/0.659830 0.588239/0.664559 0.592161/0.669281 0.596082/0.673995 0.600004/0.678702 0.603925/0.683402 0.607847/0.688093 0.611769/0.692776 0.615690/0.697451 0.619612/0.702117 0.623533/0.706775 0.627455/0.711423 0.631376/0.716062 0.635298/0.720691 0.639220/0.725310 0.643141/0.729920 0.647063/0.734519 0.650984/0.739108 0.654906/0.743686 0.658827/0.748252 0.662749/0.752808 0.666671/0.757352 0.670592/0.761884 0.674514/0.766405 0.678435/0.770913 0.682357/0.775408 0.686278/0.779890 0.690200/0.784360 0.694122/0.788816 0.698043/0.793258 0.701965/0.797686 0.705886/0.802100 0.709808/0.806500 0.713729/0.810884 0.717651/0.815253 0.721573/0.819607 0.725494/0.823945 0.729416/0.828267 0.733337/0.832572 0.737259/0.836861 0.741180/0.841132 0.745102/0.845386 0.749024/0.849621 0.752945/0.853839 0.756867/0.858037 0.760788/0.862217 0.764710/0.866377 0.768631/0.870517 0.772553/0.874636 0.776475/0.878735 0.780396/0.882812 0.784318/0.886867 0.788239/0.890900 0.792161/0.894910 0.796082/0.898896 0.800004/0.902858 0.803925/0.906795 0.807847/0.910707 0.811769/0.914592 0.815690/0.918451 0.819612/0.922282 0.823533/0.926084 0.827455/0.929857 0.831376/0.933599 0.835298/0.937310 0.839220/0.940988 0.843141/0.944633 0.847063/0.948242 0.850984/0.951814 0.854906/0.955348 0.858827/0.958842 0.862749/0.962294 0.866671/0.965701 0.870592/0.969060 0.874514/0.972369 0.878435/0.975624 0.882357/0.978821 0.886278/0.981952 0.890200/0.985013 0.894122/0.987993 0.898043/0.990878 0.901965/0.993650 0.905886/0.996275 0.909808/0.998677 0.913729/1.000000 0.917651/1.000000 0.921573/1.000000 0.925494/1.000000 0.929416/1.000000 0.933337/1.000000 0.937259/1.000000 0.941180/1.000000 0.945102/1.000000 0.949024/1.000000 0.952945/1.000000 0.956867/1.000000 0.960788/1.000000 0.964710/1.000000 0.968631/1.000000 0.972553/1.000000 0.976475/1.000000 0.980396/1.000000 0.984318/1.000000 0.988239/1.000000 0.992161/1.000000 0.996082/1.000000 1.000000/1.000000':b='0.000004/0.000000 0.003925/0.002384 0.007847/0.005242 0.011769/0.008319 0.015690/0.011550 0.019612/0.014905 0.023533/0.018363 0.027455/0.021911 0.031376/0.025540 0.035298/0.029154 0.039220/0.032595 0.043141/0.035970 0.047063/0.039399 0.050984/0.042872 0.054906/0.046386 0.058827/0.049939 0.062749/0.053530 0.066671/0.057156 0.070592/0.060817 0.074514/0.064512 0.078435/0.068238 0.082357/0.071996 0.086278/0.075783 0.090200/0.079600 0.094122/0.083444 0.098043/0.087316 0.101965/0.091215 0.105886/0.095139 0.109808/0.099088 0.113729/0.103062 0.117651/0.107060 0.121573/0.111081 0.125494/0.115125 0.129416/0.119191 0.133337/0.123279 0.137259/0.127388 0.141180/0.131518 0.145102/0.135667 0.149024/0.139837 0.152945/0.144026 0.156867/0.148234 0.160788/0.152460 0.164710/0.156705 0.168631/0.160967 0.172553/0.165247 0.176475/0.169544 0.180396/0.173857 0.184318/0.178187 0.188239/0.182533 0.192161/0.186894 0.196082/0.191271 0.200004/0.195663 0.203925/0.200070 0.207847/0.204491 0.211769/0.208926 0.215690/0.213375 0.219612/0.217838 0.223533/0.222313 0.227455/0.226802 0.231376/0.231304 0.235298/0.235818 0.239220/0.240344 0.243141/0.244882 0.247063/0.249432 0.250984/0.253993 0.254906/0.258565 0.258827/0.263149 0.262749/0.267743 0.266671/0.272347 0.270592/0.276961 0.274514/0.281586 0.278435/0.286220 0.282357/0.290863 0.286278/0.295516 0.290200/0.300177 0.294122/0.304848 0.298043/0.309527 0.301965/0.314214 0.305886/0.318909 0.309808/0.323612 0.313729/0.328323 0.317651/0.333041 0.321573/0.337767 0.325494/0.342499 0.329416/0.347238 0.333337/0.351984 0.337259/0.356736 0.341180/0.361494 0.345102/0.366257 0.349024/0.371027 0.352945/0.375802 0.356867/0.380582 0.360788/0.385368 0.364710/0.390158 0.368631/0.394952 0.372553/0.399752 0.376475/0.404555 0.380396/0.409362 0.384318/0.414174 0.388239/0.418988 0.392161/0.423806 0.396082/0.428628 0.400004/0.433452 0.403925/0.438279 0.407847/0.443109 0.411769/0.447941 0.415690/0.452775 0.419612/0.457611 0.423533/0.462449 0.427455/0.467289 0.431376/0.472130 0.435298/0.476972 0.439220/0.481814 0.443141/0.486658 0.447063/0.491502 0.450984/0.496347 0.454906/0.501192 0.458827/0.506037 0.462749/0.510881 0.466671/0.515725 0.470592/0.520568 0.474514/0.525411 0.478435/0.530252 0.482357/0.535093 0.486278/0.539931 0.490200/0.544768 0.494122/0.549604 0.498043/0.554437 0.501965/0.559268 0.505886/0.564096 0.509808/0.568922 0.513729/0.573745 0.517651/0.578564 0.521573/0.583381 0.525494/0.588194 0.529416/0.593003 0.533337/0.597809 0.537259/0.602610 0.541180/0.607407 0.545102/0.612200 0.549024/0.616987 0.552945/0.621770 0.556867/0.626548 0.560788/0.631320 0.564710/0.636087 0.568631/0.640848 0.572553/0.645603 0.576475/0.650352 0.580396/0.655094 0.584318/0.659830 0.588239/0.664559 0.592161/0.669281 0.596082/0.673995 0.600004/0.678702 0.603925/0.683402 0.607847/0.688093 0.611769/0.692776 0.615690/0.697451 0.619612/0.702117 0.623533/0.706775 0.627455/0.711423 0.631376/0.716062 0.635298/0.720691 0.639220/0.725310 0.643141/0.729920 0.647063/0.734519 0.650984/0.739108 0.654906/0.743686 0.658827/0.748252 0.662749/0.752808 0.666671/0.757352 0.670592/0.761884 0.674514/0.766405 0.678435/0.770913 0.682357/0.775408 0.686278/0.779890 0.690200/0.784360 0.694122/0.788816 0.698043/0.793258 0.701965/0.797686 0.705886/0.802100 0.709808/0.806500 0.713729/0.810884 0.717651/0.815253 0.721573/0.819607 0.725494/0.823945 0.729416/0.828267 0.733337/0.832572 0.737259/0.836861 0.741180/0.841132 0.745102/0.845386 0.749024/0.849621 0.752945/0.853839 0.756867/0.858037 0.760788/0.862217 0.764710/0.866377 0.768631/0.870517 0.772553/0.874636 0.776475/0.878735 0.780396/0.882812 0.784318/0.886867 0.788239/0.890900 0.792161/0.894910 0.796082/0.898896 0.800004/0.902858 0.803925/0.906795 0.807847/0.910707 0.811769/0.914592 0.815690/0.918451 0.819612/0.922282 0.823533/0.926084 0.827455/0.929857 0.831376/0.933599 0.835298/0.937310 0.839220/0.940988 0.843141/0.944633 0.847063/0.948242 0.850984/0.951814 0.854906/0.955348 0.858827/0.958842 0.862749/0.962294 0.866671/0.965701 0.870592/0.969060 0.874514/0.972369 0.878435/0.975624 0.882357/0.978821 0.886278/0.981952 0.890200/0.985013 0.894122/0.987993 0.898043/0.990878 0.901965/0.993650 0.905886/0.996275 0.909808/0.998677 0.913729/1.000000 0.917651/1.000000 0.921573/1.000000 0.925494/1.000000 0.929416/1.000000 0.933337/1.000000 0.937259/1.000000 0.941180/1.000000 0.945102/1.000000 0.949024/1.000000 0.952945/1.000000 0.956867/1.000000 0.960788/1.000000 0.964710/1.000000 0.968631/1.000000 0.972553/1.000000 0.976475/1.000000 0.980396/1.000000 0.984318/1.000000 0.988239/1.000000 0.992161/1.000000 0.996082/1.000000 1.000000/1.000000',colorchannelmixer=rr=1.078740:rg=-0.071520:rb=-0.007220:gr=-0.021260:gg=1.028480:gb=-0.007220:br=-0.021260:bg=-0.071520:bb=1.092780[graded];[4:v]scale=432:324:flags=lanczos[layer0];[graded][layer0]overlay=x=0.5-overlay_w/2:y=0.3-overlay_h/2:enable='between(t\\,1.000\\,5.000)':eof_action=repeat[over0];[5:v]scale=540:304:flags=lanczos,setpts=PTS-STARTPTS+6.000/TB[layer1];[over0][layer1]overlay=x=540-overlay_w/2:y=960-overlay_h/2:enable='between(t\\,6.000\\,9.000)':eof_action=pass[over1];[over1]ass=filename=/job/clips/.out.part.ass:fontsdir=/job/clips/.out.part.fonts,format=yuv420p,split=2[v][still];[still]select='gte(t\\,1.000)',trim=end_frame=1[poster];[0:a:0]volume=1,aformat=sample_rates=48000:channel_layouts=stereo[m0];[1:a:0]atrim=start=3:end=11,asetpts=PTS-STARTPTS,asetnsamples=n=480:p=0,volume=volume='(0.5)*(1-0.748811*clip((t+0.71)/0.25,0,1)+0.748811*clip((t-11.38)/0.5,0,1))':eval=frame,afade=t=in:st=0:d=1,afade=t=out:st=6:d=2,adelay=500:all=1,aformat=sample_rates=48000:channel_layouts=stereo[m1];[2:a:0]atrim=start=0:end=2,asetpts=PTS-STARTPTS,volume=1,adelay=9000:all=1,aformat=sample_rates=48000:channel_layouts=stereo[m2];[3:a:0]atrim=start=2:end=5,asetpts=PTS-STARTPTS,volume=0.7,adelay=6000:all=1,aformat=sample_rates=48000:channel_layouts=stereo[m3];[m0][m1][m2][m3]amix=inputs=4:duration=first:normalize=0[mix];[mix]aresample=48000[a]",
+    "-map",
+    "[v]",
+    "-map",
+    "[a]",
+    "-map_metadata",
+    "-1",
+    "-map_chapters",
+    "-1",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "fast",
+    "-crf",
+    "20",
+    "-maxrate",
+    "12M",
+    "-bufsize",
+    "12M",
+    "-profile:v",
+    "high",
+    "-g",
+    "60",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "192k",
+    "-movflags",
+    "+faststart",
+    "-f",
+    "mp4",
+    "/job/clips/.out.part.mp4",
+    "-map",
+    "[poster]",
+    "-frames:v",
+    "1",
+    "-q:v",
+    "3",
+    "-f",
+    "image2",
+    "-update",
+    "1",
+    "/job/clips/.out.part.jpg"
+   ],
+   "script": "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\nScaledBorderAndShadow: yes\nYCbCr Matrix: None\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Caption,Montserrat ExtraBold,110,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,7,0,5,0,0,0,1\nStyle: Hook,Montserrat ExtraBold,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:00.04,0:00:00.56,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}PERNAH{\\c&HFFFFFF&} RUGI\nDialogue: 0,0:00:00.56,0:00:01.08,Caption,,0,0,0,,{\\pos(540,1396)}PERNAH {\\c&H0A9FFF&}RUGI{\\c&HFFFFFF&}\nDialogue: 0,0:00:01.08,0:00:01.60,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}LIMA{\\c&HFFFFFF&} RATUS\nDialogue: 0,0:00:01.60,0:00:02.12,Caption,,0,0,0,,{\\pos(540,1396)}LIMA {\\c&H0A9FFF&}RATUS{\\c&HFFFFFF&}\nDialogue: 0,0:00:02.12,0:00:02.64,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}JUTA{\\c&HFFFFFF&} SERIUS\nDialogue: 0,0:00:02.64,0:00:03.16,Caption,,0,0,0,,{\\pos(540,1396)}JUTA {\\c&H0A9FFF&}SERIUS{\\c&HFFFFFF&}\nDialogue: 0,0:00:03.16,0:00:03.68,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}IYA{\\c&HFFFFFF&} BENERAN\nDialogue: 0,0:00:03.68,0:00:04.20,Caption,,0,0,0,,{\\pos(540,1396)}IYA {\\c&H0A9FFF&}BENERAN{\\c&HFFFFFF&}\nDialogue: 0,0:00:04.20,0:00:04.72,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}WAKTU{\\c&HFFFFFF&} ITU\nDialogue: 0,0:00:04.72,0:00:05.24,Caption,,0,0,0,,{\\pos(540,1396)}WAKTU {\\c&H0A9FFF&}ITU{\\c&HFFFFFF&}\nDialogue: 0,0:00:05.24,0:00:05.76,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}UMUR{\\c&HFFFFFF&} DUA\nDialogue: 0,0:00:05.76,0:00:06.28,Caption,,0,0,0,,{\\pos(540,1396)}UMUR {\\c&H0A9FFF&}DUA{\\c&HFFFFFF&}\nDialogue: 0,0:00:06.28,0:00:06.80,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}PULUH{\\c&HFFFFFF&} TERUS\nDialogue: 0,0:00:06.80,0:00:07.32,Caption,,0,0,0,,{\\pos(540,1396)}PULUH {\\c&H0A9FFF&}TERUS{\\c&HFFFFFF&}\nDialogue: 0,0:00:07.32,0:00:07.84,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}GUE{\\c&HFFFFFF&} BANGKIT\nDialogue: 0,0:00:07.84,0:00:08.36,Caption,,0,0,0,,{\\pos(540,1396)}GUE {\\c&H0A9FFF&}BANGKIT{\\c&HFFFFFF&}\nDialogue: 0,0:00:08.36,0:00:08.88,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}LAGI{\\c&HFFFFFF&} PELAN\nDialogue: 0,0:00:08.88,0:00:09.40,Caption,,0,0,0,,{\\pos(540,1396)}LAGI {\\c&H0A9FFF&}PELAN{\\c&HFFFFFF&}\nDialogue: 0,0:00:09.40,0:00:09.92,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}PELAN{\\c&HFFFFFF&} DAN\nDialogue: 0,0:00:09.92,0:00:10.44,Caption,,0,0,0,,{\\pos(540,1396)}PELAN {\\c&H0A9FFF&}DAN{\\c&HFFFFFF&}\nDialogue: 0,0:00:10.44,0:00:10.96,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}AKHIRNYA{\\c&HFFFFFF&} BISA\nDialogue: 0,0:00:10.96,0:00:11.48,Caption,,0,0,0,,{\\pos(540,1396)}AKHIRNYA {\\c&H0A9FFF&}BISA{\\c&HFFFFFF&}\nDialogue: 0,0:00:11.48,0:00:12.00,Caption,,0,0,0,,{\\pos(540,1396)}{\\c&H0A9FFF&}BALIK{\\c&HFFFFFF&}\nDialogue: 1,0:00:00.00,0:00:03.00,Hook,,0,0,0,,{\\an7\\pos(347,232)\\p1\\c&H000000&\\alpha&H66&\\fad(0,200)}m 24 0 l 361 0 b 374.26 0 385 10.74 385 24 l 385 82 b 385 95.26 374.26 106 361 106 l 24 106 b 10.74 106 0 95.26 0 82 l 0 24 b 0 10.74 10.74 0 24 0{\\p0}\nDialogue: 2,0:00:00.00,0:00:03.00,Hook,,0,0,0,,{\\an5\\pos(539.5,279.0)\\fad(0,200)}Dengar ini\n"
+  }
+ ]
+}

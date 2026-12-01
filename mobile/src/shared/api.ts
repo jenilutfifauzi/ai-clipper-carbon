@@ -7,6 +7,7 @@
 import { File as DiskFile } from "expo-file-system";
 
 import { apiRoot } from "@/lib/config";
+import { isLocalUrl, localFetch, LocalXhr, resolveLocalUrl } from "@/local/http";
 
 // A file picked on the phone (the document or image picker): what FormData takes in React Native.
 export interface NativeFile {
@@ -22,7 +23,7 @@ type File = NativeFile;
 // the XHR uploads below still take the NativeFile as it is.
 function formFile(file: NativeFile): Blob {
   const bytes = async () => new Uint8Array(await new DiskFile(file.uri).arrayBuffer());
-  return { name: file.name, type: file.type, size: file.size, bytes } as unknown as Blob;
+  return { uri: file.uri, name: file.name, type: file.type, size: file.size, bytes } as unknown as Blob;
 }
 
 // The API's root on the configured server: "https://host/api".
@@ -1958,7 +1959,7 @@ async function send(path: string, init?: RequestInit): Promise<Response> {
   const token = await clerkTokenProvider?.();
   if (token) headers.set("Authorization", `Bearer ${token}`);
 
-  const response = await fetch(`${apiBase()}${path}`, {
+  const response = await (isLocalUrl(apiBase()) ? localFetch : fetch)(`${apiBase()}${path}`, {
     ...init,
     headers,
   });
@@ -2002,6 +2003,36 @@ export interface AppSettings {
   thinking: boolean;
   api_key_configured: boolean;
   youtube_cookies_uploaded: boolean;
+  // The phone's only (its local backend; the server's model is set by its environment): the Whisper
+  // model that transcribes on the phone, and those it can choose from.
+  whisper_model?: string;
+  whisper_models?: WhisperModelChoice[];
+  // The phone's only: the speech services Narrations may be read by besides Gemini TTS (which reads
+  // with the Gemini key) and Kokoro (on the phone). Never their keys: only whether each is kept.
+  voices?: VoiceSettings;
+}
+export interface VoiceSettings {
+  // An OpenAI-compatible /audio/speech service (OpenAI or another): its base URL and model.
+  tts_base_url: string | null;
+  tts_model: string | null;
+  tts_api_key_configured: boolean;
+  elevenlabs_api_key_configured: boolean;
+}
+// A blank or left-out key keeps the one kept; `remove_*` forgets it.
+export interface VoiceSettingsUpdate {
+  tts_base_url: string | null;
+  tts_model: string | null;
+  tts_api_key?: string | null;
+  elevenlabs_api_key?: string | null;
+  remove_tts_api_key?: boolean;
+  remove_elevenlabs_api_key?: boolean;
+}
+export interface WhisperModelChoice {
+  id: string;
+  label: string;
+  size_bytes: number;
+  // Already downloaded to the phone.
+  downloaded: boolean;
 }
 export interface AppSettingsUpdate {
   provider: SettingsProvider;
@@ -2011,16 +2042,36 @@ export interface AppSettingsUpdate {
   thinking: boolean;
 }
 
+// The phone's yt-dlp (GET /system/yt-dlp): its version, or why it isn't in this build.
+export interface YtDlpInfo {
+  available: boolean;
+  version: string | null;
+  reason: string | null;
+}
+
+export interface YtDlpUpdate extends YtDlpInfo {
+  status: "DONE" | "ALREADY_UP_TO_DATE";
+}
+
 export const api = {
   getSettings: () => request<AppSettings>("/settings"),
   saveSettings: (settings: AppSettingsUpdate) =>
     request<AppSettings>("/settings", { method: "PUT", body: JSON.stringify(settings) }),
+  // The phone's only: the Whisper model its next transcriptions use.
+  saveWhisperModel: (model: string) =>
+    request<AppSettings>("/settings/whisper-model", { method: "PUT", body: JSON.stringify({ model }) }),
+  // The phone's only: the speech services Narrations may be read by.
+  saveVoiceSettings: (update: VoiceSettingsUpdate) =>
+    request<AppSettings>("/settings/voices", { method: "PUT", body: JSON.stringify(update) }),
   uploadYoutubeCookies: (file: File) => {
     const body = new FormData();
     body.append("file", formFile(file));
     return request<AppSettings>("/settings/youtube-cookies", { method: "POST", body });
   },
   deleteYoutubeCookies: () => request<void>("/settings/youtube-cookies", { method: "DELETE" }),
+  // The phone's only: the yt-dlp it downloads YouTube links with, and its update to the latest release.
+  getYtDlp: () => request<YtDlpInfo>("/system/yt-dlp"),
+  updateYtDlp: () => request<YtDlpUpdate>("/system/yt-dlp/update", { method: "POST", body: JSON.stringify({ channel: "stable" }) }),
   // Newest first: a page of `limit`, the one before the Job created at `before` (the last listed);
   // with `project`, only the Projects (true) or only the clipper's Jobs (false).
   listJobs: (page: { limit: number; before?: string; project?: boolean }) => {
@@ -2557,7 +2608,7 @@ export function uploadJob(
   onProgress: (progress: UploadProgress) => void,
   project?: Project,
 ): { done: Promise<Job>; abort: () => void } {
-  const xhr = new XMLHttpRequest();
+  const xhr = (isLocalUrl(apiBase()) ? new LocalXhr() : new XMLHttpRequest()) as XMLHttpRequest;
   const done = new Promise<Job>((resolve, reject) => {
     xhr.upload.onprogress = (event) => onProgress({ loaded: event.loaded, total: event.total || file.size });
     xhr.onload = () => {
@@ -2600,7 +2651,7 @@ export const narrationEventsUrl = (id: string) => `${API()}/narrations/${encodeU
  * The backend converts it before it answers, so the upload reaching 100% isn't the end.
  */
 export function uploadMedia(file: File, onProgress: (progress: UploadProgress) => void): { done: Promise<MediaItem>; abort: () => void } {
-  const xhr = new XMLHttpRequest();
+  const xhr = (isLocalUrl(apiBase()) ? new LocalXhr() : new XMLHttpRequest()) as XMLHttpRequest;
   const done = new Promise<MediaItem>((resolve, reject) => {
     xhr.upload.onprogress = (event) => onProgress({ loaded: event.loaded, total: event.total || file.size });
     xhr.onload = () => {
@@ -2639,4 +2690,14 @@ async function sendAuthorized(xhr: XMLHttpRequest, path: string, form: FormData)
 // signed out.
 export async function authToken(): Promise<string | null> {
   return (await clerkTokenProvider?.()) ?? null;
+}
+
+// What an <Image>, a player or a download loads for `url`: the local backend's file:// URI for a
+// local:// URL, the server's own URLs with the owner's token, and others as they are.
+export async function mediaSource(url: string): Promise<{ uri: string; headers?: Record<string, string> }> {
+  const uri = absoluteUrl(url);
+  if (isLocalUrl(uri)) return { uri: await resolveLocalUrl(uri) };
+  if (!isOwnUrl(uri)) return { uri };
+  const token = await authToken();
+  return token ? { uri, headers: { Authorization: `Bearer ${token}` } } : { uri };
 }

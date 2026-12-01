@@ -7,6 +7,7 @@ import { api, ApiError, type AcpAgentProvider, type AgentLogin, type AgentProvid
 import { Button, Field, Label, T } from "@/ui/components";
 import { CopyButton, MenuSheet } from "@/ui/extras";
 import { RADIUS, useTokens } from "@/ui/theme";
+import { usesServer } from "@/lib/config";
 
 const MONO = Platform.select({ ios: "Menlo", default: "monospace" });
 
@@ -78,8 +79,10 @@ function ApiSetup({ provider, status, onSaved }: { provider: ApiAgentProvider; s
     <View style={{ gap: 12 }}>
       <T size="sm" tone="muted">
         {status.has_key
-          ? `A key is set (${status.key_source === "env" ? "from .env" : "saved"}). Paste another to replace it.`
-          : `Paste a key, or set ${provider.key_env.join(" or ")} in the backend's .env. It stays on this Mac.`}
+          ? `A key is set (${status.key_source === "env" ? "from Pengaturan" : "saved"}). Paste another to replace it.`
+          : usesServer
+            ? `Paste a key, or set ${provider.key_env.join(" or ")} in the backend's .env. It stays on the server.`
+            : "Paste a key, or set it in Pengaturan. It stays on this phone."}
       </T>
       <View style={{ gap: 4 }}>
         <Label>API key</Label>

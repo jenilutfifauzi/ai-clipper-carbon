@@ -1,0 +1,1941 @@
+{
+ "cues": [
+  {
+   "start": 0.0,
+   "end": 1.2345,
+   "lines": [],
+   "plain": [
+    "Halo <semua> & kalian",
+    "  "
+   ],
+   "area": {
+    "x": 0,
+    "y": 0,
+    "width": 10,
+    "height": 10
+   },
+   "size": 40.0,
+   "key": {
+    "at": 1.0,
+    "media": null
+   },
+   "edited": false,
+   "joinable": false,
+   "needs_join": false,
+   "low": 0.0,
+   "high": 0.0,
+   "speed": 1.0,
+   "word_ats": [],
+   "cue_edit_ats": []
+  },
+  {
+   "start": 1.2345,
+   "end": 2.5,
+   "lines": [],
+   "plain": [
+    "  baris  "
+   ],
+   "area": {
+    "x": 0,
+    "y": 0,
+    "width": 10,
+    "height": 10
+   },
+   "size": 40.0,
+   "key": {
+    "at": 2.0,
+    "media": null
+   },
+   "edited": false,
+   "joinable": false,
+   "needs_join": false,
+   "low": 0.0,
+   "high": 0.0,
+   "speed": 1.0,
+   "word_ats": [],
+   "cue_edit_ats": []
+  },
+  {
+   "start": 2.5,
+   "end": 3.0,
+   "lines": [],
+   "plain": [
+    "baris"
+   ],
+   "area": {
+    "x": 0,
+    "y": 0,
+    "width": 10,
+    "height": 10
+   },
+   "size": 40.0,
+   "key": {
+    "at": 2.0,
+    "media": null
+   },
+   "edited": false,
+   "joinable": false,
+   "needs_join": false,
+   "low": 0.0,
+   "high": 0.0,
+   "speed": 1.0,
+   "word_ats": [],
+   "cue_edit_ats": []
+  },
+  {
+   "start": 3.5,
+   "end": 3.9,
+   "lines": [],
+   "plain": [
+    "   "
+   ],
+   "area": {
+    "x": 0,
+    "y": 0,
+    "width": 10,
+    "height": 10
+   },
+   "size": 40.0,
+   "key": {
+    "at": 4.0,
+    "media": null
+   },
+   "edited": false,
+   "joinable": false,
+   "needs_join": false,
+   "low": 0.0,
+   "high": 0.0,
+   "speed": 1.0,
+   "word_ats": [],
+   "cue_edit_ats": []
+  },
+  {
+   "start": 4.0,
+   "end": 3725.0006,
+   "lines": [],
+   "plain": [
+    "Lama sekali",
+    "dua baris"
+   ],
+   "area": {
+    "x": 0,
+    "y": 0,
+    "width": 10,
+    "height": 10
+   },
+   "size": 40.0,
+   "key": {
+    "at": 5.0,
+    "media": "m1"
+   },
+   "edited": false,
+   "joinable": false,
+   "needs_join": false,
+   "low": 0.0,
+   "high": 0.0,
+   "speed": 1.0,
+   "word_ats": [],
+   "cue_edit_ats": []
+  },
+  {
+   "start": 0.5,
+   "end": 0.9,
+   "lines": [],
+   "plain": [
+    "out of order"
+   ],
+   "area": {
+    "x": 0,
+    "y": 0,
+    "width": 10,
+    "height": 10
+   },
+   "size": 40.0,
+   "key": {
+    "at": 0.7,
+    "media": null
+   },
+   "edited": false,
+   "joinable": false,
+   "needs_join": false,
+   "low": 0.0,
+   "high": 0.0,
+   "speed": 1.0,
+   "word_ats": [],
+   "cue_edit_ats": []
+  }
+ ],
+ "captions": {
+  "srt": "1\n00:00:00,000 --> 00:00:01,234\nHalo <semua> & kalian\n\n2\n00:00:00,500 --> 00:00:00,900\nout of order\n\n3\n00:00:01,234 --> 00:00:03,000\nbaris\n\n4\n00:00:04,000 --> 01:02:05,001\nLama sekali\ndua baris\n",
+  "vtt": "WEBVTT\n\n1\n00:00:00.000 --> 00:00:01.234\nHalo &lt;semua&gt; &amp; kalian\n\n2\n00:00:00.500 --> 00:00:00.900\nout of order\n\n3\n00:00:01.234 --> 00:00:03.000\nbaris\n\n4\n00:00:04.000 --> 01:02:05.001\nLama sekali\ndua baris\n"
+ },
+ "frames": [
+  [
+   0,
+   30,
+   10,
+   "abcd1234-00.00.00.png"
+  ],
+  [
+   1.5,
+   30,
+   10,
+   "abcd1234-00.01.15.png"
+  ],
+  [
+   61.999,
+   29.97,
+   120,
+   "abcd1234-01.01.29.png"
+  ],
+  [
+   9.99,
+   25,
+   10,
+   "abcd1234-00.09.24.png"
+  ],
+  [
+   59.5,
+   23.976,
+   75.2,
+   "abcd1234-00.59.11.png"
+  ],
+  [
+   125.04,
+   60,
+   200,
+   "abcd1234-02.05.02.png"
+  ]
+ ],
+ "scenes": {
+  "command": [
+   "-hide_banner",
+   "-nostdin",
+   "-nostats",
+   "-v",
+   "info",
+   "-ss",
+   "12.346",
+   "-t",
+   "30.000",
+   "-i",
+   "/job/master.mp4",
+   "-an",
+   "-sn",
+   "-dn",
+   "-vf",
+   "scdet=threshold=10",
+   "-f",
+   "null",
+   "-"
+  ],
+  "scenes": [
+   [
+    0.0,
+    2.4
+   ],
+   [
+    2.4,
+    7.3
+   ],
+   [
+    7.3,
+    30.0
+   ]
+  ],
+  "log": "frame...\n[scdet @ 0x1] lavfi.scd.score: 23.1, lavfi.scd.time: 2.4\n[scdet @ 0x1] lavfi.scd.score: 15, lavfi.scd.time: 0\n[scdet @ 0x1] lavfi.scd.score: 40.2, lavfi.scd.time: 7.30049\n[scdet] lavfi.scd.time: 2.4\n[scdet] lavfi.scd.time: 31.5\n",
+  "start": 12.3456,
+  "duration": 30.0
+ },
+ "analysis_file": [
+  "analysis/1234-100000.json",
+  "words/1234-100000.json"
+ ],
+ "ranges": [
+  {
+   "candidate": {
+    "id": "c1",
+    "start": 10.0,
+    "end": 40.0,
+    "predicted_score": null,
+    "hook_strength": null,
+    "emotion": "",
+    "reason": "",
+    "retention_notes": "",
+    "hook_text": "",
+    "title": "",
+    "descriptions": {
+     "tiktok": "",
+     "instagram": "",
+     "shorts": ""
+    },
+    "hashtags": [],
+    "window_id": null,
+    "window_score": null,
+    "origin": "manual",
+    "layout": "auto",
+    "aspect": "9:16",
+    "selected": false,
+    "edited": false,
+    "preset_id": "default",
+    "style_overrides": {
+     "caption": {},
+     "hook": {},
+     "watermark": {}
+    },
+    "word_edits": [],
+    "cue_edits": [],
+    "hook_start": 0.0,
+    "hook_secs": 3.0,
+    "layout_overrides": [
+     {
+      "at": 25.0,
+      "layout": "manual",
+      "framing": null,
+      "keys": {}
+     }
+    ],
+    "hook_kicker": "",
+    "text_layers": [],
+    "shapes": [],
+    "music": [],
+    "source_volume": 1.0,
+    "segments": [
+     {
+      "id": "s1",
+      "start": 10.0,
+      "end": 20.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": null,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "s2",
+      "start": 20.0,
+      "end": 20.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": 1.5,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "s3",
+      "start": 20.0,
+      "end": 30.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": null,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "s4",
+      "start": 55.0,
+      "end": 55.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": 1.0,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "m",
+      "start": 1.0,
+      "end": 4.0,
+      "media": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": null,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     }
+    ],
+    "overlays": [],
+    "transitions": [],
+    "framing": null,
+    "grade": {
+     "adjust": {
+      "temperature": 6500.0,
+      "tint": 0.0,
+      "saturation": 0.0,
+      "exposure": 0.0,
+      "brightness": 0.0,
+      "contrast": 0.0,
+      "highlights": 0.0,
+      "shadows": 0.0,
+      "whites": 0.0,
+      "blacks": 0.0,
+      "sharpen": 0.0,
+      "fade": 0.0,
+      "vignette": 0.0
+     },
+     "look": null,
+     "intensity": 100.0
+    },
+    "adjustment_layers": [],
+    "revision": 1
+   },
+   "segment": "s1",
+   "range": [
+    10.0,
+    20.0
+   ],
+   "landscape": "faces",
+   "portrait": "none"
+  },
+  {
+   "candidate": {
+    "id": "c1",
+    "start": 10.0,
+    "end": 40.0,
+    "predicted_score": null,
+    "hook_strength": null,
+    "emotion": "",
+    "reason": "",
+    "retention_notes": "",
+    "hook_text": "",
+    "title": "",
+    "descriptions": {
+     "tiktok": "",
+     "instagram": "",
+     "shorts": ""
+    },
+    "hashtags": [],
+    "window_id": null,
+    "window_score": null,
+    "origin": "manual",
+    "layout": "auto",
+    "aspect": "9:16",
+    "selected": false,
+    "edited": false,
+    "preset_id": "default",
+    "style_overrides": {
+     "caption": {},
+     "hook": {},
+     "watermark": {}
+    },
+    "word_edits": [],
+    "cue_edits": [],
+    "hook_start": 0.0,
+    "hook_secs": 3.0,
+    "layout_overrides": [
+     {
+      "at": 25.0,
+      "layout": "manual",
+      "framing": null,
+      "keys": {}
+     }
+    ],
+    "hook_kicker": "",
+    "text_layers": [],
+    "shapes": [],
+    "music": [],
+    "source_volume": 1.0,
+    "segments": [
+     {
+      "id": "s1",
+      "start": 10.0,
+      "end": 20.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": null,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "s2",
+      "start": 20.0,
+      "end": 20.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": 1.5,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "s3",
+      "start": 20.0,
+      "end": 30.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": null,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "s4",
+      "start": 55.0,
+      "end": 55.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": 1.0,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "m",
+      "start": 1.0,
+      "end": 4.0,
+      "media": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": null,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     }
+    ],
+    "overlays": [],
+    "transitions": [],
+    "framing": null,
+    "grade": {
+     "adjust": {
+      "temperature": 6500.0,
+      "tint": 0.0,
+      "saturation": 0.0,
+      "exposure": 0.0,
+      "brightness": 0.0,
+      "contrast": 0.0,
+      "highlights": 0.0,
+      "shadows": 0.0,
+      "whites": 0.0,
+      "blacks": 0.0,
+      "sharpen": 0.0,
+      "fade": 0.0,
+      "vignette": 0.0
+     },
+     "look": null,
+     "intensity": 100.0
+    },
+    "adjustment_layers": [],
+    "revision": 1
+   },
+   "segment": "s2",
+   "range": [
+    10.0,
+    20.0
+   ],
+   "landscape": "faces",
+   "portrait": "none"
+  },
+  {
+   "candidate": {
+    "id": "c1",
+    "start": 10.0,
+    "end": 40.0,
+    "predicted_score": null,
+    "hook_strength": null,
+    "emotion": "",
+    "reason": "",
+    "retention_notes": "",
+    "hook_text": "",
+    "title": "",
+    "descriptions": {
+     "tiktok": "",
+     "instagram": "",
+     "shorts": ""
+    },
+    "hashtags": [],
+    "window_id": null,
+    "window_score": null,
+    "origin": "manual",
+    "layout": "auto",
+    "aspect": "9:16",
+    "selected": false,
+    "edited": false,
+    "preset_id": "default",
+    "style_overrides": {
+     "caption": {},
+     "hook": {},
+     "watermark": {}
+    },
+    "word_edits": [],
+    "cue_edits": [],
+    "hook_start": 0.0,
+    "hook_secs": 3.0,
+    "layout_overrides": [
+     {
+      "at": 25.0,
+      "layout": "manual",
+      "framing": null,
+      "keys": {}
+     }
+    ],
+    "hook_kicker": "",
+    "text_layers": [],
+    "shapes": [],
+    "music": [],
+    "source_volume": 1.0,
+    "segments": [
+     {
+      "id": "s1",
+      "start": 10.0,
+      "end": 20.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": null,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "s2",
+      "start": 20.0,
+      "end": 20.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": 1.5,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "s3",
+      "start": 20.0,
+      "end": 30.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": null,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "s4",
+      "start": 55.0,
+      "end": 55.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": 1.0,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "m",
+      "start": 1.0,
+      "end": 4.0,
+      "media": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": null,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     }
+    ],
+    "overlays": [],
+    "transitions": [],
+    "framing": null,
+    "grade": {
+     "adjust": {
+      "temperature": 6500.0,
+      "tint": 0.0,
+      "saturation": 0.0,
+      "exposure": 0.0,
+      "brightness": 0.0,
+      "contrast": 0.0,
+      "highlights": 0.0,
+      "shadows": 0.0,
+      "whites": 0.0,
+      "blacks": 0.0,
+      "sharpen": 0.0,
+      "fade": 0.0,
+      "vignette": 0.0
+     },
+     "look": null,
+     "intensity": 100.0
+    },
+    "adjustment_layers": [],
+    "revision": 1
+   },
+   "segment": "s3",
+   "range": [
+    20.0,
+    30.0
+   ],
+   "landscape": "faces",
+   "portrait": "scenes"
+  },
+  {
+   "candidate": {
+    "id": "c1",
+    "start": 10.0,
+    "end": 40.0,
+    "predicted_score": null,
+    "hook_strength": null,
+    "emotion": "",
+    "reason": "",
+    "retention_notes": "",
+    "hook_text": "",
+    "title": "",
+    "descriptions": {
+     "tiktok": "",
+     "instagram": "",
+     "shorts": ""
+    },
+    "hashtags": [],
+    "window_id": null,
+    "window_score": null,
+    "origin": "manual",
+    "layout": "auto",
+    "aspect": "9:16",
+    "selected": false,
+    "edited": false,
+    "preset_id": "default",
+    "style_overrides": {
+     "caption": {},
+     "hook": {},
+     "watermark": {}
+    },
+    "word_edits": [],
+    "cue_edits": [],
+    "hook_start": 0.0,
+    "hook_secs": 3.0,
+    "layout_overrides": [
+     {
+      "at": 25.0,
+      "layout": "manual",
+      "framing": null,
+      "keys": {}
+     }
+    ],
+    "hook_kicker": "",
+    "text_layers": [],
+    "shapes": [],
+    "music": [],
+    "source_volume": 1.0,
+    "segments": [
+     {
+      "id": "s1",
+      "start": 10.0,
+      "end": 20.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": null,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "s2",
+      "start": 20.0,
+      "end": 20.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": 1.5,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "s3",
+      "start": 20.0,
+      "end": 30.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": null,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "s4",
+      "start": 55.0,
+      "end": 55.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": 1.0,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "m",
+      "start": 1.0,
+      "end": 4.0,
+      "media": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": null,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     }
+    ],
+    "overlays": [],
+    "transitions": [],
+    "framing": null,
+    "grade": {
+     "adjust": {
+      "temperature": 6500.0,
+      "tint": 0.0,
+      "saturation": 0.0,
+      "exposure": 0.0,
+      "brightness": 0.0,
+      "contrast": 0.0,
+      "highlights": 0.0,
+      "shadows": 0.0,
+      "whites": 0.0,
+      "blacks": 0.0,
+      "sharpen": 0.0,
+      "fade": 0.0,
+      "vignette": 0.0
+     },
+     "look": null,
+     "intensity": 100.0
+    },
+    "adjustment_layers": [],
+    "revision": 1
+   },
+   "segment": "s4",
+   "range": [
+    54.0,
+    56.0
+   ],
+   "landscape": "faces",
+   "portrait": "none"
+  },
+  {
+   "candidate": {
+    "id": "c1",
+    "start": 10.0,
+    "end": 40.0,
+    "predicted_score": null,
+    "hook_strength": null,
+    "emotion": "",
+    "reason": "",
+    "retention_notes": "",
+    "hook_text": "",
+    "title": "",
+    "descriptions": {
+     "tiktok": "",
+     "instagram": "",
+     "shorts": ""
+    },
+    "hashtags": [],
+    "window_id": null,
+    "window_score": null,
+    "origin": "manual",
+    "layout": "auto",
+    "aspect": "9:16",
+    "selected": false,
+    "edited": false,
+    "preset_id": "default",
+    "style_overrides": {
+     "caption": {},
+     "hook": {},
+     "watermark": {}
+    },
+    "word_edits": [],
+    "cue_edits": [],
+    "hook_start": 0.0,
+    "hook_secs": 3.0,
+    "layout_overrides": [
+     {
+      "at": 25.0,
+      "layout": "manual",
+      "framing": null,
+      "keys": {}
+     }
+    ],
+    "hook_kicker": "",
+    "text_layers": [],
+    "shapes": [],
+    "music": [],
+    "source_volume": 1.0,
+    "segments": [
+     {
+      "id": "s1",
+      "start": 10.0,
+      "end": 20.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": null,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "s2",
+      "start": 20.0,
+      "end": 20.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": 1.5,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "s3",
+      "start": 20.0,
+      "end": 30.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": null,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "s4",
+      "start": 55.0,
+      "end": 55.0,
+      "media": null,
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": 1.0,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     },
+     {
+      "id": "m",
+      "start": 1.0,
+      "end": 4.0,
+      "media": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "framing": null,
+      "volume": 1.0,
+      "speed": 1.0,
+      "pitch": false,
+      "reverse": false,
+      "keys": {},
+      "hold": null,
+      "captions": null,
+      "fade_in": 0.0,
+      "fade_out": 0.0,
+      "muted": false,
+      "grade": {
+       "adjust": {
+        "temperature": 6500.0,
+        "tint": 0.0,
+        "saturation": 0.0,
+        "exposure": 0.0,
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "highlights": 0.0,
+        "shadows": 0.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "sharpen": 0.0,
+        "fade": 0.0,
+        "vignette": 0.0
+       },
+       "look": null,
+       "intensity": 100.0
+      },
+      "audio_effects": [],
+      "video_effects": [],
+      "template": null,
+      "background_removal": null,
+      "background": null
+     }
+    ],
+    "overlays": [],
+    "transitions": [],
+    "framing": null,
+    "grade": {
+     "adjust": {
+      "temperature": 6500.0,
+      "tint": 0.0,
+      "saturation": 0.0,
+      "exposure": 0.0,
+      "brightness": 0.0,
+      "contrast": 0.0,
+      "highlights": 0.0,
+      "shadows": 0.0,
+      "whites": 0.0,
+      "blacks": 0.0,
+      "sharpen": 0.0,
+      "fade": 0.0,
+      "vignette": 0.0
+     },
+     "look": null,
+     "intensity": 100.0
+    },
+    "adjustment_layers": [],
+    "revision": 1
+   },
+   "segment": "m",
+   "range": [
+    1.0,
+    4.0
+   ],
+   "landscape": "none",
+   "portrait": "none"
+  },
+  {
+   "candidate": {
+    "id": "c1",
+    "start": 10.0,
+    "end": 40.0,
+    "predicted_score": null,
+    "hook_strength": null,
+    "emotion": "",
+    "reason": "",
+    "retention_notes": "",
+    "hook_text": "",
+    "title": "",
+    "descriptions": {
+     "tiktok": "",
+     "instagram": "",
+     "shorts": ""
+    },
+    "hashtags": [],
+    "window_id": null,
+    "window_score": null,
+    "origin": "manual",
+    "layout": "manual",
+    "aspect": "9:16",
+    "selected": false,
+    "edited": false,
+    "preset_id": "default",
+    "style_overrides": {
+     "caption": {},
+     "hook": {},
+     "watermark": {}
+    },
+    "word_edits": [],
+    "cue_edits": [],
+    "hook_start": 0.0,
+    "hook_secs": 3.0,
+    "layout_overrides": [],
+    "hook_kicker": "",
+    "text_layers": [],
+    "shapes": [],
+    "music": [],
+    "source_volume": 1.0,
+    "segments": [],
+    "overlays": [],
+    "transitions": [],
+    "framing": null,
+    "grade": {
+     "adjust": {
+      "temperature": 6500.0,
+      "tint": 0.0,
+      "saturation": 0.0,
+      "exposure": 0.0,
+      "brightness": 0.0,
+      "contrast": 0.0,
+      "highlights": 0.0,
+      "shadows": 0.0,
+      "whites": 0.0,
+      "blacks": 0.0,
+      "sharpen": 0.0,
+      "fade": 0.0,
+      "vignette": 0.0
+     },
+     "look": null,
+     "intensity": 100.0
+    },
+    "adjustment_layers": [],
+    "revision": 1
+   },
+   "segment": "main",
+   "range": [
+    10.0,
+    40.0
+   ],
+   "landscape": "scenes",
+   "portrait": "scenes"
+  }
+ ],
+ "words": {
+  "words": [
+   [
+    "satu",
+    0.5,
+    0.9
+   ],
+   [
+    "dua",
+    1.2,
+    1.6
+   ],
+   [
+    "tiga",
+    1.9,
+    2.3
+   ],
+   [
+    "empat",
+    2.6,
+    3.0
+   ],
+   [
+    "lima",
+    3.3,
+    3.7
+   ],
+   [
+    "enam",
+    4.0,
+    4.4
+   ],
+   [
+    "tujuh",
+    4.7,
+    5.1
+   ],
+   [
+    "delapan",
+    5.4,
+    5.8
+   ],
+   [
+    "sembilan",
+    6.1,
+    6.5
+   ],
+   [
+    "sepuluh",
+    6.8,
+    7.2
+   ]
+  ],
+  "transcript": [
+   [
+    "dua",
+    -1.8,
+    -1.4
+   ],
+   [
+    "tiga",
+    -1.1,
+    -0.7
+   ],
+   [
+    "empat",
+    -0.4,
+    0.0
+   ],
+   [
+    "lima",
+    0.3,
+    0.7
+   ],
+   [
+    "enam",
+    1.0,
+    1.4
+   ],
+   [
+    "tujuh",
+    1.7,
+    2.1
+   ],
+   [
+    "delapan",
+    2.4,
+    2.8
+   ],
+   [
+    "sembilan",
+    3.1,
+    3.5
+   ],
+   [
+    "sepuluh",
+    3.8,
+    4.2
+   ]
+  ],
+  "edge": [
+   [
+    "satu",
+    0.3,
+    0.7
+   ],
+   [
+    "dua",
+    1.0,
+    1.4
+   ],
+   [
+    "tiga",
+    1.7,
+    2.1
+   ],
+   [
+    "empat",
+    2.4,
+    2.8
+   ]
+  ],
+  "media": [
+   [
+    "satu",
+    -1.5,
+    -1.1
+   ],
+   [
+    "dua",
+    -0.8,
+    -0.4
+   ],
+   [
+    "tiga",
+    -0.1,
+    0.3
+   ],
+   [
+    "empat",
+    0.6,
+    1.0
+   ],
+   [
+    "lima",
+    1.3,
+    1.7
+   ],
+   [
+    "enam",
+    2.0,
+    2.4
+   ],
+   [
+    "tujuh",
+    2.7,
+    3.1
+   ],
+   [
+    "delapan",
+    3.4,
+    3.8
+   ],
+   [
+    "sembilan",
+    4.1,
+    4.5
+   ]
+  ]
+ }
+}

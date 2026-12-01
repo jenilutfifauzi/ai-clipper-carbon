@@ -1,10 +1,10 @@
 // Ported from frontend/src/pages/job/PreviewPlayer.tsx (keep in step with the web).
-import { useVideoPlayer, VideoView, type VideoPlayer } from "expo-video";
+import { useVideoPlayer, VideoView, type VideoPlayer, type VideoSource } from "expo-video";
 import { Play, SkipForward } from "lucide-react-native";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { View } from "react-native";
 
-import { authToken } from "@/shared/api";
+import { useMediaSource } from "@/features/editor/nativeMedia";
 import { Button } from "@/ui/components";
 import { RADIUS } from "@/ui/theme";
 
@@ -16,17 +16,16 @@ const ENDING_SECS = 3;
  * at its end. Playback started anywhere inside the clip also stops at its end; outside it, the
  * player plays freely, to hear what comes before or after. When an edge moves, the player waits
  * at the new start, or just before the new end. `src` is a media URL of the API (`mediaUrl`),
- * fetched with the owner's token.
+ * fetched with the owner's token (or the local backend's file: useMediaSource).
  */
 export function PreviewPlayer({ src, start, end }: { src: string; start: number; end: number }) {
-  const [token, setToken] = useState<string | null | undefined>(undefined);
-  useEffect(() => void authToken().then(setToken, () => setToken(null)), []);
-  if (token === undefined) return <Layout video={null} onPlay={null} onEnding={null} />;
-  return <Player key={src} src={src} token={token} start={start} end={end} />;
+  const source = useMediaSource(src);
+  if (!source) return <Layout video={null} onPlay={null} onEnding={null} />;
+  return <Player key={src} source={source} start={start} end={end} />;
 }
 
-function Player({ src, token, start, end }: { src: string; token: string | null; start: number; end: number }) {
-  const player = useVideoPlayer({ uri: src, headers: token ? { Authorization: `Bearer ${token}` } : undefined }, (created) => {
+function Player({ source, start, end }: { source: VideoSource; start: number; end: number }) {
+  const player = useVideoPlayer(source, (created) => {
     created.currentTime = start;
   });
   const range = useRef({ start, end });

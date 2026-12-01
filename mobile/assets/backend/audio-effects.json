@@ -1,0 +1,507 @@
+[
+ {
+  "id": "denoise",
+  "name": "Reduce noise",
+  "group": "Clean",
+  "order": 10,
+  "description": "Takes the steady hum and hiss out from under the sound.",
+  "settings": [
+   {
+    "key": "strength",
+    "label": "Strength",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1,
+    "unit": "%",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "enhance-voice",
+  "name": "Enhance voice",
+  "group": "Clean",
+  "order": 20,
+  "description": "Clears the room out of a voice: rumble, hiss, sibilance and uneven level.",
+  "settings": [
+   {
+    "key": "amount",
+    "label": "Amount",
+    "min": 0,
+    "max": 100,
+    "default": 60,
+    "step": 1,
+    "unit": "%",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "normalize",
+  "name": "Normalize loudness",
+  "group": "Clean",
+  "order": 30,
+  "description": "Brings the sound to one loudness: measured up to here in the stack, then one steady gain to the target.",
+  "settings": [
+   {
+    "key": "target",
+    "label": "Target",
+    "min": -30,
+    "max": -12,
+    "default": -23,
+    "step": 1,
+    "unit": "LUFS",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "pitch",
+  "name": "Pitch",
+  "group": "Voice",
+  "order": 10,
+  "description": "Up or down by semitones, the length untouched.",
+  "settings": [
+   {
+    "key": "semitones",
+    "label": "Semitones",
+    "min": -12,
+    "max": 12,
+    "default": 0,
+    "step": 0.5,
+    "unit": "st",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "sweet",
+  "name": "Sweet",
+  "group": "Voice",
+  "order": 20,
+  "description": "Brighter, lighter and closer. At pitch 0, the pitch follows the amount.",
+  "settings": [
+   {
+    "key": "amount",
+    "label": "Amount",
+    "min": 0,
+    "max": 100,
+    "default": 65,
+    "step": 1,
+    "unit": "%",
+    "intensity": true
+   },
+   {
+    "key": "pitch",
+    "label": "Pitch",
+    "min": 0,
+    "max": 8,
+    "default": 0,
+    "step": 0.5,
+    "unit": "st",
+    "intensity": false
+   }
+  ]
+ },
+ {
+  "id": "deep",
+  "name": "Deep",
+  "group": "Voice",
+  "order": 30,
+  "description": "Lower and fuller, the length untouched.",
+  "settings": [
+   {
+    "key": "pitch",
+    "label": "Pitch",
+    "min": -8,
+    "max": -1,
+    "default": -3,
+    "step": 0.5,
+    "unit": "st",
+    "intensity": true
+   },
+   {
+    "key": "body",
+    "label": "Body",
+    "min": 0,
+    "max": 8,
+    "default": 3,
+    "step": 0.5,
+    "unit": "dB",
+    "intensity": false
+   }
+  ]
+ },
+ {
+  "id": "chipmunk",
+  "name": "Chipmunk",
+  "group": "Voice",
+  "order": 40,
+  "description": "Higher and squeakier, the length untouched.",
+  "settings": [
+   {
+    "key": "pitch",
+    "label": "Pitch",
+    "min": 3,
+    "max": 12,
+    "default": 7,
+    "step": 0.5,
+    "unit": "st",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "robot",
+  "name": "Robot",
+  "group": "Voice",
+  "order": 50,
+  "description": "Metallic and modulated.",
+  "settings": [
+   {
+    "key": "depth",
+    "label": "Depth",
+    "min": 1,
+    "max": 10,
+    "default": 5,
+    "step": 0.5,
+    "unit": "",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "megaphone",
+  "name": "Megaphone",
+  "group": "Voice",
+  "order": 60,
+  "description": "Harsh and mid-heavy, through a handheld horn.",
+  "settings": [
+   {
+    "key": "drive",
+    "label": "Drive",
+    "min": 1,
+    "max": 10,
+    "default": 5,
+    "step": 0.5,
+    "unit": "",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "whisper",
+  "name": "Whisper",
+  "group": "Voice",
+  "order": 70,
+  "description": "Airy and breathy: less low end, more presence.",
+  "settings": [
+   {
+    "key": "air",
+    "label": "Air",
+    "min": 1,
+    "max": 10,
+    "default": 5,
+    "step": 0.5,
+    "unit": "",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "bass",
+  "name": "Bass",
+  "group": "Tone",
+  "order": 10,
+  "description": "More low end.",
+  "settings": [
+   {
+    "key": "gain",
+    "label": "Gain",
+    "min": 0,
+    "max": 12,
+    "default": 5,
+    "step": 0.5,
+    "unit": "dB",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "treble",
+  "name": "Treble",
+  "group": "Tone",
+  "order": 20,
+  "description": "More sparkle.",
+  "settings": [
+   {
+    "key": "gain",
+    "label": "Gain",
+    "min": 0,
+    "max": 12,
+    "default": 4,
+    "step": 0.5,
+    "unit": "dB",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "bright",
+  "name": "Bright",
+  "group": "Tone",
+  "order": 30,
+  "description": "Air and presence: a lift above 6 kHz.",
+  "settings": [
+   {
+    "key": "gain",
+    "label": "Gain",
+    "min": 0,
+    "max": 12,
+    "default": 5,
+    "step": 0.5,
+    "unit": "dB",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "telephone",
+  "name": "Telephone",
+  "group": "Tone",
+  "order": 40,
+  "description": "The narrow band of a phone line.",
+  "settings": [
+   {
+    "key": "drive",
+    "label": "Drive",
+    "min": 0,
+    "max": 10,
+    "default": 3,
+    "step": 0.5,
+    "unit": "",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "radio",
+  "name": "Radio",
+  "group": "Tone",
+  "order": 50,
+  "description": "A small speaker on a long wave: a narrow band, a little crunch.",
+  "settings": [
+   {
+    "key": "noise",
+    "label": "Noise",
+    "min": 0,
+    "max": 100,
+    "default": 30,
+    "step": 1,
+    "unit": "%",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "vinyl",
+  "name": "Vinyl",
+  "group": "Tone",
+  "order": 60,
+  "description": "Warm and band-limited, like an old record.",
+  "settings": [
+   {
+    "key": "warmth",
+    "label": "Warmth",
+    "min": 0,
+    "max": 10,
+    "default": 5,
+    "step": 0.5,
+    "unit": "",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "lofi",
+  "name": "Lo-fi",
+  "group": "Tone",
+  "order": 70,
+  "description": "A small old speaker: no top end, and a grain to the sound.",
+  "settings": [
+   {
+    "key": "bits",
+    "label": "Bits",
+    "min": 4,
+    "max": 12,
+    "default": 8,
+    "step": 1,
+    "unit": "",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "distorted",
+  "name": "Distorted",
+  "group": "Tone",
+  "order": 80,
+  "description": "Driven hard and clipped.",
+  "settings": [
+   {
+    "key": "drive",
+    "label": "Drive",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1,
+    "unit": "%",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "echo",
+  "name": "Echo",
+  "group": "Space",
+  "order": 10,
+  "description": "One repeat, fading.",
+  "settings": [
+   {
+    "key": "delay",
+    "label": "Delay",
+    "min": 0.05,
+    "max": 1,
+    "default": 0.25,
+    "step": 0.05,
+    "unit": "s",
+    "intensity": false
+   },
+   {
+    "key": "decay",
+    "label": "Decay",
+    "min": 0.1,
+    "max": 0.9,
+    "default": 0.4,
+    "step": 0.05,
+    "unit": "",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "room",
+  "name": "Room",
+  "group": "Space",
+  "order": 20,
+  "description": "A room's early reflections.",
+  "settings": [
+   {
+    "key": "size",
+    "label": "Size",
+    "min": 0,
+    "max": 100,
+    "default": 40,
+    "step": 1,
+    "unit": "%",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "hall",
+  "name": "Hall",
+  "group": "Space",
+  "order": 30,
+  "description": "A concert hall: long, even reflections.",
+  "settings": [
+   {
+    "key": "size",
+    "label": "Size",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1,
+    "unit": "%",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "plate",
+  "name": "Plate",
+  "group": "Space",
+  "order": 40,
+  "description": "A studio plate: dense, bright and short.",
+  "settings": [
+   {
+    "key": "size",
+    "label": "Size",
+    "min": 0,
+    "max": 100,
+    "default": 40,
+    "step": 1,
+    "unit": "%",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "cathedral",
+  "name": "Cathedral",
+  "group": "Space",
+  "order": 50,
+  "description": "Stone and height: reflections that take a while to arrive.",
+  "settings": [
+   {
+    "key": "size",
+    "label": "Size",
+    "min": 0,
+    "max": 100,
+    "default": 55,
+    "step": 1,
+    "unit": "%",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "stadium",
+  "name": "Stadium",
+  "group": "Space",
+  "order": 60,
+  "description": "The far echoes of a vast arena.",
+  "settings": [
+   {
+    "key": "size",
+    "label": "Size",
+    "min": 1,
+    "max": 10,
+    "default": 6,
+    "step": 0.5,
+    "unit": "",
+    "intensity": true
+   }
+  ]
+ },
+ {
+  "id": "underwater",
+  "name": "Underwater",
+  "group": "Space",
+  "order": 70,
+  "description": "Under the surface: muffled, the low end swelling.",
+  "settings": [
+   {
+    "key": "depth",
+    "label": "Depth",
+    "min": 1,
+    "max": 10,
+    "default": 5,
+    "step": 0.5,
+    "unit": "",
+    "intensity": true
+   }
+  ]
+ }
+]

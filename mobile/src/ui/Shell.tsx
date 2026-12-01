@@ -7,6 +7,8 @@ import { KeyboardAvoidingView, Pressable, RefreshControl, ScrollView, View, useW
 import { useReducedMotion } from "./components";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { clerkPublishableKey } from "@/lib/config";
+
 import { Blobs, Button, T } from "./components";
 import { useTheme, useTokens } from "./theme";
 
@@ -73,8 +75,9 @@ function NavLink({ href, label, icon: Icon, compact }: { href: "/projects" | "/s
 }
 
 // The header every page has (App.tsx): the logo, Projects, Pengaturan, the theme toggle and the
-// account. On a narrow phone the two links show their icons only.
-export function Header({ account = true }: { account?: boolean }) {
+// account (only signed in to a server: the local backend has none). On a narrow phone the two links
+// show their icons only.
+export function Header() {
   const { width } = useWindowDimensions();
   const compact = width < 430;
   return (
@@ -85,14 +88,10 @@ export function Header({ account = true }: { account?: boolean }) {
         </Pressable>
       </Link>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-        {account ? (
-          <>
-            <NavLink href="/projects" label="Projects" icon={Clapperboard} compact={compact} />
-            <NavLink href="/settings" label="Pengaturan" icon={Settings2} compact={compact} />
-          </>
-        ) : null}
+        <NavLink href="/projects" label="Projects" icon={Clapperboard} compact={compact} />
+        <NavLink href="/settings" label="Pengaturan" icon={Settings2} compact={compact} />
         <ThemeToggle />
-        {account ? (
+        {clerkPublishableKey ? (
           <View style={{ width: 32, height: 32 }}>
             <NativeUserButton />
           </View>

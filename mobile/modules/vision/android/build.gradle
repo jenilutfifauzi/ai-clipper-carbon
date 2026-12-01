@@ -1,0 +1,46 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.vision'
+version = '0.1.0'
+
+dependencies {
+  // The Face Detector (backend/app/analysis.py): MediaPipe Tasks' FaceDetector, the same release as
+  // the backend's mediapipe (1.1.0), running the same BlazeFace full-range model, shipped in this
+  // module's assets (src/main/assets/blaze_face_full_range.tflite, the file scripts/download_assets.py
+  // fetches). Its optional LiteRT-LM dependency isn't pulled in.
+  implementation 'com.google.mediapipe:tasks-vision:1.1.0'
+  // The person model (backend/app/matte.py's RvmMatter on the CPU): onnxruntime's Java API, the same
+  // release as the backend's (1.31.0), from Maven Central: its classes (ai.onnxruntime.*),
+  // libonnxruntime4j_jni.so and libonnxruntime.so.
+  //
+  // One onnxruntime per app: two would collide (duplicate ai.onnxruntime classes at dexing, two
+  // libonnxruntime.so at packaging). react-native-sherpa-onnx (Kokoro, spec slice 6) bundles its own
+  // ORT Java bridge (classes, libonnxruntime4j_jni.so and libonnxruntime.so as a matched pair, 1.24.4
+  // by default) without a Maven dependency Gradle could deduplicate. With it in the build, this module
+  // only compiles against onnxruntime's API and runs on that copy (the calls RVM needs: OrtEnvironment,
+  // OrtSession.run, OnnxTensor.createTensor/getFloatBuffer, are all in 1.24). Without it, this module
+  // brings onnxruntime 1.31.0, whose libonnxruntime.so also serves a sherpa-onnx built against an
+  // older onnxruntime (its C API is backward compatible), such as the sherpa-onnx AAR, which no longer
+  // ships one. -PvisionOnnxRuntimeProvided=true|false overrides the guess.
+  def provided = project.findProperty('visionOnnxRuntimeProvided')
+  def onnxRuntimeProvided = provided != null ? provided.toString().toBoolean() : rootProject.findProject(':react-native-sherpa-onnx') != null
+  if (onnxRuntimeProvided) {
+    compileOnly 'com.microsoft.onnxruntime:onnxruntime-android:1.31.0'
+  } else {
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.31.0'
+  }
+}
+
+android {
+  namespace "expo.modules.vision"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+  lintOptions {
+    abortOnError false
+  }
+}

@@ -1,0 +1,133 @@
+{
+ "text_style": {
+  "font": "montserrat-extrabold",
+  "size": 80,
+  "colour": "#FFFFFF",
+  "stroke_width": 0,
+  "stroke_colour": "#000000",
+  "shadow": {
+   "colour": "#000000",
+   "opacity": 0.6,
+   "blur": 0.0,
+   "distance": 0.0,
+   "angle": 45.0
+  },
+  "plate": {
+   "shape": "none",
+   "colour": "#000000",
+   "opacity": 0.7,
+   "radius": 20.0,
+   "padding_x": 28.0,
+   "padding_y": 17.6
+  },
+  "line_height": 1.1,
+  "tracking": 0.0,
+  "align": "center",
+  "wrap_width": 0.0,
+  "fixed_height": 0.0
+ },
+ "caption": {
+  "font": "montserrat-extrabold",
+  "size": 110,
+  "colour": "#FFFFFF",
+  "active_colour": "#FF9F0A",
+  "outline": 7,
+  "outline_colour": "#000000",
+  "shadow": {
+   "colour": "#000000",
+   "opacity": 0.6,
+   "blur": 0.0,
+   "distance": 0.0,
+   "angle": 45.0
+  },
+  "tracking": 0.0,
+  "uppercase": true,
+  "highlight": "colour",
+  "padding_x": null,
+  "padding_y": null,
+  "radius": null,
+  "position": "auto",
+  "y": 1396,
+  "x": null,
+  "max_lines": 1,
+  "max_chars": 16,
+  "max_words": null,
+  "max_secs": 1.4,
+  "pause_secs": 0.5
+ },
+ "hook": {
+  "shape": "block",
+  "font": "montserrat-extrabold",
+  "size": 88,
+  "max_lines": 2,
+  "uppercase": false,
+  "align": "center",
+  "tracking": 0.0,
+  "line_height": 0.82,
+  "colour": "#FFFFFF",
+  "emphasis_colour": "#FFE600",
+  "outline": 0,
+  "outline_colour": "#000000",
+  "shadow": {
+   "colour": "#000000",
+   "opacity": 0.6,
+   "blur": 0.0,
+   "distance": 0.0,
+   "angle": 45.0
+  },
+  "box_colour": "#000000",
+  "box_opacity": 0.6,
+  "radius": 24,
+  "border": 0,
+  "border_colour": "#FFFFFF",
+  "panel": false,
+  "padding_x": null,
+  "padding_y": null,
+  "quote": false,
+  "quote_colour": "#22C55E",
+  "quote_place": "corner",
+  "kicker_colour": "#000000",
+  "kicker_box_colour": "#FFE600",
+  "position": "top",
+  "y": 232,
+  "x": null,
+  "animation_in": "none",
+  "animation_out": "fade",
+  "animation_ms": 200
+ },
+ "watermark": {
+  "kind": "none",
+  "text": "",
+  "font": "montserrat-extrabold",
+  "colour": "#FFFFFF",
+  "outline": true,
+  "logo": null,
+  "position": "top_right",
+  "x": 540,
+  "y": 960,
+  "size": 64,
+  "opacity": 0.8
+ },
+ "join_transition": {
+  "kind": "fade",
+  "secs": 0.5,
+  "sound": "linear",
+  "strength": null,
+  "colour": null
+ },
+ "shadow": {
+  "colour": "#000000",
+  "opacity": 0.6,
+  "blur": 0.0,
+  "distance": 0.0,
+  "angle": 45.0
+ },
+ "plate": {
+  "shape": "none",
+  "colour": "#000000",
+  "opacity": 0.7,
+  "radius": 20.0,
+  "padding_x": 28.0,
+  "padding_y": 17.6
+ }
+}
