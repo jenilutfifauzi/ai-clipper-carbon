@@ -31,8 +31,10 @@ from app.voices import Pcm, SpeechError, Voice
 # (docs/referensi/concat/models/manifest.toml, its upstream): the folder the archive unpacks to.
 KOKORO_FOLDER = "kokoro-int8-multi-lang-v1_0"
 KOKORO_URL = f"https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/{KOKORO_FOLDER}.tar.bz2"
-KOKORO_SHA256 = "4c3052abaa60943a341f193888cf6abd68787dae6ab8ae5c925a706caa247e4e"
-KOKORO_BYTES = 132_303_094
+# Re-pinned 2026-12-01: sherpa-onnx re-uploaded the archive on 2026-10-26 (a 54th speaker added at the
+# end; the English Voices' speaker ids 0-27 are unchanged), so the earlier pin no longer matched.
+KOKORO_SHA256 = "72c347230107ef8a31098ec4d468a605244beef5f1ed00db97efa13518800653"
+KOKORO_BYTES = 132_353_410
 # Kokoro's source, as every downloaded model's.
 PINNED = ModelSource(KOKORO_URL, KOKORO_SHA256, KOKORO_BYTES)
 
