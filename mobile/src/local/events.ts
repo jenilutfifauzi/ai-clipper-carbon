@@ -5,7 +5,9 @@
 import { LOCAL_API } from "./http";
 
 export type Emit = (event: string, data: unknown, id?: string) => void;
-type Opener = (params: Record<string, string>, emit: Emit, lastEventId: string | null) => () => void;
+// An opener answers how to stop the stream, or null for what isn't there (the server's 404 before its
+// stream starts).
+type Opener = (params: Record<string, string>, emit: Emit, lastEventId: string | null) => (() => void) | null;
 
 const streams: { pattern: RegExp; names: string[]; open: Opener }[] = [];
 

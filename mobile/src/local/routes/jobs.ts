@@ -61,6 +61,7 @@ import { branded, gone, type Template } from "../render/templatesApply";
 import * as templates from "../stores/templates";
 import { changedParts, editOf, type Edit } from "../stores/revisions";
 import { newHexId } from "../storage";
+import { askAfterSave, sweepOnOpen, withPreviewMattes } from "../stores/mattes";
 
 // The free space an upload leaves for the work after it. The server keeps 2 GB for ffmpeg's
 // intermediate files; the phone makes none yet, and a phone's storage is smaller.
@@ -259,6 +260,8 @@ get("/jobs", (request) => {
 
 get("/jobs/{job_id}", ({ params }) => {
   const found = job(params.job_id);
+  // Once it is sent, its unused Matte pieces are swept (api.sweep_unused's Mattes).
+  setTimeout(() => sweepOnOpen(found.id), 0);
   const candidates = jobs.loadCandidates(found.id);
   return { ...found, transcript: jobs.loadTranscript(found.id), candidates, clips: rankedClips(found.id, candidates ?? []) };
 });
@@ -355,9 +358,10 @@ function episodeOf(found: StoredJob, transcript: Transcript, sizes: Record<strin
 }
 
 // Save the Candidates `change` makes (api._review), answering as the server does when it can't.
-function review<R>(jobId: string, change: (candidates: Candidate[], episode: Episode) => [Candidate[], R], edit: Edit, sizes = {}): R {
+// Every save of a Candidate then asks for the Matte pieces its cut-out items lack (api._after_save).
+function review<R extends Candidate>(jobId: string, change: (candidates: Candidate[], episode: Episode) => [Candidate[], R], edit: Edit, sizes = {}): R {
   try {
-    return jobs.changeCandidates(
+    const saved = jobs.changeCandidates(
       jobId,
       (found, candidates) => {
         const transcript = jobs.loadTranscript(found.id);
@@ -366,6 +370,8 @@ function review<R>(jobId: string, change: (candidates: Candidate[], episode: Epi
       },
       { expect: EDITABLE, edit },
     );
+    askAfterSave(jobId, [saved]);
+    return saved;
   } catch (error) {
     if (error instanceof JobNotFound) throw new HttpError(404, `No Job ${jobId}`);
     if (error instanceof CandidateNotFound) throw new HttpError(404, `Job ${jobId} has no Candidate ${error.id}`);
@@ -694,7 +700,11 @@ async function planned(jobId: string, candidateId: string, draft: CandidateChang
 
 post("/jobs/{job_id}/candidates/{candidate_id}/preview-plan", async (request) => {
   const body = bodyObject(request, true);
-  return (await planned(request.params.job_id, request.params.candidate_id, draftOf(body))).preview;
+  const draft = draftOf(body);
+  const { job: found, candidate, preview } = await planned(request.params.job_id, request.params.candidate_id, draft);
+  // A draft asks for the pieces its cut-out items lack, as a save does (api.ask_mattes).
+  if (draft !== null) askAfterSave(found.id, [candidate]);
+  return withPreviewMattes(found, preview);
 });
 
 post("/jobs/{job_id}/candidates/{candidate_id}/frame", async (request) => {

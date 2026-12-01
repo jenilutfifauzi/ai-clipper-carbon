@@ -4,7 +4,10 @@
 // thinking. The YouTube cookies file is kept where the server keeps it (youtube/cookies.txt in the data
 // directory), for the YouTube download to read. The settings answered never carry a key: only whether
 // one is set. The phone also keeps which Whisper model transcribes (the server's WHISPER_MODEL, which
-// its environment sets): `whisper_model` in settings.json, chosen among WHISPER_MODELS.
+// its environment sets): `whisper_model` in settings.json, chosen among WHISPER_MODELS. And the speech
+// services Narrations may be read by (config.py's TTS_BASE_URL, TTS_MODEL, TTS_API_KEY and
+// ELEVENLABS_API_KEY, which the server's environment sets): their base URL and model in settings.json,
+// their keys in the secure store; Gemini TTS reads with the Gemini key.
 
 import * as SecureStore from "expo-secure-store";
 
@@ -12,6 +15,7 @@ import { HttpError } from "../http";
 import { dataFile, readJson, removeFile, writeJson, ensureDir } from "../storage";
 import { workerBusy } from "./libraryUses";
 import { WHISPER_MODELS, whisperModel, type WhisperModel } from "./transcription";
+import { DEFAULT_ELEVENLABS_MODEL, DEFAULT_TTS_GEMINI_MODEL, type TtsSettings } from "./voices";
 import { transcriber } from "./whisper";
 
 export const SETTINGS_FILE = "settings.json";
@@ -26,6 +30,8 @@ export const DEFAULT_LLM_MODEL = "deepseek-flash";
 // The secure store's keys of the two secrets (letters, digits, ".", "-" and "_" only).
 const GEMINI_KEY = "ai-clipper.gemini_api_key";
 const LLM_KEY = "ai-clipper.llm_api_key";
+const TTS_KEY = "ai-clipper.tts_api_key";
+const ELEVENLABS_KEY = "ai-clipper.elevenlabs_api_key";
 
 // What settings.json holds: SavedAppSettings without its keys.
 interface Saved {
@@ -35,6 +41,8 @@ interface Saved {
   llm_model?: string;
   llm_thinking?: boolean;
   whisper_model?: string;
+  tts_base_url?: string | null;
+  tts_model?: string | null;
 }
 
 // The settings in force: the saved ones over config.py's defaults, the keys included. Never answered.
@@ -59,6 +67,15 @@ export interface SettingsView {
   // The phone's only: the Whisper model that transcribes, and those it can choose from.
   whisper_model: string;
   whisper_models: { id: string; label: string; size_bytes: number; downloaded: boolean }[];
+  // The phone's only: the speech services Narrations may be read by (never their keys).
+  voices: VoiceSettingsView;
+}
+
+export interface VoiceSettingsView {
+  tts_base_url: string | null;
+  tts_model: string | null;
+  tts_api_key_configured: boolean;
+  elevenlabs_api_key_configured: boolean;
 }
 
 const saved = (): Saved => readJson<Saved>(dataFile(SETTINGS_FILE)) ?? {};
@@ -78,6 +95,23 @@ export async function llmSettings(): Promise<LlmSettings> {
   };
 }
 
+// The settings the speech engines read (stores/voices.ts), the keys from the secure store. TTS_VOICES,
+// TTS_STYLE, TTS_GEMINI_MODEL and ELEVENLABS_MODEL keep config.py's defaults on the phone.
+export async function ttsSettings(): Promise<TtsSettings> {
+  const values = saved();
+  return {
+    gemini_api_key: (await SecureStore.getItemAsync(GEMINI_KEY)) || null,
+    tts_gemini_model: DEFAULT_TTS_GEMINI_MODEL,
+    tts_base_url: values.tts_base_url || null,
+    tts_api_key: (await SecureStore.getItemAsync(TTS_KEY)) || null,
+    tts_model: values.tts_model || null,
+    tts_voices: [],
+    tts_style: null,
+    elevenlabs_api_key: (await SecureStore.getItemAsync(ELEVENLABS_KEY)) || null,
+    elevenlabs_model: DEFAULT_ELEVENLABS_MODEL,
+  };
+}
+
 // The Whisper model the Jobs and Media Words are transcribed with.
 export const savedWhisperModel = (): WhisperModel => whisperModel(saved().whisper_model);
 
@@ -89,6 +123,7 @@ export function youtubeCookiesFile(): string | null {
 
 export async function view(): Promise<SettingsView> {
   const settings = await llmSettings();
+  const tts = await ttsSettings();
   const provider = settings.llm_provider === "gemini" ? "gemini" : "openai-compatible";
   return {
     provider,
@@ -99,6 +134,12 @@ export async function view(): Promise<SettingsView> {
     youtube_cookies_uploaded: youtubeCookiesFile() !== null,
     whisper_model: savedWhisperModel().id,
     whisper_models: WHISPER_MODELS.map((model) => ({ id: model.id, label: model.label, size_bytes: model.bytes, downloaded: transcriber.has(model) })),
+    voices: {
+      tts_base_url: tts.tts_base_url,
+      tts_model: tts.tts_model,
+      tts_api_key_configured: Boolean(tts.tts_api_key),
+      elevenlabs_api_key_configured: Boolean(tts.elevenlabs_api_key),
+    },
   };
 }
 
@@ -158,6 +199,33 @@ export async function saveWhisperModel(id: string): Promise<SettingsView> {
   ensureIdle();
   if (!WHISPER_MODELS.some((model) => model.id === id)) throw new HttpError(422, `No Whisper model ${id}: choose one of ${WHISPER_MODELS.map((model) => model.id).join(", ")}.`);
   writeJson(dataFile(SETTINGS_FILE), { ...saved(), whisper_model: id });
+  return view();
+}
+
+export interface VoiceSettingsUpdate {
+  // An OpenAI-compatible /audio/speech service: its base URL and model (null or blank: none), and its
+  // key (null or blank: the one kept stays).
+  tts_base_url: string | null;
+  tts_model: string | null;
+  tts_api_key: string | null;
+  // ElevenLabs' key (null or blank: the one kept stays).
+  elevenlabs_api_key: string | null;
+  // Forget a kept key.
+  remove_tts_api_key: boolean;
+  remove_elevenlabs_api_key: boolean;
+}
+
+// PUT /settings/voices: the phone's own, for what the server's environment sets.
+export async function saveVoiceSettings(update: VoiceSettingsUpdate): Promise<SettingsView> {
+  const baseUrl = update.tts_base_url?.trim() ?? "";
+  if (baseUrl && !validBaseUrl(baseUrl)) throw new HttpError(422, "Base URL must be an http(s) URL without a username or password.");
+  const keys = [update.tts_api_key?.trim() ?? "", update.elevenlabs_api_key?.trim() ?? ""];
+  if (keys.some((key) => key.length > 4096)) throw new HttpError(422, "API keys must be 4096 characters or fewer.");
+  writeJson(dataFile(SETTINGS_FILE), { ...saved(), tts_base_url: baseUrl.replace(/\/+$/, "") || null, tts_model: update.tts_model?.trim() || null });
+  if (update.remove_tts_api_key) await SecureStore.deleteItemAsync(TTS_KEY);
+  else if (keys[0]) await SecureStore.setItemAsync(TTS_KEY, keys[0]);
+  if (update.remove_elevenlabs_api_key) await SecureStore.deleteItemAsync(ELEVENLABS_KEY);
+  else if (keys[1]) await SecureStore.setItemAsync(ELEVENLABS_KEY, keys[1]);
   return view();
 }
 

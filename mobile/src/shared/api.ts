@@ -2007,6 +2007,25 @@ export interface AppSettings {
   // model that transcribes on the phone, and those it can choose from.
   whisper_model?: string;
   whisper_models?: WhisperModelChoice[];
+  // The phone's only: the speech services Narrations may be read by besides Gemini TTS (which reads
+  // with the Gemini key) and Kokoro (on the phone). Never their keys: only whether each is kept.
+  voices?: VoiceSettings;
+}
+export interface VoiceSettings {
+  // An OpenAI-compatible /audio/speech service (OpenAI or another): its base URL and model.
+  tts_base_url: string | null;
+  tts_model: string | null;
+  tts_api_key_configured: boolean;
+  elevenlabs_api_key_configured: boolean;
+}
+// A blank or left-out key keeps the one kept; `remove_*` forgets it.
+export interface VoiceSettingsUpdate {
+  tts_base_url: string | null;
+  tts_model: string | null;
+  tts_api_key?: string | null;
+  elevenlabs_api_key?: string | null;
+  remove_tts_api_key?: boolean;
+  remove_elevenlabs_api_key?: boolean;
 }
 export interface WhisperModelChoice {
   id: string;
@@ -2030,6 +2049,9 @@ export const api = {
   // The phone's only: the Whisper model its next transcriptions use.
   saveWhisperModel: (model: string) =>
     request<AppSettings>("/settings/whisper-model", { method: "PUT", body: JSON.stringify({ model }) }),
+  // The phone's only: the speech services Narrations may be read by.
+  saveVoiceSettings: (update: VoiceSettingsUpdate) =>
+    request<AppSettings>("/settings/voices", { method: "PUT", body: JSON.stringify(update) }),
   uploadYoutubeCookies: (file: File) => {
     const body = new FormData();
     body.append("file", formFile(file));

@@ -4,10 +4,7 @@
 
 import { get, HttpError, post } from "../http";
 
-const UNAVAILABLE: [string, string, string][] = [
-  // Background removal needs the person model (spec slice 5).
-  ["POST", "/jobs/{job_id}/candidates/{candidate_id}/matte", "Background removal isn't"],
-];
+const UNAVAILABLE: [string, string, string][] = [];
 
 for (const [method, path, what] of UNAVAILABLE) {
   (method === "GET" ? get : post)(path, () => {

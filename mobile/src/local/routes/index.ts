@@ -5,5 +5,8 @@ import "./library";
 import "./wiring";
 import "./derived";
 import "./ffmpeg";
+import "./narration";
+import "./mattes";
+import "./agent";
 // Last: what isn't ported yet answers 501, after every route that is.
 import "./unavailable";

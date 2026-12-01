@@ -331,7 +331,9 @@ async function render(job: StoredJob, clip: Clip, candidate: Candidate): Promise
       exportSettings.fps, job.options.captions, musicWords(candidate, atHand),
     );
     writeJson(jobs.file(job.id, ...planFile.split("/")), plan);
-    const inputs = await drawingInputs(plan, exportSettings, job, (copies) => step((1 - shown() / 100) / 2 / copies));
+    // The Matte pieces it lacks take half of what is left, before its Retimed copies.
+    const matting = plan.segments.some((segment) => segment.background_removal) ? step((1 - shown() / 100) / 2) : () => undefined;
+    const inputs = await drawingInputs(plan, exportSettings, job, (copies) => step((1 - shown() / 100) / 2 / copies), matting);
     plan = inputs.plan;
     const renderer = clipRenderer();
     const encoded = await renderer.render(

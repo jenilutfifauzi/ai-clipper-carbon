@@ -21,9 +21,11 @@ import { pictureLayouts, Renderer, RenderStopped } from "../render/renderer";
 import { candidatePlan, mainTrack, musicWords, playedMedia, transcriptWords, type MediaEntry, type StylesOf } from "../render/rendering";
 import { readFromCopies } from "../render/retimed";
 import { InvalidStyle, resolvedStyles } from "../render/styles";
+import { matted } from "../vision/mattes";
 import { dataDir, dataFile } from "../storage";
 import * as fonts from "./fonts";
 import { jobs } from "./jobs";
+import { mediaMattes, runner as matteRunner, sourceMattes } from "./mattes";
 import type { StoredJob } from "./jobsModel";
 import * as logos from "./logos";
 import * as looks from "./looks";
@@ -127,8 +129,6 @@ export async function planContext(): Promise<PlanContext> {
 
 // ---- What a render draws from (rendering.drawing_inputs) ----
 
-export class BackgroundRemovalUnavailable extends Error {}
-
 export interface DrawingInputs {
   plan: RenderPlan;
   logo: string | null;
@@ -136,22 +136,19 @@ export interface DrawingInputs {
   pictures: Record<string, string>;
 }
 
-// `plan` reading its reversed items from their full-size Retimed copies (made now if need be, each
-// copy's progress from `copies(count)`), its Logo's file, the files of the Media Library items it
-// plays, and its picture layers' pictures at the export's size. A cut-out picture (Background
-// removal) needs the person model, which the phone hasn't got: it fails as the server's does without it.
+// `plan` reading its cut-out Segments' and Overlays' Matte pieces, made now by the Matte runner if
+// they aren't there (rendering.matted, its progress `matting`), and its reversed items from their
+// full-size Retimed copies (made now if need be, each copy's progress from `copies(count)`), its
+// Logo's file, the files of the Media Library items it plays, and its picture layers' pictures at the
+// export's size.
 export async function drawingInputs(
   plan: RenderPlan,
   exportSettings: ExportSettings,
   job: StoredJob,
   copies: (count: number) => (done: number) => void = () => () => undefined,
+  matting: (done: number) => void = () => undefined,
 ): Promise<DrawingInputs> {
-  const cut = [
-    ...plan.segments.map((item) => ["Segment", item] as const),
-    ...plan.overlays.map((item) => ["Overlay", item] as const),
-    ...plan.behind.map((item) => ["Overlay", item] as const),
-  ].find(([, item]) => item.background_removal != null);
-  if (cut) throw new BackgroundRemovalUnavailable(`${cut[0]} ${cut[1].id}'s background couldn't be removed: the person model isn't offered here`);
+  plan = await matted(plan, sourceMattes(job), matteRunner, matting, mediaMattes);
   const logoId = plan.watermark?.logo ?? null;
   const logo = logoId ? pathOf(logos.file(logoId).uri) : null;
   const files: Record<string, string> = {};

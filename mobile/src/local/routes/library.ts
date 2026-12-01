@@ -1,7 +1,7 @@
 // The library's routes of backend/app/api.py and settings_api.py, answered on the phone: settings and
 // the Channel Profile, Faces, effects, Looks, Text and Style Presets, Templates, Export Presets, Logos,
-// the Media Library, and the models the phone hasn't got (Kokoro, the person model). What needs ffmpeg
-// or a model the phone hasn't got answers as the server does without it, or 501.
+// the Media Library and the person model (Voices and Kokoro are routes/narration.ts's). What needs
+// ffmpeg or a model the phone hasn't got answers as the server does without it, or 501.
 
 import { Directory, File, Paths } from "expo-file-system";
 
@@ -23,7 +23,6 @@ import {
   exportEstimate,
   exportPresetBody,
   exportPresetChoice,
-  language,
   mediaChange,
   presetBody,
   settingsUpdate,
@@ -40,6 +39,8 @@ import {
   type Schema,
 } from "../stores/libraryValidation";
 import * as logos from "../stores/logos";
+import { mediaMatteFile, removePersonModel } from "../stores/mattes";
+import * as personModel from "../stores/personModel";
 import * as looks from "../stores/looks";
 import { MAX_UPLOAD_BYTES as MAX_LOOK_BYTES } from "../stores/looksCube";
 import * as media from "../stores/media";
@@ -691,10 +692,7 @@ post("/media/{media_id}/retimed", (request) => mediaRetimed(request.params.media
 
 get("/media/{media_id}/retimed/{name}", ({ params }) => mediaRetimedFile(params.media_id, params.name));
 
-// No Matte is made on the phone (the person model isn't there): none is found.
-get("/media/{media_id}/mattes/{name:path}", ({ params }) => {
-  throw new HttpError(404, `No Matte ${params.name} of ${params.media_id}`);
-});
+get("/media/{media_id}/mattes/{name:path}", ({ params }) => mediaMatteFile(params.media_id, params.name));
 
 del("/media/{media_id}", ({ params }) => {
   const mediaId = params.media_id;
@@ -712,55 +710,23 @@ del("/media/{media_id}", ({ params }) => {
   media.remove(mediaId);
 });
 
-// ---- Voices and models: Kokoro and the person model aren't on the phone ----
+// ---- Models: the person model is downloaded on request (Voices and Kokoro: routes/narration.ts) ----
 
-const KOKORO_BYTES = 132_303_094;
-const PERSON_MODEL_BYTES = 14_975_696;
+// The person model (stores/personModel.ts): downloaded on request, as on the server.
+get("/models/person", () => personModel.info());
 
-// app/kokoro.py's Voices: English, American and British.
-const KOKORO_VOICES = [
-  "af_alloy", "af_aoede", "af_bella", "af_heart", "af_jessica", "af_kore", "af_nicole", "af_nova", "af_river", "af_sarah", "af_sky",
-  "am_adam", "am_echo", "am_eric", "am_fenrir", "am_liam", "am_michael", "am_onyx", "am_puck", "am_santa",
-  "bf_alice", "bf_emma", "bf_isabella", "bf_lily", "bm_daniel", "bm_fable", "bm_george", "bm_lewis",
-].map((id) => {
-  const [prefix, rest] = id.split("_");
-  const accent = prefix[0] === "a" ? "American" : "British";
-  const gender = prefix[1] === "f" ? "female" : "male";
-  return { id, name: rest[0].toUpperCase() + rest.slice(1), detail: `${accent} · ${gender}`, language: "en" };
-});
-
-const LANGUAGE = language();
-
-get("/voices", ({ query }) => {
-  const asked = query.get("language");
-  if (asked !== null) {
+post(
+  "/models/person/download",
+  () => {
     try {
-      validate(LANGUAGE, asked, ["query", "language"]);
+      personModel.download();
     } catch (error) {
-      if (error instanceof Invalid) throw new HttpError(422, error.errors);
+      if (error instanceof personModel.PersonModelBusy) throw new HttpError(409, error.message);
       throw error;
     }
-  }
-  // Kokoro, not downloaded: no engine is ready, and so none is the default. (The cloud voices need the
-  // Narration slice, which isn't on the phone yet.)
-  return {
-    engines: [{ id: "kokoro", label: "Kokoro", service: null, local: true, ready: false, takes_style: false, voices: KOKORO_VOICES }],
-    default: null,
-    kokoro: { state: "absent", done: 0, total: KOKORO_BYTES, message: null },
-  };
-});
-
-post("/voices/kokoro/download", () => {
-  throw notAvailable("Downloading Kokoro");
-});
-// Nothing is being downloaded, nor installed: cancelling or removing it leaves it so.
-del("/voices/kokoro/download", () => undefined);
-del("/voices/kokoro", () => undefined);
-
-get("/models/person", () => ({ state: "absent", done: 0, total: PERSON_MODEL_BYTES, message: null, name: "Person model", licence: "GPL-3.0" }));
-
-post("/models/person/download", () => {
-  throw notAvailable("Downloading the person model");
-});
-del("/models/person/download", () => undefined);
-del("/models/person", () => undefined);
+    return personModel.info();
+  },
+  202,
+);
+del("/models/person/download", () => personModel.cancel());
+del("/models/person", () => removePersonModel());

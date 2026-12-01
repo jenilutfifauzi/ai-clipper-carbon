@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { usesServer } from "@/lib/config";
-import { api, type AppSettings, type SettingsProvider } from "@/shared/api";
+import { api, type AppSettings, type SettingsProvider, type VoiceSettingsUpdate } from "@/shared/api";
 import { Button, Field, glass, Label, Select, T } from "@/ui/components";
 import { Page } from "@/ui/Shell";
 import { RADIUS, useTokens } from "@/ui/theme";
@@ -34,6 +34,11 @@ export default function SettingsScreen() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [modelFocused, setModelFocused] = useState(false);
+  const [ttsBaseUrl, setTtsBaseUrl] = useState("");
+  const [ttsModel, setTtsModel] = useState("");
+  const [ttsKey, setTtsKey] = useState("");
+  const [elevenlabsKey, setElevenlabsKey] = useState("");
+  const [savingVoices, setSavingVoices] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -46,6 +51,8 @@ export default function SettingsScreen() {
         setModel(current.model);
         setBaseUrl(current.base_url ?? "https://api.deepseek.com");
         setThinking(current.thinking);
+        setTtsBaseUrl(current.voices?.tts_base_url ?? "");
+        setTtsModel(current.voices?.tts_model ?? "");
       })
       .catch((reason: unknown) => {
         if (active) setError(reason instanceof Error ? reason.message : "Pengaturan gagal dimuat.");
@@ -97,6 +104,33 @@ export default function SettingsScreen() {
       setError(reason instanceof Error ? reason.message : "Model Whisper gagal diganti.");
     } finally {
       setSavingWhisper(false);
+    }
+  }
+
+  async function saveVoices(change: Partial<VoiceSettingsUpdate> = {}) {
+    if (ttsBaseUrl.trim() && !/^https?:\/\/\S+$/i.test(ttsBaseUrl.trim())) {
+      setError("Masukkan Base URL layanan suara yang valid.");
+      return;
+    }
+    setSavingVoices(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const updated = await api.saveVoiceSettings({
+        tts_base_url: ttsBaseUrl.trim() || null,
+        tts_model: ttsModel.trim() || null,
+        ...(ttsKey.trim() ? { tts_api_key: ttsKey.trim() } : {}),
+        ...(elevenlabsKey.trim() ? { elevenlabs_api_key: elevenlabsKey.trim() } : {}),
+        ...change,
+      });
+      setSettings(updated);
+      setTtsKey("");
+      setElevenlabsKey("");
+      setNotice("Pengaturan suara narasi tersimpan.");
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Pengaturan suara narasi gagal disimpan.");
+    } finally {
+      setSavingVoices(false);
     }
   }
 
@@ -319,6 +353,70 @@ export default function SettingsScreen() {
         </View>
       ) : null}
 
+      {settings?.voices ? (
+        <View style={section}>
+          <View>
+            <T weight="600" role="header">
+              Suara narasi
+            </T>
+            <T size="sm" tone="muted" style={{ marginTop: 4 }}>
+              Kokoro membaca narasi bahasa Inggris langsung di HP (unduh di tab Narasi). Gemini TTS memakai API key Gemini di atas. Layanan lain bisa ditambahkan di sini.
+            </T>
+          </View>
+          <View style={{ gap: 4 }}>
+            <Label>Base URL layanan suara (kompatibel OpenAI)</Label>
+            <Field
+              accessibilityLabel="Base URL layanan suara"
+              keyboardType="url"
+              autoCapitalize="none"
+              autoCorrect={false}
+              spellCheck={false}
+              value={ttsBaseUrl}
+              onChangeText={setTtsBaseUrl}
+              placeholder="https://api.openai.com/v1"
+              style={{ borderRadius: 10, paddingHorizontal: 12 }}
+            />
+          </View>
+          <View style={{ gap: 4 }}>
+            <Label>Model suara</Label>
+            <Field
+              accessibilityLabel="Model suara"
+              autoComplete="off"
+              autoCapitalize="none"
+              autoCorrect={false}
+              spellCheck={false}
+              maxLength={160}
+              value={ttsModel}
+              onChangeText={setTtsModel}
+              placeholder="gpt-4o-mini-tts"
+              style={{ borderRadius: 10, paddingHorizontal: 12 }}
+            />
+          </View>
+          <KeyField
+            label="API key layanan suara"
+            stored={settings.voices.tts_api_key_configured}
+            value={ttsKey}
+            onChange={setTtsKey}
+            disabled={savingVoices}
+            onRemove={() => void saveVoices({ remove_tts_api_key: true })}
+          />
+          <KeyField
+            label="API key ElevenLabs"
+            stored={settings.voices.elevenlabs_api_key_configured}
+            value={elevenlabsKey}
+            onChange={setElevenlabsKey}
+            disabled={savingVoices}
+            onRemove={() => void saveVoices({ remove_elevenlabs_api_key: true })}
+          />
+          <T size="xs" tone="muted">
+            Layanan kompatibel OpenAI aktif bila Base URL, model, dan API key-nya terisi. Key disimpan di HP ini saja dan tidak pernah ditampilkan kembali.
+          </T>
+          <Button disabled={savingVoices} onPress={() => void saveVoices()} style={{ alignSelf: "flex-start" }}>
+            {savingVoices ? "Menyimpan…" : "Simpan pengaturan suara"}
+          </Button>
+        </View>
+      ) : null}
+
       <View style={section}>
         <View>
           <T weight="600" role="header">
@@ -387,5 +485,51 @@ export default function SettingsScreen() {
         </View>
       ) : null}
     </Page>
+  );
+}
+
+// An API key's field: a stored key is never shown, only said to be kept, and can be removed.
+function KeyField({
+  label,
+  stored,
+  value,
+  onChange,
+  disabled,
+  onRemove,
+}: {
+  label: string;
+  stored: boolean;
+  value: string;
+  onChange: (value: string) => void;
+  disabled: boolean;
+  onRemove: () => void;
+}) {
+  const t = useTokens();
+  return (
+    <View style={{ gap: 4 }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+        <KeyRound size={14} color={t.text} />
+        <Label>
+          {label} {stored ? "(sudah tersimpan)" : ""}
+        </Label>
+      </View>
+      <Field
+        accessibilityLabel={label}
+        secureTextEntry
+        autoComplete="off"
+        autoCapitalize="none"
+        autoCorrect={false}
+        spellCheck={false}
+        value={value}
+        onChangeText={onChange}
+        placeholder={stored ? "Kosongkan untuk mempertahankan key saat ini" : "Tempel API key"}
+        style={{ borderRadius: 10, paddingHorizontal: 12 }}
+      />
+      {stored ? (
+        <Button variant="danger" size="sm" disabled={disabled} onPress={onRemove} leading={Trash2} style={{ alignSelf: "flex-start" }}>
+          Hapus key
+        </Button>
+      ) : null}
+    </View>
   );
 }

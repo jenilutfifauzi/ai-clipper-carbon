@@ -38,6 +38,7 @@ import { EFFECTED_DIR, NoCopy } from "../render/effected";
 import { NoItem, NoSound, SOUND_KINDS, type SoundOf } from "../render/itemSound";
 import { InvalidStyle } from "../render/styles";
 import { effectedCopy, saveItemSound } from "../stores/soundCopies";
+import { askAfterSave } from "../stores/mattes";
 
 // The Template poster's size (api.POSTER_SIZE): a card's.
 const POSTER_SIZE: [number, number] = [270, 480];
@@ -326,6 +327,8 @@ post("/jobs/{job_id}/templates/apply", (request) => {
   if (body.template_id !== null && !(body.template_id in named)) throw new HttpError(404, `No Template ${body.template_id}`);
   const template = body.template_id === null ? null : named[body.template_id];
   const lengths = Object.fromEntries(media.lengths());
+  // The Candidates the change saves, which then ask for their Matte pieces (api._after_save).
+  const changed: Candidate[] = [];
   const change = (candidates: Candidate[], episode: Episode): [Candidate[], unknown[]] => {
     const results = [];
     for (const candidateId of [...new Set(body.candidate_ids)]) {
@@ -334,6 +337,7 @@ post("/jobs/{job_id}/templates/apply", (request) => {
       const applied = apply(template, current, named, lengths);
       let saved: Candidate;
       [candidates, saved] = reviewUpdate(candidates, candidateId, applied.change, episode);
+      changed.push(saved);
       results.push({ candidate_id: candidateId, revision: body.dry_run ? current.revision : saved.revision, edits: editsOf(applied.change), notices: applied.notices });
     }
     return [candidates, results];
@@ -356,6 +360,7 @@ post("/jobs/{job_id}/templates/apply", (request) => {
       },
       { expect: EDITABLE, edit },
     );
+    askAfterSave(jobId, changed);
     return { candidates: results };
   } catch (error) {
     if (error instanceof JobNotFound) throw new HttpError(404, `No Job ${jobId}`);

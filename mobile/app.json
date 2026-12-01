@@ -58,7 +58,8 @@
         }
       ],
       "expo-audio",
-      "expo-asset"
+      "expo-asset",
+      "./plugins/withoutGoogleTelemetry"
     ],
     "experiments": {
       "typedRoutes": true,
