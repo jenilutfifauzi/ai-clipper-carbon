@@ -62,7 +62,8 @@
       "./plugins/withoutGoogleTelemetry",
       "./plugins/withExtractedNativeLibs",
       "./plugins/withR8DontWarn",
-      "./plugins/withoutMinify"
+      "./plugins/withoutMinify",
+      "./plugins/withGradleHeap"
     ],
     "experiments": {
       "typedRoutes": true,
