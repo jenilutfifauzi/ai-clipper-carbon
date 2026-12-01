@@ -4,7 +4,7 @@ import { Pressable, type StyleProp, type ViewStyle } from "react-native";
 
 import { toggleStar } from "@/shared/starredEffects";
 import { T } from "@/ui/components";
-import { TAP, useTokens } from "@/ui/theme";
+import { TAP, useTokens, hitSlopFor } from "@/ui/theme";
 
 /**
  * An effect's star in a library (ADR 0014): filled when starred; a tap stars or unstars it on the
@@ -26,7 +26,7 @@ export function StarButton({
 }) {
   const t = useTokens();
   return (
-    <Pressable
+    <Pressable hitSlop={hitSlopFor(32)}
       accessibilityRole="button"
       accessibilityLabel={`Star ${name}`}
       accessibilityState={{ selected: starred }}

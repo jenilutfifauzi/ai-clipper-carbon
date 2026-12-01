@@ -10,7 +10,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { clerkPublishableKey } from "@/lib/config";
 
 import { Blobs, Button, T } from "./components";
-import { useTheme, useTokens } from "./theme";
+import { useTheme, useTokens, hitSlopFor } from "./theme";
 
 const NativeUserButton = UserButton as unknown as React.ComponentType;
 
@@ -47,7 +47,7 @@ function NavLink({ href, label, icon: Icon, compact }: { href: "/projects" | "/s
   const current = usePathname().startsWith(href);
   return (
     <Link href={href} asChild>
-      <Pressable
+      <Pressable hitSlop={hitSlopFor(40)}
         accessibilityRole="link"
         accessibilityLabel={label}
         accessibilityState={{ selected: current }}

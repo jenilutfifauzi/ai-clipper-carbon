@@ -5,7 +5,7 @@ import { Modal, Pressable, ScrollView, View } from "react-native";
 import { api, type Codec, type ExportPresetList, type ExportSettings } from "@/shared/api";
 import { CODECS, QUALITIES } from "@/shared/pages/job/exportPresets";
 import { Button, ConfirmDialog, ErrorNote, Field, glass, Label, Segmented, Select, T } from "@/ui/components";
-import { RADIUS, useTokens } from "@/ui/theme";
+import { RADIUS, useTokens, hitSlopFor } from "@/ui/theme";
 
 const CODEC_NOTES: Record<Codec, string> = { h264: "plays everywhere", hevc: "half the size", av1: "smallest, slower" };
 const RESOLUTIONS = [720, 1080, 1440, 2160] as const;
@@ -132,7 +132,7 @@ export function ExportPresetsSheet({
           <ScrollView style={{ flexShrink: 1 }} contentContainerStyle={{ gap: 16, paddingHorizontal: 24, paddingBottom: 24 }}>
             <View accessibilityLabel="Export Presets" style={{ gap: 2 }}>
               {list.presets.map((preset) => (
-                <Pressable
+                <Pressable hitSlop={hitSlopFor(40)}
                   key={preset.id}
                   accessibilityRole="button"
                   accessibilityState={{ selected: preset.id === selected.id }}
@@ -338,7 +338,7 @@ function Choices<V extends string | number>({
         {options.map((option) => {
           const checked = value === option.value;
           return (
-            <Pressable
+            <Pressable hitSlop={hitSlopFor(40)}
               key={String(option.value)}
               accessibilityRole="radio"
               accessibilityState={{ checked, disabled: option.unavailable }}

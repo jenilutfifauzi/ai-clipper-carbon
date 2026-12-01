@@ -6,7 +6,7 @@ import { formatPrecise } from "@/shared/format";
 import { offeredLayouts, portraitSource, shownLayout } from "@/shared/pages/job/editor/layouts";
 import { sceneOverride, sourceTime } from "@/shared/pages/job/editor/ScenesTrack";
 import { Segmented, T } from "@/ui/components";
-import { RADIUS, useTokens, type Tokens } from "@/ui/theme";
+import { RADIUS, useTokens, type Tokens, hitSlopFor } from "@/ui/theme";
 import { withAlpha } from "./colour";
 import type { Geometry } from "./Timeline";
 
@@ -87,7 +87,7 @@ export function ScenesTrack({
         );
       })}
       {!analysed ? (
-        <Pressable
+        <Pressable hitSlop={hitSlopFor(28)}
           accessibilityRole="button"
           onPress={onPrepare}
           disabled={preparing}

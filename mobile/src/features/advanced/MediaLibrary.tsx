@@ -23,7 +23,7 @@ import { languageChoices } from "@/shared/pages/job/advanced/mediaCaptions";
 import { ApiImage } from "@/ui/ApiImage";
 import { Button, ConfirmDialog, glass, ProgressBar, Sheet, Skeleton, T } from "@/ui/components";
 import { Hint, withAlpha } from "@/ui/fields";
-import { RADIUS, TAP, useTokens } from "@/ui/theme";
+import { RADIUS, TAP, useTokens, hitSlopFor } from "@/ui/theme";
 import { Grid } from "./Grid";
 
 // A phone has no drag and drop onto the Timeline: a card adds its item at the playhead when tapped.
@@ -180,7 +180,7 @@ export function MediaCategories({
   const chips = MEDIA_CATEGORIES.map((category) => {
     const selected = value === category.value;
     return (
-      <Pressable
+      <Pressable hitSlop={hitSlopFor(36)}
         key={category.value}
         accessibilityRole="tab"
         accessibilityState={{ selected }}
@@ -494,7 +494,7 @@ function LanguageSelect({ item, languages }: { item: MediaItem; languages: Media
   }
   return (
     <>
-      <Pressable
+      <Pressable hitSlop={hitSlopFor(32)}
         accessibilityRole="button"
         accessibilityLabel={`Captions language of ${item.name}, in every Job: ${shown}`}
         disabled={busy}

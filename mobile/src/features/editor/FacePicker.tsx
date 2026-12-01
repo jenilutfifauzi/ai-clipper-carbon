@@ -8,7 +8,7 @@ import { useFontFamily } from "@/shared/fonts";
 import { faceAt, families, familyOf, italicOffered, searchFamilies, weightName, weightsOf, type Family } from "@/shared/pages/job/editor/faces";
 import { glass, T, TYPE } from "@/ui/components";
 import { FieldLabel, Hint, InfoTip, SelectField } from "@/ui/fields";
-import { RADIUS, TAP, useTokens } from "@/ui/theme";
+import { RADIUS, TAP, useTokens, hitSlopFor } from "@/ui/theme";
 import { ImportFont } from "./ImportFont";
 
 const keyOf = (family: Family) => `${family.imported ? "imported" : "bundled"}:${family.name}`;
@@ -61,7 +61,7 @@ export function FacePicker({
     <View style={[{ minWidth: 0, gap: 8 }, style]}>
       <View style={{ minWidth: 0, gap: 4 }}>
         <FieldLabel marker={marker}>{label}</FieldLabel>
-        <Pressable
+        <Pressable hitSlop={hitSlopFor(40)}
           accessibilityRole="button"
           accessibilityLabel={`${label}: ${family?.name ?? value}`}
           onPress={() => setOpen(true)}
@@ -96,7 +96,7 @@ export function FacePicker({
             style={{ flex: 1 }}
           />
           {family.faces.some((face) => face.italic) ? (
-            <Pressable
+            <Pressable hitSlop={hitSlopFor(40)}
               accessibilityRole="togglebutton"
               accessibilityLabel="Italic"
               accessibilityHint={italicOffered(family, font) ? undefined : `No ${font.italic ? "upright" : "italic"} ${weightName(font.weight)} in ${family.name}`}

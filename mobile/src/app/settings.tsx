@@ -8,7 +8,7 @@ import { usesServer } from "@/lib/config";
 import { api, type AppSettings, type SettingsProvider, type VoiceSettingsUpdate, type YtDlpInfo } from "@/shared/api";
 import { Button, Field, glass, Label, Select, T } from "@/ui/components";
 import { Page } from "@/ui/Shell";
-import { RADIUS, useTokens } from "@/ui/theme";
+import { RADIUS, useTokens, hitSlopFor } from "@/ui/theme";
 
 const PROVIDERS: { value: SettingsProvider; label: string }[] = [
   { value: "gemini", label: "Google Gemini" },
@@ -271,7 +271,7 @@ export default function SettingsScreen() {
               {modelFocused ? (
                 <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
                   {suggestions.map((name) => (
-                    <Pressable
+                    <Pressable hitSlop={hitSlopFor(32)}
                       key={name}
                       onPress={() => setModel(name)}
                       style={({ pressed }) => ({ minHeight: 32, justifyContent: "center", paddingHorizontal: 10, borderRadius: 999, backgroundColor: pressed ? t.surfaceRaised : t.fill })}

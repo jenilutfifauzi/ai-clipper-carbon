@@ -40,7 +40,7 @@ import { usePreviewPlan } from "@/shared/pages/job/editor/usePreviewPlan";
 import { useStyleDraft } from "@/shared/pages/job/editor/useStyleDraft";
 import { Button, raised, Segmented, Switch, T, useReducedMotion } from "@/ui/components";
 import { useScrollIntoView, type ViewHandle } from "@/ui/Shell";
-import { RADIUS, useTokens } from "@/ui/theme";
+import { RADIUS, useTokens, hitSlopFor } from "@/ui/theme";
 import { Analysis } from "./Analysis";
 import { candidateName } from "./CandidateList";
 import { HookEditor, HookTimingFields, type HookTiming } from "./HookEditor";
@@ -570,7 +570,7 @@ function Tabs({ value, onChange }: { value: Tab; onChange: (tab: Tab) => void })
       <View accessibilityRole="tablist" accessibilityLabel="Edit" style={{ flexDirection: "row", gap: 4, flexGrow: 1 }}>
         {frame ? <Animated.View pointerEvents="none" style={[raised(t), { position: "absolute", top: 0, bottom: 0, left, width, borderRadius: 10 }]} /> : null}
         {TABS.map((tab) => (
-          <Pressable
+          <Pressable hitSlop={hitSlopFor(36)}
             key={tab.value}
             accessibilityRole="tab"
             accessibilityState={{ selected: value === tab.value }}

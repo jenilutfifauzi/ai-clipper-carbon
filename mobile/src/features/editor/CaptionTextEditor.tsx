@@ -9,7 +9,7 @@ import { formatPrecise } from "@/shared/format";
 import { keyText, sameKey } from "@/shared/pages/job/editor/timelineKey";
 import { editKey, withWordEdit, WORD_EDIT_MAX_CHARS } from "@/shared/pages/job/editor/wordEdits";
 import { Button, raised, T, TYPE, useReducedMotion } from "@/ui/components";
-import { RADIUS, useTokens } from "@/ui/theme";
+import { RADIUS, useTokens, hitSlopFor } from "@/ui/theme";
 
 /**
  * What the editor needs of the preview's playback (playback.ts's Playback, or the native preview's):
@@ -210,7 +210,7 @@ function Fold({
         ) : null}
       </Animated.View>
       {folds ? (
-        <Pressable
+        <Pressable hitSlop={hitSlopFor(36)}
           accessibilityRole="button"
           accessibilityState={{ expanded }}
           onPress={() => onExpanded(!expanded)}

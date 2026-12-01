@@ -21,7 +21,7 @@ import {
 import Svg, { Defs, RadialGradient, Rect, Stop } from "react-native-svg";
 
 import type { JobStatus } from "@/shared/api";
-import { RADIUS, TAP, useTokens, type Tokens } from "./theme";
+import { RADIUS, TAP, useTokens, type Tokens, hitSlopFor } from "./theme";
 
 // The web's components (frontend/src/components) drawn natively: same tokens, sizes and copy.
 
@@ -318,7 +318,7 @@ export function Segmented<V extends string>({
         {options.map((option) => {
           const checked = option.value === value;
           return (
-            <Pressable
+            <Pressable hitSlop={hitSlopFor(36)}
               key={option.value}
               accessibilityRole="radio"
               accessibilityState={{ checked }}
@@ -414,7 +414,7 @@ export function Select<V extends string>({
   return (
     <View style={[{ gap: 4 }, style]}>
       <Label>{label}</Label>
-      <Pressable
+      <Pressable hitSlop={hitSlopFor(40)}
         accessibilityRole="button"
         accessibilityLabel={`${label}: ${shown}`}
         disabled={disabled}

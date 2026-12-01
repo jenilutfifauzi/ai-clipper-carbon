@@ -7,7 +7,7 @@ import type { LoopControl } from "@/shared/pages/job/editor/ClipPreview";
 import { RATES, usePlayback, type Playback } from "@/shared/pages/job/editor/playback";
 import { Button, T } from "@/ui/components";
 import { MenuSheet } from "@/ui/extras";
-import { useTokens } from "@/ui/theme";
+import { useTokens, hitSlopFor } from "@/ui/theme";
 
 // Ported from frontend/src/pages/job/editor/DeckTransport.tsx: the player's transport parts shared
 // beyond the clip editor's slider Transport (ClipPreview.tsx): the Advanced Edit's deck Transport,
@@ -77,7 +77,7 @@ export function RateMenu({ playback }: { playback: Playback }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Pressable
+      <Pressable hitSlop={hitSlopFor(36)}
         accessibilityRole="button"
         accessibilityLabel={`Playback rate: ${rate}×`}
         onPress={() => setOpen(true)}

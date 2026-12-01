@@ -14,7 +14,7 @@ import { ImportFont } from "@/features/editor/ImportFont";
 import { Button, ConfirmDialog, Field, raised, T, TYPE } from "@/ui/components";
 import { MenuSheet, type MenuItem } from "@/ui/extras";
 import { Hint, SelectField, withAlpha } from "@/ui/fields";
-import { useTokens } from "@/ui/theme";
+import { useTokens, hitSlopFor } from "@/ui/theme";
 import { Grid } from "./Grid";
 import type { UntimedTextLayer } from "./TextLayers";
 
@@ -172,7 +172,7 @@ function PresetTile({ preset, fonts, onAdd }: { preset: TextPreset; fonts: FontI
           <Check size={14} color={t.accentText} />
         </View>
       ) : null}
-      <Pressable
+      <Pressable hitSlop={hitSlopFor(36)}
         accessibilityRole="button"
         accessibilityLabel={`More for ${preset.name}`}
         onPress={() => setMenu(true)}

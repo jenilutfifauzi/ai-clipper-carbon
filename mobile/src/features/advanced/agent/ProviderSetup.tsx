@@ -6,7 +6,7 @@ import { Linking, Platform, Pressable, View } from "react-native";
 import { api, ApiError, type AcpAgentProvider, type AgentLogin, type AgentProviderListing, type ApiAgentProvider, type ProviderStatus } from "@/shared/api";
 import { Button, Field, Label, T } from "@/ui/components";
 import { CopyButton, MenuSheet } from "@/ui/extras";
-import { RADIUS, useTokens } from "@/ui/theme";
+import { RADIUS, useTokens, hitSlopFor } from "@/ui/theme";
 import { usesServer } from "@/lib/config";
 
 const MONO = Platform.select({ ios: "Menlo", default: "monospace" });
@@ -116,7 +116,7 @@ function ApiSetup({ provider, status, onSaved }: { provider: ApiAgentProvider; s
             style={provider.models.length > 0 ? { paddingRight: 44 } : undefined}
           />
           {provider.models.length > 0 ? (
-            <Pressable
+            <Pressable hitSlop={hitSlopFor(38)}
               accessibilityRole="button"
               accessibilityLabel="Choose a model"
               onPress={() => setModels(true)}

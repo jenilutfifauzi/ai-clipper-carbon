@@ -18,7 +18,7 @@ import {
 
 import { useInline } from "@/shared/components/inspectorLayout";
 import { Button, Segmented, Sheet, Switch, T, TYPE, useReducedMotion } from "./components";
-import { RADIUS, TAP, useTokens, type Tokens } from "./theme";
+import { RADIUS, TAP, useTokens, type Tokens, hitSlopFor } from "./theme";
 
 // The web's generic field controls (frontend/src/components: Slider, ColorField, AnchorGrid, InfoTip,
 // MoreOptions, and Select and Segmented with a `marker`) drawn natively, with the same sizes and copy.
@@ -465,7 +465,7 @@ function ColorSheet({ open, onClose, label, value, onChange }: { open: boolean; 
           {SWATCHES.map((swatch) => {
             const picked = swatch === value.toUpperCase();
             return (
-              <Pressable
+              <Pressable hitSlop={hitSlopFor(36)}
                 key={swatch}
                 accessibilityRole="radio"
                 accessibilityLabel={swatch}
@@ -579,7 +579,7 @@ export function ColorField({
         {label}
       </FieldLabel>
       <View style={[{ flexDirection: "row", alignItems: "center", gap: 8 }, inline && { flex: 1, minWidth: 0 }]}>
-        <Pressable
+        <Pressable hitSlop={hitSlopFor(40)}
           accessibilityRole="button"
           accessibilityLabel={`${label}: pick`}
           onPress={() => setOpen(true)}

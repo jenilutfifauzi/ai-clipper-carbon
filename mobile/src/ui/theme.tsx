@@ -63,6 +63,12 @@ const LIGHT: Tokens = {
 export const RADIUS = { panel: 24, region: 12, control: 14, inner: 10 } as const;
 // The web's 44 px minimum tap target (min-h-11).
 export const TAP = 44;
+// A control drawn smaller than TAP keeps its look and gets the rest as vertical hit area (never
+// sideways: neighbours' areas must not overlap).
+export const hitSlopFor = (size: number) => {
+  const extra = Math.max(0, Math.ceil((TAP - size) / 2));
+  return { top: extra, bottom: extra, left: 0, right: 0 };
+};
 
 type ThemeState = { theme: Theme; tokens: Tokens; toggle: () => void };
 
