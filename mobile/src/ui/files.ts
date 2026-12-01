@@ -1,5 +1,6 @@
 import { File, Paths } from "expo-file-system";
-import * as MediaLibrary from "expo-media-library";
+// SDK 58 made the root module's old functions throw; the legacy entry point is the same API.
+import * as MediaLibrary from "expo-media-library/legacy";
 import * as Sharing from "expo-sharing";
 
 import { mediaSource } from "@/shared/api";

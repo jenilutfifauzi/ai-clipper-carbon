@@ -1,5 +1,6 @@
 import { useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from "react";
-import { Asset, requestPermissionsAsync } from "expo-media-library";
+import { Asset } from "expo-media-library";
+import { requestPermissionsAsync } from "expo-media-library/legacy";
 import * as ImagePicker from "expo-image-picker";
 import { router } from "expo-router";
 import * as Sharing from "expo-sharing";
