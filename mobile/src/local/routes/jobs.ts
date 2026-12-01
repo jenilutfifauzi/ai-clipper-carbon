@@ -51,6 +51,14 @@ import * as media from "../stores/media";
 import { SELECTION, snap } from "../stores/selection";
 import { mediaWords } from "../stores/mediaWords";
 import { savedWhisperModel } from "../stores/settings";
+import * as exportPresets from "../stores/exportPresets";
+import * as renders from "../stores/renders";
+import { captionsFile, compareFrame, DEFAULT_EXPORT_SETTINGS, InvalidStyle, previewOf, saveAudio, saveFrame } from "../stores/renderContext";
+import { captionFile, SUBTITLE_TYPES } from "../render/captionFiles";
+import { captionsPending } from "../render/editor";
+import type { AudioFormat } from "../render/exportFiles";
+import { branded, gone, type Template } from "../render/templatesApply";
+import * as templates from "../stores/templates";
 import { changedParts, editOf, type Edit } from "../stores/revisions";
 import { newHexId } from "../storage";
 
@@ -445,15 +453,22 @@ post(
       else if (typeof value !== "number" || !Number.isFinite(value)) errors.push({ type: "finite_number", loc: ["body", field], msg: "Input should be a finite number", input: value });
     }
     if (errors.length) throw invalid(errors);
-    // The Job's Template (templates.for_new_candidates): the phone can't apply one yet.
-    const template = found.options.template;
-    const notices =
-      template === null
-        ? []
-        : savedTemplates().ids.includes(template)
-          ? [`Template ${template} can't be applied on the phone yet: new Candidates are made without it.`]
-          : [`Template ${template} was deleted: new Candidates are made without it.`];
-    const added = review(jobId, (candidates, episode) => addManual(candidates, body.start as number, body.end as number, episode, newHexId(8)), editBy(request));
+    // The Job's Template (templates.for_new_candidates), applied to the new Candidate (templates.branded).
+    const templateId = found.options.template;
+    const template = templateId === null ? null : ((templates.all().find((each) => each.id === templateId) as unknown as Template | undefined) ?? null);
+    const notices = templateId !== null && template === null ? [gone(templateId)] : [];
+    const added = review(
+      jobId,
+      (candidates, episode) => {
+        let [all, fresh] = addManual(candidates, body.start as number, body.end as number, episode, newHexId(8));
+        if (template !== null) {
+          [fresh] = branded(template, [fresh], episode, Object.fromEntries(media.lengths()));
+          all = all.map((candidate) => (candidate.id === fresh.id ? fresh : candidate));
+        }
+        return [all, fresh];
+      },
+      editBy(request),
+    );
     told(jobId, notices);
     return added;
   },
@@ -609,31 +624,193 @@ get(`${LOCAL_ORIGIN}/media/{job_id}/{path:path}`, ({ params }) => {
   return new LocalFile(file.uri, type);
 });
 
-// ---- What the phone can't do yet ----
+// ---- Rendering: Clips, the editor's Preview Plan, Export files (api.py; stores/renders.ts) ----
 
-const UNAVAILABLE: [string, string, string][] = [
-  ["POST", "/jobs/{job_id}/render", "Rendering clips isn't"],
-  ["POST", "/jobs/{job_id}/candidates/{candidate_id}/preview-plan", "The editor's preview isn't"],
-  ["POST", "/jobs/{job_id}/candidates/{candidate_id}/frame", "Saving a frame isn't"],
-  ["POST", "/jobs/{job_id}/candidates/{candidate_id}/compare-frame", "Compare isn't"],
-  ["POST", "/jobs/{job_id}/candidates/{candidate_id}/sound/{kind}/{item_id}", "Saving an item's sound isn't"],
-  ["POST", "/jobs/{job_id}/candidates/{candidate_id}/effected/{kind}/{item_id}", "Hearing Audio Effects isn't"],
-  ["POST", "/jobs/{job_id}/candidates/{candidate_id}/audio", "Saving a clip's sound isn't"],
-  ["GET", "/jobs/{job_id}/candidates/{candidate_id}/captions/{format}", "Caption files aren't"],
-  ["POST", "/jobs/{job_id}/candidates/{candidate_id}/prepare", "Preparing a clip for the editor isn't"],
-  ["POST", "/jobs/{job_id}/candidates/{candidate_id}/matte", "Background removal isn't"],
-  ["GET", "/jobs/{job_id}/filmstrip/v1/{start}.jpg", "The Filmstrip isn't"],
-  ["GET", "/jobs/{job_id}/peaks/v1/{start}.peaks", "The waveform isn't"],
-  ["GET", "/jobs/{job_id}/texts/{name}", "Picture layers aren't"],
-  ["POST", "/jobs/{job_id}/retimed", "Previewing reversed or retimed video isn't"],
-  ["POST", "/jobs/{job_id}/templates/apply", "Applying a Template isn't"],
-];
-
-for (const [method, path, what] of UNAVAILABLE) {
-  (method === "GET" ? get : post)(path, () => {
-    throw new HttpError(501, `${what} available on the phone yet`);
-  });
+// An Export Preset by id, the default's when null; 422 for an unknown one (api._export_preset).
+function exportPreset(presetId: string | null | undefined) {
+  try {
+    return presetId == null ? exportPresets.defaultPreset() : exportPresets.get(presetId);
+  } catch (error) {
+    if (error instanceof exportPresets.ExportPresetNotFound) throw new HttpError(422, `No Export Preset ${presetId}`);
+    throw error;
+  }
 }
+
+// A string id or null, as a `str | None` field checks it.
+function optionalString(body: Record<string, unknown>, field: string, errors: FieldError[]): string | null {
+  const value = body[field];
+  if (value === undefined || value === null) return null;
+  if (typeof value !== "string") errors.push({ type: "string_type", loc: ["body", field], msg: "Input should be a valid string", input: value });
+  return typeof value === "string" ? value : null;
+}
+
+// `at`: a finite number of seconds, at least 0.
+function atOf(body: Record<string, unknown>, errors: FieldError[]): number {
+  const value = body.at;
+  if (value === undefined) errors.push({ type: "missing", loc: ["body", "at"], msg: "Field required", input: body });
+  else if (typeof value !== "number" || !Number.isFinite(value)) errors.push({ type: "finite_number", loc: ["body", "at"], msg: "Input should be a finite number", input: value });
+  else if (value < 0) errors.push({ type: "greater_than_equal", loc: ["body", "at"], msg: "Input should be greater than or equal to 0", input: value });
+  return value as number;
+}
+
+function draftOf(given: unknown): CandidateChange | null {
+  if (given === undefined || given === null) return null;
+  try {
+    return checkedUpdate(given);
+  } catch (error) {
+    if (error instanceof InvalidRequest) throw invalid(error.errors.map((each) => ({ ...each, loc: ["body", "draft", ...each.loc.slice(1)] })));
+    throw error;
+  }
+}
+
+// The Job, its Transcript and the Candidate as `draft` would make it, not saved (api._drafted).
+function drafted(jobId: string, candidateId: string, draft: CandidateChange | null) {
+  const found = job(jobId);
+  const transcript = jobs.loadTranscript(jobId);
+  const candidates = jobs.loadCandidates(jobId);
+  if (found.source === null || transcript === null || candidates === null) throw new HttpError(409, `Job ${jobId} has no Candidates yet`);
+  const sizes = draft?.aspect !== undefined ? mediaSizes() : {};
+  try {
+    // Nothing is saved, so the draft's Revision is no reason to refuse it.
+    const [, candidate] = reviewUpdate(candidates, candidateId, { ...(draft ?? {}), revision: undefined }, episodeOf(found, transcript, sizes));
+    return { job: found, transcript, candidate };
+  } catch (error) {
+    if (error instanceof CandidateNotFound) throw new HttpError(404, `Job ${jobId} has no Candidate ${error.id}`);
+    if (error instanceof InvalidEdit) throw new HttpError(422, error.message);
+    throw error;
+  }
+}
+
+async function planned(jobId: string, candidateId: string, draft: CandidateChange | null, fps: number | null = null) {
+  const { job: found, transcript, candidate } = drafted(jobId, candidateId, draft);
+  try {
+    return { job: found, candidate, preview: await previewOf(found, transcript, candidate, fps) };
+  } catch (error) {
+    if (error instanceof InvalidEdit) throw new HttpError(422, error.message);
+    if (error instanceof InvalidStyle) throw new HttpError(422, `Invalid style overrides: ${error.message}`);
+    throw error;
+  }
+}
+
+post("/jobs/{job_id}/candidates/{candidate_id}/preview-plan", async (request) => {
+  const body = bodyObject(request, true);
+  return (await planned(request.params.job_id, request.params.candidate_id, draftOf(body))).preview;
+});
+
+post("/jobs/{job_id}/candidates/{candidate_id}/frame", async (request) => {
+  const body = bodyObject(request)!;
+  const errors = forbidExtra(body, ["at", "draft", "export_preset_id"]);
+  const at = atOf(body, errors);
+  const presetId = optionalString(body, "export_preset_id", errors);
+  if (errors.length) throw invalid(errors);
+  const settings = exportPreset(presetId).settings;
+  const { job: found, preview } = await planned(request.params.job_id, request.params.candidate_id, draftOf(body.draft), settings.fps);
+  try {
+    return await saveFrame(found, request.params.candidate_id, preview.plan as never, at, settings);
+  } catch (error) {
+    throw new HttpError(500, (error as Error).message);
+  }
+});
+
+post("/jobs/{job_id}/candidates/{candidate_id}/compare-frame", async (request) => {
+  const body = bodyObject(request)!;
+  const errors = forbidExtra(body, ["at", "draft"]);
+  const at = atOf(body, errors);
+  if (errors.length) throw invalid(errors);
+  const jobId = request.params.job_id;
+  const asked = jobs.loadClips(jobId).find((clip) => clip.candidate_id === request.params.candidate_id)?.export_preset_id ?? null;
+  const settings = { ...DEFAULT_EXPORT_SETTINGS, fps: exportPresets.getOrDefault(asked).settings.fps };
+  const { job: found, preview } = await planned(jobId, request.params.candidate_id, draftOf(body.draft), settings.fps);
+  try {
+    return new LocalFile(await compareFrame(found, preview.plan as never, at, settings), "image/png");
+  } catch (error) {
+    throw new HttpError(500, (error as Error).message);
+  }
+});
+
+post("/jobs/{job_id}/candidates/{candidate_id}/audio", async (request) => {
+  const body = bodyObject(request, true) ?? {};
+  const errors = forbidExtra(body, ["format", "export_preset_id"]);
+  const format = body.format ?? "wav";
+  if (format !== "wav" && format !== "m4a") {
+    errors.push({ type: "literal_error", loc: ["body", "format"], msg: "Input should be 'wav' or 'm4a'", input: format });
+  }
+  const presetId = optionalString(body, "export_preset_id", errors);
+  if (errors.length) throw invalid(errors);
+  const jobId = request.params.job_id;
+  const found = job(jobId);
+  const candidates = jobs.loadCandidates(jobId);
+  if (found.source === null || candidates === null) throw new HttpError(409, `Job ${jobId} has no Candidates yet`);
+  const candidate = candidates.find((each) => each.id === request.params.candidate_id);
+  if (!candidate) throw new HttpError(404, `Job ${jobId} has no Candidate ${request.params.candidate_id}`);
+  const settings = exportPreset(presetId).settings;
+  return saveAudio(found, jobs.loadTranscript(jobId), candidate, format as AudioFormat, settings);
+});
+
+get("/jobs/{job_id}/candidates/{candidate_id}/captions/{format}", async ({ params }) => {
+  const format = params.format;
+  if (format !== "srt" && format !== "vtt") {
+    throw invalid([{ type: "enum", loc: ["path", "format"], msg: "Input should be 'srt' or 'vtt'", input: format }]);
+  }
+  const found = job(params.job_id);
+  const transcript = jobs.loadTranscript(found.id);
+  const candidates = jobs.loadCandidates(found.id);
+  if (found.source === null || transcript === null || candidates === null) throw new HttpError(409, `Job ${found.id} has no Candidates yet`);
+  if (!found.options.captions) throw new HttpError(409, `Job ${found.id} has captions off: it has no caption files`);
+  const candidate = candidates.find((each) => each.id === params.candidate_id);
+  if (!candidate) throw new HttpError(404, `Job ${found.id} has no Candidate ${params.candidate_id}`);
+  const preview = await previewOf(found, transcript, candidate);
+  if (captionsPending(preview)) throw new HttpError(409, "Its captions are still being transcribed: ask again once they are ready");
+  return new LocalFile(await captionsFile(found.id, candidate.id, captionFile(preview.plan.captions, format), format), SUBTITLE_TYPES[format]);
+});
+
+post(
+  "/jobs/{job_id}/candidates/{candidate_id}/prepare",
+  ({ params }) => {
+    try {
+      if (renders.prepare(params.job_id, params.candidate_id)) submit(params.job_id);
+      return jobs.get(params.job_id);
+    } catch (error) {
+      if (error instanceof JobNotFound) throw new HttpError(404, `No Job ${params.job_id}`);
+      if (error instanceof CandidateNotFound) throw new HttpError(404, `Job ${params.job_id} has no Candidate ${error.id}`);
+      if (error instanceof JobConflict) throw new HttpError(409, `${error.message}: Candidates can be prepared once it is in review`);
+      throw error;
+    }
+  },
+  202,
+);
+
+post("/jobs/{job_id}/render", (request) => {
+  const jobId = request.params.job_id;
+  const body = bodyObject(request, true);
+  let candidateIds: string[] | null = null;
+  let presetId: string | null = null;
+  if (body) {
+    const errors = forbidExtra(body, ["candidate_ids", "export_preset_id"]);
+    if (body.candidate_ids !== undefined && body.candidate_ids !== null) {
+      if (!Array.isArray(body.candidate_ids)) errors.push({ type: "list_type", loc: ["body", "candidate_ids"], msg: "Input should be a valid list", input: body.candidate_ids });
+      else {
+        body.candidate_ids.forEach((id, i) => {
+          if (typeof id !== "string") errors.push({ type: "string_type", loc: ["body", "candidate_ids", i], msg: "Input should be a valid string", input: id });
+        });
+        candidateIds = body.candidate_ids as string[];
+      }
+    }
+    presetId = optionalString(body, "export_preset_id", errors);
+    if (errors.length) throw invalid(errors);
+  }
+  const preset = exportPreset(presetId);
+  try {
+    if (renders.request(jobId, candidateIds, preset.id)) submit(jobId);
+  } catch (error) {
+    if (error instanceof JobNotFound) throw new HttpError(404, `No Job ${jobId}`);
+    if (error instanceof CandidateNotFound) throw new HttpError(404, `Job ${jobId} has no Candidate ${error.id}`);
+    if (error instanceof JobConflict) throw new HttpError(409, `${error.message}: Candidates can be rendered once it is in review`);
+    if (error instanceof renders.NothingToRender) throw new HttpError(422, error.message);
+    throw error;
+  }
+  return rankedClips(jobId, jobs.loadCandidates(jobId) ?? []);
+});
 
 // The Jobs the app was closed on run again once the routes are in place.
 setTimeout(resumeInterrupted, 0);

@@ -2,8 +2,8 @@
 // yet, one Job at a time, in the order they were queued: an uploaded master file's downloading stage
 // (it is read, as UploadVideoSource does), its transcribing stage (Whisper on the phone, whisper.ts),
 // its analyzing stage (Selection, selection.ts, with the LLM called from the phone, llm.ts), and a
-// Project's opening (`_open_project`); and, for a Job in review, its videos' Media Words (rendering.py's
-// Renders, which has nothing else to render on the phone yet). A Job from a YouTube link stays queued:
+// Project's opening (`_open_project`); and a Job `rendering`, whose queued Media Words, preparations
+// and Clips the render queue runs (renders.ts, rendering.py's Renders). A Job from a YouTube link stays queued:
 // it needs what a later slice brings (.scratch/mobile-offline/spec.md). A Job that finds the LLM's
 // quota used up, or the LLM busy, waits in `waiting_quota` and is queued again when its wait is over.
 
@@ -12,14 +12,18 @@ import * as Crypto from "expo-crypto";
 import type { Candidate, JobStatus, JobWarning, Source, Transcript, Word } from "@/shared/api";
 
 import { newHexId } from "../storage";
-import { projectCandidate, pyRound } from "./candidates";
+import { projectCandidate, pyRound, type Episode } from "./candidates";
+import { branded, gone, type Template } from "../render/templatesApply";
+import * as templates from "./templates";
 import { jobs, mediaItems, savedTemplates } from "./jobs";
 import { probeVideo } from "./jobsMedia";
+import { makePreview } from "../render/preview";
+import { pathOf } from "./renderIo";
 import { DEFAULT_TEMPLATE, JobConflict, RUNNING, STOPPABLE, type StoredJob } from "./jobsModel";
 import { llmChoice, llmFor, llmName, Overloaded, PacedLlm, QuotaExceeded, requestInterval, sleep, type ScoreResponse } from "./llm";
 import * as media from "./media";
 import { MediaWordsFailed, mediaWords } from "./mediaWords";
-import { keepReviewed, keptScores, quotaWait, reviewedCount, select, SELECTION } from "./selection";
+import { keepReviewed, keptScores, quotaWait, reviewedCount, select, SELECTION, snap } from "./selection";
 import { llmSettings, savedWhisperModel } from "./settings";
 import {
   chunkProgress,
@@ -30,6 +34,7 @@ import {
   transcriptOf,
   type WhisperModel,
 } from "./transcription";
+import { runRenders } from "./renders";
 import { transcriber, TranscriptionStopped, type Decoded } from "./whisper";
 
 export const URL_JOBS_UNAVAILABLE = "Making clips from a YouTube link isn't available on the phone yet: the Job waits here until it is.";
@@ -141,7 +146,7 @@ type Stage = [StoredJob["status"], (job: StoredJob) => Promise<StoredJob>];
 
 async function run(jobId: string): Promise<void> {
   let job = jobs.find(jobId);
-  if (job?.status === "rendering") return transcribeQueuedMedia(jobId);
+  if (job?.status === "rendering") return runRenders(jobId);
   if (job === null || !(job.status === "queued" || RUNNING.has(job.status))) return;
   if (job.upload === null) {
     if (job.message !== URL_JOBS_UNAVAILABLE) jobs.update(jobId, { message: URL_JOBS_UNAVAILABLE });
@@ -210,18 +215,37 @@ async function download(job: StoredJob): Promise<StoredJob> {
   const video = jobs.file(job.id, name);
   if (!video.exists) throw new Error(`The uploaded file ${name} is missing: upload it again in a new Job`);
   const probed = await probeVideo(video.uri, name);
-  if (!probed.playable) {
-    // The backend makes a preview copy the browser can play (app/preview.py); the phone can't yet.
-    throw new Error(`This phone can't play ${probed.codec} video, and making a playable copy isn't available on the phone yet`);
-  }
   if (stops.has(job.id)) throw new JobStopped();
-  const source: Source = {
-    video: name,
-    caption_track: null,
-    metadata: { duration: probed.duration, fps: probed.fps, width: probed.width, height: probed.height, codec: probed.codec },
-    preview: null,
-  };
+  const metadata = { duration: probed.duration, fps: probed.fps, width: probed.width, height: probed.height, codec: probed.codec };
+  // A video the phone's player can't play gets a preview copy it can (app/preview.py's make_preview),
+  // as the server makes one the browser can play; Clips are still rendered from the master.
+  const preview = probed.playable ? null : await playableCopy(job, name, metadata, `${probed.codec} video`);
+  const source: Source = { video: name, caption_track: null, metadata, preview };
   return jobs.update(job.id, { source });
+}
+
+// Make the Job's preview copy (Pipeline._preview), its progress shown on the Job; stopped with the Job.
+async function playableCopy(job: StoredJob, name: string, metadata: Source["metadata"], reason: string): Promise<string> {
+  jobs.update(job.id, { progress: 0, message: `Making a preview copy the phone can play (the Source is ${reason}).` });
+  const aborter = new AbortController();
+  let reported = 0;
+  const began = Date.now();
+  try {
+    const made = await makePreview(pathOf(jobs.file(job.id, name).uri), metadata, (done) => {
+      if (stops.has(job.id)) aborter.abort();
+      const percent = Math.floor(done * 100);
+      if (percent !== reported) {
+        reported = percent;
+        jobs.update(job.id, { progress: percent / 100 });
+      }
+    }, undefined, aborter.signal);
+    const elapsed = (Date.now() - began) / 1000;
+    console.log(`local backend: Job ${job.id}: made the preview copy of ${metadata.duration.toFixed(0)} s of ${reason} in ${elapsed.toFixed(0)} s`);
+    return made;
+  } catch (error) {
+    if (stops.has(job.id)) throw new JobStopped();
+    throw error;
+  }
 }
 
 // A whole-episode transcription on the phone (Pipeline._transcribe_locally; an upload has no caption
@@ -312,9 +336,19 @@ async function analyze(job: StoredJob): Promise<StoredJob> {
       newId: () => newHexId(8),
     });
     // Its Candidates take the Job's Canvas Aspect (docs/adr/0022).
-    const fresh = selection.candidates.map((candidate) => ({ ...candidate, aspect: job.options.aspect }));
+    let fresh = selection.candidates.map((candidate) => ({ ...candidate, aspect: job.options.aspect }));
     jobs.saveSelection(job.id, { ...selection, llm: choice, candidates: fresh });
-    job = withoutTemplate(job, "analyzing");
+    // Its new Candidates get the Job's Template before they are first saved (templates.branded).
+    let template: Template | null;
+    [job, template] = newCandidatesTemplate(job, "analyzing");
+    if (template !== null) {
+      const metadata = job.source!.metadata;
+      const episode: Episode = {
+        duration: metadata.duration, maxSecs: job.options.max_secs, aspect: job.options.aspect, source: [metadata.width, metadata.height], sizes: {},
+        snap: (start, end) => snap(transcript, metadata.duration, SELECTION, start, end),
+      };
+      fresh = branded(template, fresh, episode, mediaLengths());
+    }
     // A Job analyzed again keeps the owner's review work.
     const kept = jobs.changeCandidates(job.id, (_, previous) => [keepReviewed(previous, fresh, transcript), reviewedCount(previous)]);
     jobs.discardScores(job.id);
@@ -328,22 +362,22 @@ async function analyze(job: StoredJob): Promise<StoredJob> {
   }
 }
 
-// The Job's Template for its new Candidates (templates.for_new_candidates), which the phone can't apply
-// yet: DEFAULT_TEMPLATE is resolved and kept for the Job's later Candidates, and the Job is told, at
-// `stage`, that they are made without it.
-function withoutTemplate(job: StoredJob, stage: JobStatus): StoredJob {
-  const templates = savedTemplates();
+// The Template the Job's new Candidates get (templates.for_new_candidates): DEFAULT_TEMPLATE resolved
+// and kept for the Job's later Candidates; when it was deleted since, none, and the Job is told at `stage`.
+function newCandidatesTemplate(job: StoredJob, stage: JobStatus): [StoredJob, Template | null] {
   if (job.options.template === DEFAULT_TEMPLATE) {
-    job = jobs.update(job.id, { options: { ...job.options, template: templates.default } });
+    job = jobs.update(job.id, { options: { ...job.options, template: savedTemplates().default } });
   }
-  const template = job.options.template;
-  if (template === null) return job;
-  const notice = templates.ids.includes(template)
-    ? `Template ${template} can't be applied on the phone yet: new Candidates are made without it.`
-    : `Template ${template} was deleted: new Candidates are made without it.`;
-  const told: JobWarning = { stage, message: notice };
-  return jobs.update(job.id, { warnings: [...job.warnings, told] });
+  const templateId = job.options.template;
+  if (templateId === null) return [job, null];
+  const template = templates.all().find((each) => each.id === templateId);
+  if (template) return [job, template as unknown as Template];
+  const told: JobWarning = { stage, message: gone(templateId) };
+  return [jobs.update(job.id, { warnings: [...job.warnings, told] }), null];
 }
+
+// The Media Library's songs' and videos' lengths, by id (MediaStore.lengths).
+const mediaLengths = (): Record<string, number> => Object.fromEntries(media.lengths());
 
 function checkStop(jobId: string): void {
   if (stops.has(jobId)) throw new JobStopped();
@@ -391,44 +425,8 @@ export function transcribeMedia(jobId: string, item: MediaItem, again: boolean):
   if (starting) submit(jobId);
 }
 
-// Transcribe the Job's queued videos one at a time, including those queued meanwhile, then put the
-// Job back in review. A failure is remembered by the Media Words store, which the editor shows.
-async function transcribeQueuedMedia(jobId: string): Promise<void> {
-  try {
-    for (;;) {
-      const job = jobs.find(jobId);
-      if (job === null || job.status !== "rendering") return;
-      const items = job.transcribing.flatMap((id) => media.find(id) ?? []);
-      if (!items.length) {
-        jobs.update(jobId, { status: "review", stage: null, progress: null, message: null, preparing: [], transcribing: [] });
-        return;
-      }
-      const [item] = items;
-      const language = mediaLanguage(job, item);
-      const model = savedWhisperModel();
-      // Queued again in this run of the app, for the editor, after a restart.
-      mediaWords.queue(item.id, language, model.id);
-      jobs.update(jobId, { transcribing: items.map((each) => each.id), progress: 0, message: `Transcribing the video ${item.name} for its captions` });
-      try {
-        if (job.options.captions) {
-          await mediaWords.transcribe(item.id, language, model.id, () => hearMedia(jobId, item, language, model), (error) => error instanceof TranscriptionStopped);
-        }
-      } catch (error) {
-        if (!(error instanceof MediaWordsFailed)) throw error;
-        console.warn(`local backend: Job ${jobId}: transcribing the video ${item.id} (${item.name}) failed: ${error.message}`);
-      } finally {
-        mediaWords.unqueue(item.id, language);
-      }
-      const now = jobs.get(jobId);
-      jobs.update(jobId, { transcribing: now.transcribing.filter((id) => id !== item.id) });
-    }
-  } finally {
-    await transcriber.release();
-  }
-}
-
 // The item's whole sound heard by Whisper, in seconds into it (Renders._media_words's `hear`).
-async function hearMedia(jobId: string, item: MediaItem, language: string, model: WhisperModel): Promise<Word[]> {
+export async function hearMedia(jobId: string, item: MediaItem, language: string, model: WhisperModel): Promise<Word[]> {
   let shown: string | null = null;
   await transcriber.prepare(model, (arrived, total) => {
     const message = downloadMessage(arrived, total);
@@ -454,10 +452,18 @@ async function openProject(job: StoredJob): Promise<StoredJob> {
   const missing = media.filter((id) => !lengths.has(id));
   if (missing.length) throw new Error(`Not in the Media Library any more: ${missing.join(", ")}`);
   const transcript: Transcript = { language: job.options.language, source: "whisper", words: [], segments: [] };
-  const fresh: Candidate[] = [
+  let fresh: Candidate[] = [
     projectCandidate(newHexId(8), job.source!.metadata.duration, job.options.aspect, media.map((id) => ({ id, duration: lengths.get(id)! }))),
   ];
-  job = withoutTemplate(job, "transcribing");
+  let template: Template | null;
+  [job, template] = newCandidatesTemplate(job, "transcribing");
+  if (template !== null) {
+    const metadata = job.source!.metadata;
+    const episode: Episode = {
+      duration: metadata.duration, maxSecs: Infinity, aspect: job.options.aspect, source: [metadata.width, metadata.height], sizes: {}, snap: null,
+    };
+    fresh = branded(template, fresh, episode, mediaLengths());
+  }
   // One left by an earlier run (stopped or failed before the Transcript was written) is kept.
   jobs.changeCandidates(job.id, (_, previous) => [previous.length ? previous : fresh, null]);
   jobs.saveTranscript(job.id, transcript);

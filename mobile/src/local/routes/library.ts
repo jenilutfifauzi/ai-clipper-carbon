@@ -14,7 +14,7 @@ import VIDEO_EFFECTS from "../../../assets/backend/video-effects.json";
 import * as exportPresets from "../stores/exportPresets";
 import * as fonts from "../stores/fonts";
 import { MAX_UPLOAD_BYTES as MAX_FONT_BYTES, VariableFont } from "../stores/fontsParse";
-import { allCandidates, candidateLooks, candidateMedia, facesOf, templateCapturer, type Captured } from "../stores/libraryUses";
+import { allCandidates, candidateLooks, candidateMedia, facesOf, templateCapturer, templatePoster, type Captured } from "../stores/libraryUses";
 import {
   CANVAS_SIZES,
   Invalid,
@@ -43,6 +43,11 @@ import * as logos from "../stores/logos";
 import * as looks from "../stores/looks";
 import { MAX_UPLOAD_BYTES as MAX_LOOK_BYTES } from "../stores/looksCube";
 import * as media from "../stores/media";
+import { pathOf } from "../stores/renderIo";
+import { framesIn, makePeaks, makeStrip, onDemand, PEAKS_FORMAT, STRIP_FORMAT } from "../render/derived";
+import { shrink } from "../render/retimed";
+import { ffmpegRunner } from "../native/ffmpeg";
+import { mediaRetimed, mediaRetimedFile } from "./derived";
 import * as settings from "../stores/settings";
 import * as styles from "../stores/styles";
 import * as templates from "../stores/templates";
@@ -370,9 +375,16 @@ async function captured(request: { job_id: string; candidate_id: string; edits: 
 
 post("/templates/capture", async (request) => captured(body(request, templateCapture)));
 
-// A poster is a frame of the draft drawn as the render draws it: what the owner is told without one.
-const posterNotices = (posterAt: number | null) =>
-  posterAt === null ? [] : ["Its poster couldn't be made: drawing a frame isn't available on the phone yet"];
+// Draw the Template's poster from the draft at `poster_at`, if given, in place of the one it had
+// (api._poster): what the owner is told when it couldn't be (the Template is saved all the same).
+async function posterNotices(templateId: string, saving: { job_id: string; candidate_id: string; edits: unknown; anchors: { kind: string; id: string; anchor: string }[]; poster_at: number | null }): Promise<string[]> {
+  if (saving.poster_at === null) return [];
+  const draw = templatePoster();
+  if (!draw) return ["Its poster couldn't be made: drawing a frame isn't available on the phone yet"];
+  const file = templates.posterFile(templateId);
+  if (!file.parentDirectory.exists) file.parentDirectory.create({ intermediates: true, idempotent: true });
+  return draw(saving, saving.poster_at, pathOf(file.uri));
+}
 
 post(
   "/templates",
@@ -381,7 +393,7 @@ post(
     const parts = await captured(saving);
     templates.checkSaveable(parts);
     const template = templates.create(saving.name, parts);
-    return { ...template, notices: [...parts.notices, ...posterNotices(saving.poster_at)] };
+    return { ...template, notices: [...parts.notices, ...(await posterNotices(template.id, saving))] };
   },
   201,
 );
@@ -393,7 +405,7 @@ put("/templates/{template_id}", async (request) => {
   templates.checkSaveable(parts);
   try {
     const template = templates.saveOver(templateId, saving.name, parts);
-    return { ...template, notices: [...parts.notices, ...posterNotices(saving.poster_at)] };
+    return { ...template, notices: [...parts.notices, ...(await posterNotices(template.id, saving))] };
   } catch (error) {
     if (error instanceof templates.TemplateNotFound) throw new HttpError(404, `No Template ${templateId}`);
     throw error;
@@ -611,26 +623,73 @@ get("/media/{media_id}/proxy", ({ params }) => {
   return new LocalFile(uri, type);
 });
 
-// An image is its own still; a video's still is made by ffmpeg on the server.
-get("/media/{media_id}/thumbnail", ({ params }) => {
+// An image is its own still; a video's is its first frame, 320 at most on its longer side (the
+// server makes it as <id>.jpg on upload; the phone, on the first ask, as <id>.thumb.jpg: an image's
+// own file may be <id>.jpg).
+const THUMBNAIL_SIDE = 320;
+
+get("/media/{media_id}/thumbnail", async ({ params }) => {
   const item = media.find(params.media_id);
   if (!item || item.kind === "audio") throw new HttpError(404, `No video or image ${params.media_id}`);
-  if (item.kind === "video") throw notAvailable("A video's still");
   const { uri, type } = media.file(item.id);
-  return new LocalFile(uri, type);
+  if (item.kind !== "video") return new LocalFile(uri, type);
+  const still = pathOf(dataFile(media.MEDIA_DIR, `${item.id}.thumb.jpg`).uri);
+  try {
+    await onDemand(still, async (part) => {
+      const done = await ffmpegRunner().ffmpeg([
+        "-hide_banner", "-nostdin", "-v", "error", "-y", "-i", pathOf(uri), "-map", "0:v:0",
+        "-vf", `trim=end_frame=1,${shrink(THUMBNAIL_SIDE, true)}`, "-frames:v", "1", "-q:v", "4", "-f", "image2", part,
+      ]);
+      if (done.code) throw new Error(`ffmpeg couldn't take a still of ${item.name}: ${done.log.trim()}`);
+    });
+  } catch (error) {
+    throw new HttpError(404, (error as Error).message);
+  }
+  return new LocalFile(`file://${encodeURI(still)}`, "image/jpeg");
 });
 
-get("/media/{media_id}/filmstrip/v1/{start}", () => {
-  throw notAvailable("A video's Filmstrip");
+// A path parameter FastAPI reads as an int: 422 otherwise.
+function startOf(value: string): number {
+  if (!/^\s*[+-]?\d+\s*$/.test(value)) {
+    throw new HttpError(422, [{ type: "int_parsing", loc: ["path", "start"], msg: "Input should be a valid integer, unable to parse string as an integer", input: value }]);
+  }
+  return Number(value);
+}
+
+// MediaStore.filmstrip: a video's chunk, made now from its file (the phone keeps no proxy).
+get("/media/{media_id}/filmstrip/v1/{start}.jpg", async ({ params }) => {
+  const start = startOf(params.start);
+  const item = media.find(params.media_id);
+  const frames = item ? framesIn(start, item.duration ?? 0) : 0;
+  if (!item || item.kind !== "video" || !frames) throw new HttpError(404, `No Filmstrip of ${params.media_id} from ${start} s`);
+  const chunk = pathOf(dataFile(media.MEDIA_DIR, `${item.id}.strips`, STRIP_FORMAT, `${start}.jpg`).uri);
+  try {
+    await makeStrip(pathOf(media.file(item.id).uri), start, item.duration ?? 0, chunk);
+  } catch (error) {
+    throw new HttpError(404, (error as Error).message);
+  }
+  return new LocalFile(`file://${encodeURI(chunk)}`, "image/jpeg");
 });
 
-get("/media/{media_id}/peaks/v1/{start}", () => {
-  throw notAvailable("A sound's Peaks");
+// MediaStore.peaks: a video's or a song's chunk, made now from its file.
+get("/media/{media_id}/peaks/v1/{start}.peaks", async ({ params }) => {
+  const start = startOf(params.start);
+  const item = media.find(params.media_id);
+  if (!item || item.kind === "image" || !item.has_audio || !framesIn(start, item.duration ?? 0)) {
+    throw new HttpError(404, `No Peaks of ${params.media_id} from ${start} s`);
+  }
+  const chunk = pathOf(dataFile(media.MEDIA_DIR, `${item.id}.peaks`, PEAKS_FORMAT, `${start}.peaks`).uri);
+  try {
+    await makePeaks(pathOf(media.file(item.id).uri), start, chunk);
+  } catch (error) {
+    throw new HttpError(404, (error as Error).message);
+  }
+  return new LocalFile(`file://${encodeURI(chunk)}`, "application/octet-stream");
 });
 
-post("/media/{media_id}/retimed", () => {
-  throw notAvailable("A Retimed copy");
-});
+post("/media/{media_id}/retimed", (request) => mediaRetimed(request.params.media_id, request.body));
+
+get("/media/{media_id}/retimed/{name}", ({ params }) => mediaRetimedFile(params.media_id, params.name));
 
 // No Matte is made on the phone (the person model isn't there): none is found.
 get("/media/{media_id}/mattes/{name:path}", ({ params }) => {

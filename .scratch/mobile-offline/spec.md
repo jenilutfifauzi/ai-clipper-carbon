@@ -60,6 +60,23 @@ so the 30k ported UI lines stay as they are. `NativeEventSource` streams become 
 4. **Render on the phone.** Extend the Media3 module from Local Render to the backend's render plan:
    9:16 reframing, captions and their styles, Hook titles, logos, text layers, music and mixing,
    transitions; then grades and effects as GL shader effects.
+   Done (2026-12-01), with FFmpegKit instead of Media3: the backend's render pipeline ported to TS in
+   `mobile/src/local/render` (planner, styles, captions, hook, text layers, renderer's commands, ASS,
+   grading and Looks, video and audio effects, transitions, scaled plans, encoding, rendering.py's
+   planning, editor.py's Preview Plan, caption and export files, layer pictures, retimed copies,
+   filmstrips and peaks), run by the native runner (`modules/ffmpeg-runner`) through
+   `stores/renders.ts` (the render queue: clips.json, Job progress, preparations, Media Words) and
+   `stores/renderContext.ts`. The same ffmpeg arguments as the server, checked byte for byte against
+   the backend's own code by the fixtures in `mobile/test/fixtures/make_*_fixture.py` (plan, text,
+   render, draw, pictures, pipeline, preview: a saved Candidate through the Preview Plan to the
+   encode's arguments), and a real render with a local ffmpeg. Where the phone differs: faces come
+   from `native/faces.ts` (slice 5); until it detects, analyses hold scdet Scenes only, framed as an
+   unanalysed range's faces are; scdet's cuts are also printed to a file (the runner keeps only the
+   log's last 32,000 characters);
+   keyed and animated pictures are drawn still at their constants (frames.py's OpenCV frame
+   processes aren't ported); Background removal fails as the server's does without the person model;
+   no emoji images and no CJK fallback font; `-progress pipe:1`/`-nostats` are left out of what the
+   runner is handed (progress comes from FFmpegKit's statistics); AV1 exports fail (no SVT-AV1).
 5. **Faces and Layouts.** ML Kit faces for reframing and Split 2/3; subject segmentation for mattes.
 6. **Narration.** sherpa-onnx Kokoro voices.
 7. **Agent.** Gemini with the Agent's tools, the tools run against the local backend.

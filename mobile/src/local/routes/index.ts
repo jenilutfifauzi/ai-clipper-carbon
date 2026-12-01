@@ -3,3 +3,7 @@
 import "./jobs";
 import "./library";
 import "./wiring";
+import "./derived";
+import "./ffmpeg";
+// Last: what isn't ported yet answers 501, after every route that is.
+import "./unavailable";

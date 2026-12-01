@@ -193,6 +193,21 @@ class JobStore {
     return readJson<Clip[]>(this.file(jobId, CLIPS_FILE)) ?? [];
   }
 
+  // Save the Clips `change` makes of the Job's, apply the changes to the Job it also returns (as
+  // `update`), and return what else it returns (JobStore.change_clips). With `expect`, as `update`.
+  changeClips<R>(
+    jobId: string,
+    change: (job: StoredJob, clips: Clip[]) => [Clip[], Partial<StoredJob>, R],
+    expect?: ReadonlySet<string>,
+  ): R {
+    const job = this.get(jobId);
+    if (expect && !expect.has(job.status)) throw new JobConflict(`Job ${jobId} is ${job.status}`);
+    const [clips, changes, result] = change(job, this.loadClips(jobId));
+    writeJson(this.file(jobId, CLIPS_FILE), clips);
+    this.save(changed(job, changes, nowIso()));
+    return result;
+  }
+
   private save(job: StoredJob): void {
     writeJson(this.file(job.id, STATE_FILE), job);
     jobChanges.tell({ id: job.id, job });

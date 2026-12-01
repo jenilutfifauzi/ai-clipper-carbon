@@ -46,6 +46,16 @@ export function provideTemplateCapture(capture: (request: CaptureRequest) => Cap
   capturer = capture;
 }
 
+// A Template's poster drawn from a capture request's draft at `at` seconds into it, written as a PNG
+// at `target` (a filesystem path); what the owner is told when it couldn't be (api._poster).
+let poster: ((request: CaptureRequest, at: number, target: string) => Promise<string[]>) | null = null;
+
+export function provideTemplatePoster(draw: (request: CaptureRequest, at: number, target: string) => Promise<string[]>): void {
+  poster = draw;
+}
+
+export const templatePoster = () => poster;
+
 export const allCandidates = (): Iterable<CandidateRecord> => candidates();
 export const workerBusy = (): boolean => busy();
 export const templateCapturer = () => capturer;
