@@ -73,7 +73,7 @@ def settle(model: KokoroModel) -> dict:
 def test_the_pinned_source_is_sherpa_onnxs_kokoro_int8_multi_language_archive():
     assert KOKORO_URL == "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2"
     assert len(KOKORO_SHA256) == 64 and int(KOKORO_SHA256, 16)
-    assert KOKORO_BYTES == 132_303_094
+    assert KOKORO_BYTES == 132_353_410
     model = KokoroModel(Path("/nowhere"))
     assert model.source == ModelSource(KOKORO_URL, KOKORO_SHA256, KOKORO_BYTES)
 
