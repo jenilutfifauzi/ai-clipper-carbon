@@ -1,0 +1,35 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.ytdlp'
+version = '0.1.0'
+
+dependencies {
+  // yt-dlp on the phone (backend/app/video_source.py's YtDlpVideoSource): youtubedl-android, as Seal
+  // and YTDLnis use it. Its maintained releases are published to Maven Central under the
+  // io.github.junkfood02 group (JitPack's com.github.yausername builds fail since 0.14.0). 0.18.1
+  // (2025-11-16) bundles Python 3.12 (libpython.so, run as an executable, and libpython.zip.so,
+  // unpacked into noBackupFilesDir on init), QuickJS (libqjs.so, yt-dlp's JavaScript runtime for
+  // YouTube's challenges) and yt-dlp 2025.11.12 (res/raw/ytdlp, replaced in place by an update),
+  // for arm64-v8a, armeabi-v7a, x86 and x86_64. The executables are run from nativeLibraryDir, so
+  // the app extracts its native libraries (plugins/withExtractedNativeLibs.js).
+  //
+  // Its `ffmpeg` module (a Termux ffmpeg, 35.6 MB per ABI) isn't used: its files don't collide with
+  // FFmpegKit's (libffmpeg.so, libffprobe.so, libffmpeg.zip.so against libavcodec.so, …), but yt-dlp
+  // only needs ffmpeg to merge the video and audio formats, which the app does with FFmpegKit after
+  // the download (src/local/stores/youtube.ts), with the arguments yt-dlp's merger uses.
+  implementation 'io.github.junkfood02.youtubedl-android:library:0.18.1'
+}
+
+android {
+  namespace "expo.modules.ytdlp"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+  lintOptions {
+    abortOnError false
+  }
+}

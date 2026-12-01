@@ -67,6 +67,7 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "tag=android-v$version-build.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
           echo "apk=ai-clipper-carbon-$version-build.${{ github.run_number }}.apk" >> "$GITHUB_OUTPUT"
+          echo "apk_arm64=ai-clipper-carbon-$version-build.${{ github.run_number }}-arm64.apk" >> "$GITHUB_OUTPUT"
           if [ "$HAS_KEYSTORE" = "true" ]; then echo "signing=release" >> "$GITHUB_OUTPUT"; else echo "signing=debug" >> "$GITHUB_OUTPUT"; fi
 
       - name: Build the release APK
@@ -90,10 +91,29 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/${{ steps.meta.outputs.apk }}"
           ls -lh "$RUNNER_TEMP/${{ steps.meta.outputs.apk }}"
 
+          # The same app with only the arm64-v8a native libraries: nearly every phone today, and the only
+          # ABI rendering, faces and mattes run on (FFmpegKit has no armeabi-v7a build). The other ABIs'
+          # libraries are dropped from the universal APK, which is aligned and signed again with its key.
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          trimmed="$RUNNER_TEMP/trimmed.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$trimmed"
+          zip -q -d "$trimmed" 'lib/armeabi-v7a/*' 'lib/x86_64/*' 'lib/x86/*' || true
+          "$tools/zipalign" -P 16 -f 4 "$trimmed" "$RUNNER_TEMP/aligned.apk" 2>/dev/null || "$tools/zipalign" -p -f 4 "$trimmed" "$RUNNER_TEMP/aligned.apk"
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            sign="--ks $RUNNER_TEMP/release.jks --ks-pass env:ANDROID_KEYSTORE_PASSWORD --ks-key-alias $ANDROID_KEY_ALIAS --key-pass env:ANDROID_KEY_PASSWORD"
+          else
+            sign="--ks app/debug.keystore --ks-pass pass:android --ks-key-alias androiddebugkey --key-pass pass:android"
+          fi
+          "$tools/apksigner" sign $sign --out "$RUNNER_TEMP/${{ steps.meta.outputs.apk_arm64 }}" "$RUNNER_TEMP/aligned.apk"
+          "$tools/apksigner" verify "$RUNNER_TEMP/${{ steps.meta.outputs.apk_arm64 }}"
+          ls -lh "$RUNNER_TEMP/${{ steps.meta.outputs.apk_arm64 }}"
+
       - uses: actions/upload-artifact@v4
         with:
           name: apk
-          path: ${{ runner.temp }}/${{ steps.meta.outputs.apk }}
+          path: |
+            ${{ runner.temp }}/${{ steps.meta.outputs.apk }}
+            ${{ runner.temp }}/${{ steps.meta.outputs.apk_arm64 }}
           retention-days: 14
 
       - name: Allow the emulator to use KVM
@@ -128,13 +148,17 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: Android ${{ steps.meta.outputs.version }} (build ${{ github.run_number }})
           prerelease: true
-          files: ${{ runner.temp }}/${{ steps.meta.outputs.apk }}
+          files: |
+            ${{ runner.temp }}/${{ steps.meta.outputs.apk }}
+            ${{ runner.temp }}/${{ steps.meta.outputs.apk_arm64 }}
           body: |
             Test build of the Android app from `${{ github.ref_name }}` at ${{ github.sha }}.
 
             - **Signing:** ${{ steps.meta.outputs.signing == 'release' && 'release keystore' || 'debug key. For testing only; uninstall it before installing a build signed with another key.' }}
-            - **Offline:** no sign-in and no server. The app answers its own API on the phone and keeps its data there (Projects from a video on the phone, opened in the editors; Pengaturan with the Gemini key; presets, Looks, logos, fonts, the Media Library). Clips from a video or a YouTube link need transcribing and choosing Candidates with Gemini, and exporting needs rendering on the phone: those are still being built (.scratch/mobile-offline/spec.md); Local Render (trim, 9:16 crop, captions, hook, watermark on the phone) works.
+            - **On the phone, no sign-in, no server:** Jobs from a video on the phone or a YouTube link (yt-dlp with the cookies file from Pengaturan; update it there), transcribed by Whisper, Candidates chosen by Gemini (the key from Pengaturan), edited, and rendered with ffmpeg; faces, Background removal, narration (Kokoro or cloud voices) and the Agent. Long work keeps running with the screen off (a notification shows it). YouTube and Gemini need the internet; the rest runs offline. Rendering, faces and mattes need a 64-bit ARM phone. See .scratch/mobile-offline/spec.md for what differs from the server.
             - **ABIs:** arm64-v8a, armeabi-v7a, x86_64. Android 7.0 or later.
             - **Checked automatically:** type check, unit tests, and that the app opens to Home and to Local Render on an Android 14 emulator. Jobs, the editors, rendering, saving to the gallery and sharing have not been run on a device.
+
+            - **Which file:** `…-arm64.apk` for nearly every phone (64-bit ARM, smaller). The other `.apk` also runs on 32-bit ARM phones and x86_64 emulators; rendering, faces and mattes don't run on 32-bit ARM.
 
             Install: download the `.apk` on the phone, open it, and allow installing from that source.

@@ -13,6 +13,7 @@ import Vision from "../../../modules/vision";
 import { HttpError, LocalFile } from "../http";
 import { pipeDir } from "../native/faces";
 import { ffmpegRunner } from "../native/ffmpeg";
+import { beginWork } from "../native/work";
 import { joinPath, renderIo } from "../render/io";
 import { candidateMediaIds, mainTrack } from "../render/candidateModel";
 import { dataDir } from "../storage";
@@ -32,10 +33,14 @@ const MATTER_UNAVAILABLE = "Background removal isn't available in this build of 
 // renders.jobPath, here so that the render can import this module.
 const jobPath = (jobId: string, ...parts: string[]): string => joinPath(pathOf(jobs.dir(jobId).uri), ...parts);
 
-export const runner = new MatteRunner(personModel.installed, () => {
-  if (!Vision) throw new VisionUnavailable(MATTER_UNAVAILABLE);
-  return { native: Vision as unknown as VisionNative, ffmpeg: ffmpegRunner(), pipeDir: pipeDir(), model: pathOf(personModel.modelFile().uri) };
-});
+export const runner = new MatteRunner(
+  personModel.installed,
+  () => {
+    if (!Vision) throw new VisionUnavailable(MATTER_UNAVAILABLE);
+    return { native: Vision as unknown as VisionNative, ffmpeg: ffmpegRunner(), pipeDir: pipeDir(), model: pathOf(personModel.modelFile().uri) };
+  },
+  () => beginWork("mattes", "Removing the background"),
+);
 
 // source_mattes: the Matte pieces of the Job's Source, made from its video.
 export function sourceMattes(job: StoredJob): Mattes {

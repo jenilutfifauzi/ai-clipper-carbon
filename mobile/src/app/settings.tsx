@@ -1,11 +1,11 @@
 import * as DocumentPicker from "expo-document-picker";
 import { router } from "expo-router";
-import { AlertTriangle, Check, Clapperboard, KeyRound, Link2, Trash2, Upload } from "lucide-react-native";
+import { AlertTriangle, Check, Clapperboard, KeyRound, Link2, RefreshCw, Trash2, Upload } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { usesServer } from "@/lib/config";
-import { api, type AppSettings, type SettingsProvider, type VoiceSettingsUpdate } from "@/shared/api";
+import { api, type AppSettings, type SettingsProvider, type VoiceSettingsUpdate, type YtDlpInfo } from "@/shared/api";
 import { Button, Field, glass, Label, Select, T } from "@/ui/components";
 import { Page } from "@/ui/Shell";
 import { RADIUS, useTokens } from "@/ui/theme";
@@ -39,6 +39,8 @@ export default function SettingsScreen() {
   const [ttsKey, setTtsKey] = useState("");
   const [elevenlabsKey, setElevenlabsKey] = useState("");
   const [savingVoices, setSavingVoices] = useState(false);
+  const [ytDlp, setYtDlp] = useState<YtDlpInfo | null>(null);
+  const [updatingYtDlp, setUpdatingYtDlp] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -60,6 +62,21 @@ export default function SettingsScreen() {
       .finally(() => {
         if (active) setLoading(false);
       });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // The phone's own yt-dlp, which downloads YouTube links without a server.
+  useEffect(() => {
+    if (usesServer) return;
+    let active = true;
+    api
+      .getYtDlp()
+      .then((info) => {
+        if (active) setYtDlp(info);
+      })
+      .catch(() => undefined);
     return () => {
       active = false;
     };
@@ -148,6 +165,21 @@ export default function SettingsScreen() {
       setError(reason instanceof Error ? reason.message : "File cookies gagal diunggah.");
     } finally {
       setUploading(false);
+    }
+  }
+
+  async function updateYtDlp() {
+    setUpdatingYtDlp(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const updated = await api.updateYtDlp();
+      setYtDlp(updated);
+      setNotice(updated.status === "DONE" ? `yt-dlp diperbarui ke ${updated.version ?? "versi terbaru"}.` : "yt-dlp sudah versi terbaru.");
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "yt-dlp gagal diperbarui.");
+    } finally {
+      setUpdatingYtDlp(false);
     }
   }
 
@@ -456,6 +488,26 @@ export default function SettingsScreen() {
               : "Cookies disimpan di HP ini saja, tidak ditampilkan kembali, dan digunakan hanya untuk unduhan YouTube berikutnya."}
           </T>
         </View>
+        {usesServer ? null : (
+          <View style={{ gap: 8 }}>
+            <T size="sm" tone="muted">
+              {ytDlp === null ? "yt-dlp: memeriksa versi…" : ytDlp.available ? `yt-dlp ${ytDlp.version}` : `yt-dlp tidak tersedia: ${ytDlp.reason}`}
+            </T>
+            <Button
+              size="sm"
+              disabled={updatingYtDlp || !ytDlp?.available}
+              onPress={() => void updateYtDlp()}
+              leading={RefreshCw}
+              style={{ alignSelf: "flex-start" }}
+              accessibilityLabel="Perbarui yt-dlp"
+            >
+              {updatingYtDlp ? "Memperbarui…" : "Perbarui yt-dlp"}
+            </Button>
+            <T size="xs" tone="muted">
+              Jika unduhan YouTube gagal karena YouTube berubah, perbarui yt-dlp ke rilis terbaru, lalu coba lagi.
+            </T>
+          </View>
+        )}
       </View>
 
       <View style={section}>

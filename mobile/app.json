@@ -59,7 +59,8 @@
       ],
       "expo-audio",
       "expo-asset",
-      "./plugins/withoutGoogleTelemetry"
+      "./plugins/withoutGoogleTelemetry",
+      "./plugins/withExtractedNativeLibs"
     ],
     "experiments": {
       "typedRoutes": true,

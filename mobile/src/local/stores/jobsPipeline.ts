@@ -1,11 +1,11 @@
-// The Worker and the Pipeline (backend/app/worker.py, app/pipeline.py) for what the phone can run
-// yet, one Job at a time, in the order they were queued: an uploaded master file's downloading stage
-// (it is read, as UploadVideoSource does), its transcribing stage (Whisper on the phone, whisper.ts),
-// its analyzing stage (Selection, selection.ts, with the LLM called from the phone, llm.ts), and a
-// Project's opening (`_open_project`); and a Job `rendering`, whose queued Media Words, preparations
-// and Clips the render queue runs (renders.ts, rendering.py's Renders). A Job from a YouTube link stays queued:
-// it needs what a later slice brings (.scratch/mobile-offline/spec.md). A Job that finds the LLM's
-// quota used up, or the LLM busy, waits in `waiting_quota` and is queued again when its wait is over.
+// The Worker and the Pipeline (backend/app/worker.py, app/pipeline.py) on the phone, one Job at a
+// time, in the order they were queued: the downloading stage (a YouTube link fetched by yt-dlp on the
+// phone, youtube.ts; an uploaded master file read, as UploadVideoSource does), the transcribing stage
+// (the YouTube captions, or Whisper on the phone, whisper.ts), the analyzing stage (Selection,
+// selection.ts, with the LLM called from the phone, llm.ts), and a Project's opening
+// (`_open_project`); and a Job `rendering`, whose queued Media Words, preparations and Clips the
+// render queue runs (renders.ts, rendering.py's Renders). A Job that finds the LLM's quota used up,
+// or the LLM busy, waits in `waiting_quota` and is queued again when its wait is over.
 
 import * as Crypto from "expo-crypto";
 
@@ -19,12 +19,31 @@ import { jobs, mediaItems, savedTemplates } from "./jobs";
 import { probeVideo } from "./jobsMedia";
 import { makePreview } from "../render/preview";
 import { pathOf } from "./renderIo";
+import { ffmpegRunner } from "../native/ffmpeg";
+import { ytDlp } from "../native/ytdlpProvide";
+import { followJob } from "../native/work";
+import {
+  captionTrack,
+  DownloadProgress,
+  downloadedFiles,
+  downloadError,
+  finishOf,
+  fixupM3u8Args,
+  mergeArgs,
+  OutputReader,
+  parseJson3,
+  remuxArgs,
+  VIDEO_FILE,
+  withHint,
+  ytDlpArgs,
+  type Plan,
+} from "./youtube";
 import { DEFAULT_TEMPLATE, JobConflict, RUNNING, STOPPABLE, type StoredJob } from "./jobsModel";
 import { llmChoice, llmFor, llmName, Overloaded, PacedLlm, QuotaExceeded, requestInterval, sleep, type ScoreResponse } from "./llm";
 import * as media from "./media";
 import { MediaWordsFailed, mediaWords } from "./mediaWords";
 import { keepReviewed, keptScores, quotaWait, reviewedCount, select, SELECTION, snap } from "./selection";
-import { llmSettings, savedWhisperModel } from "./settings";
+import { llmSettings, savedWhisperModel, youtubeCookiesFile } from "./settings";
 import {
   chunkProgress,
   DECODING_MESSAGE,
@@ -37,7 +56,6 @@ import {
 import { runRenders } from "./renders";
 import { transcriber, TranscriptionStopped, type Decoded } from "./whisper";
 
-export const URL_JOBS_UNAVAILABLE = "Making clips from a YouTube link isn't available on the phone yet: the Job waits here until it is.";
 // The statuses in which a Job's videos' Media Words can be queued (rendering.RENDERABLE).
 const RENDERABLE: ReadonlySet<string> = new Set(["review", "rendering"]);
 
@@ -57,6 +75,10 @@ const paced = new PacedLlm();
 // Whether the Worker is running a Job (settings can't change meanwhile, as on the server).
 export const workerBusy = (): boolean => current !== null;
 
+// Whether yt-dlp is downloading for a Job (yt-dlp can't be updated meanwhile).
+let downloading = false;
+export const ytDlpBusy = (): boolean => downloading;
+
 export function submit(jobId: string): void {
   if (!queue.includes(jobId)) queue.push(jobId);
   // Run after the request that queued it has answered, as the server's worker does.
@@ -67,12 +89,15 @@ async function drain(): Promise<void> {
   if (current !== null) return;
   while (queue.length) {
     current = queue.shift()!;
+    // The foreground service holds the app awake while this Job is in a stage (native/work.ts).
+    const work = followJob(current);
     try {
       await run(current);
     } catch (error) {
       console.error("local backend: Job", current, error);
     } finally {
       stops.delete(current);
+      work.end();
       current = null;
     }
   }
@@ -148,10 +173,6 @@ async function run(jobId: string): Promise<void> {
   let job = jobs.find(jobId);
   if (job?.status === "rendering") return runRenders(jobId);
   if (job === null || !(job.status === "queued" || RUNNING.has(job.status))) return;
-  if (job.upload === null) {
-    if (job.message !== URL_JOBS_UNAVAILABLE) jobs.update(jobId, { message: URL_JOBS_UNAVAILABLE });
-    return;
-  }
   const stages: Stage[] =
     job.project !== null
       ? [
@@ -188,7 +209,8 @@ async function run(jobId: string): Promise<void> {
         await waitForLlm(jobId, error);
         return;
       }
-      const message = (error instanceof Error && error.message) || String(error);
+      let message = (error instanceof Error && error.message) || String(error);
+      if (stage === "downloading" && job!.upload === null) message = withHint(message);
       jobs.update(jobId, { status: "error", error: message, message: null, quota: null });
       return;
     }
@@ -209,9 +231,11 @@ function done(job: StoredJob, stage: StoredJob["status"]): boolean {
   return false;
 }
 
-// The uploaded master file, read for its metadata: the Job's Source.
+// The Job's Source: the video of its YouTube link (`fetchYoutube`), or the uploaded master file,
+// read for its metadata (Pipeline._download).
 async function download(job: StoredJob): Promise<StoredJob> {
-  const name = job.upload!.file;
+  if (job.upload === null) return fetchYoutube(job);
+  const name = job.upload.file;
   const video = jobs.file(job.id, name);
   if (!video.exists) throw new Error(`The uploaded file ${name} is missing: upload it again in a new Job`);
   const probed = await probeVideo(video.uri, name);
@@ -222,6 +246,103 @@ async function download(job: StoredJob): Promise<StoredJob> {
   const preview = probed.playable ? null : await playableCopy(job, name, metadata, `${probed.codec} video`);
   const source: Source = { video: name, caption_track: null, metadata, preview };
   return jobs.update(job.id, { source });
+}
+
+// YtDlpVideoSource.fetch on the phone: yt-dlp writes the video's formats and its json3 auto-caption
+// track into the Job's directory, its progress recorded on the Job in whole percents (Pipeline._reporter);
+// the formats are then made into source.mp4 with FFmpegKit (youtube.ts), and the video read for its
+// metadata as an upload's is. YouTube's videos are H.264 where it has them, else VP9 or AV1: one this
+// phone can't play gets a preview copy, as an upload does. A stop kills yt-dlp; a Retry resumes the
+// formats' partial files, as yt-dlp does on the server.
+async function fetchYoutube(job: StoredJob): Promise<StoredJob> {
+  const dir = pathOf(jobs.dir(job.id).uri).replace(/\/$/, "");
+  const cookies = youtubeCookiesFile();
+  let reported: number | null = null;
+  const progress = new DownloadProgress((fraction) => {
+    const percent = Math.round(100 * fraction);
+    if (percent === reported || stops.has(job.id)) return;
+    reported = percent;
+    jobs.update(job.id, { progress: percent });
+  });
+  const reader = new OutputReader(progress);
+  const controller = new AbortController();
+  aborts.set(job.id, controller);
+  downloading = true;
+  let result;
+  try {
+    await freshenYtDlp(job);
+    result = await ytDlp.run(
+      job.url,
+      ytDlpArgs({ dest: dir, language: job.options.language, cookies: cookies && pathOf(cookies) }),
+      (line) => {
+        try {
+          reader.line(line);
+        } catch (error) {
+          console.warn(`local backend: Job ${job.id}: unreadable yt-dlp line ${JSON.stringify(line)}`, error);
+        }
+      },
+      controller.signal,
+    );
+  } finally {
+    downloading = false;
+    aborts.delete(job.id);
+  }
+  if (result.cancelled || stops.has(job.id)) throw new JobStopped();
+  if (result.code !== 0) throw new Error(downloadError(result.error, result.code));
+  if (reader.plan === null || !reader.plan.formats.length) throw new Error(`yt-dlp finished without writing ${VIDEO_FILE}`);
+  await finishVideo(job, dir, reader.plan);
+
+  const video = jobs.file(job.id, VIDEO_FILE);
+  if (!video.exists) throw new Error(`yt-dlp finished without writing ${VIDEO_FILE}`);
+  const probed = await probeVideo(video.uri, VIDEO_FILE);
+  checkStop(job.id);
+  const metadata = { duration: probed.duration, fps: probed.fps, width: probed.width, height: probed.height, codec: probed.codec };
+  const track = captionTrack((name) => jobs.file(job.id, name).exists, job.options.language);
+  const preview = probed.playable ? null : await playableCopy(job, VIDEO_FILE, metadata, `${probed.codec} video`);
+  const source: Source = { video: VIDEO_FILE, caption_track: track, metadata, preview };
+  return jobs.update(job.id, { source });
+}
+
+// The downloaded formats made into source.mp4 with FFmpegKit, as yt-dlp's post-processors make it on
+// the server (youtube.ts): merged, remuxed, or fixed from HLS's MPEG-TS; the formats' files deleted
+// after, as yt-dlp deletes them. When they are gone and source.mp4 is there, yt-dlp found it made by
+// an earlier run, and it is kept.
+async function finishVideo(job: StoredJob, dir: string, plan: Plan): Promise<void> {
+  const finish = finishOf(plan);
+  if (finish.kind === "none") return;
+  const parts = downloadedFiles(plan).map((name) => jobs.file(job.id, name));
+  const video = jobs.file(job.id, VIDEO_FILE);
+  if (parts.some((part) => !part.exists)) {
+    if (video.exists) return;
+    throw new Error(`yt-dlp finished without writing ${parts.filter((part) => !part.exists).map((part) => part.name).join(", ")}`);
+  }
+  const temp = jobs.file(job.id, "source.temp.mp4");
+  const target = finish.kind === "remux" ? video : temp;
+  const args =
+    finish.kind === "merge"
+      ? mergeArgs(dir, plan, pathOf(target.uri))
+      : finish.kind === "remux"
+        ? remuxArgs(pathOf(parts[0].uri), pathOf(target.uri))
+        : fixupM3u8Args(pathOf(parts[0].uri), plan.formats[0], pathOf(target.uri));
+  const controller = new AbortController();
+  aborts.set(job.id, controller);
+  let result;
+  try {
+    result = await ffmpegRunner().ffmpeg(args, { signal: controller.signal });
+  } finally {
+    aborts.delete(job.id);
+  }
+  checkStop(job.id);
+  if (result.code !== 0) {
+    if (target.exists) target.delete();
+    const last = result.log.trim().split("\n").at(-1) ?? "";
+    throw new Error(`ffmpeg failed while ${finish.kind === "merge" ? "merging the formats" : "remuxing the video"}: ${last}`);
+  }
+  if (target !== video) {
+    if (video.exists) video.delete();
+    target.moveSync(video);
+  }
+  if (finish.kind !== "fixup") for (const part of parts) if (part.exists) part.delete();
 }
 
 // Make the Job's preview copy (Pipeline._preview), its progress shown on the Job; stopped with the Job.
@@ -236,7 +357,7 @@ async function playableCopy(job: StoredJob, name: string, metadata: Source["meta
       const percent = Math.floor(done * 100);
       if (percent !== reported) {
         reported = percent;
-        jobs.update(job.id, { progress: percent / 100 });
+        jobs.update(job.id, { progress: percent });
       }
     }, undefined, aborter.signal);
     const elapsed = (Date.now() - began) / 1000;
@@ -248,11 +369,27 @@ async function playableCopy(job: StoredJob, name: string, metadata: Source["meta
   }
 }
 
-// A whole-episode transcription on the phone (Pipeline._transcribe_locally; an upload has no caption
-// track): Whisper's model fetched first if it isn't here, the sound decoded, then each chunk heard in
-// turn. The Transcript is saved whole, as the stage's last step, so that a stopped or failed run
-// starts over and a Retry after it skips the stage (`done`).
+// The Transcript from the YouTube captions yt-dlp fetched (transcript.parse_json3), unless there are
+// none in the Job's language or the owner asked to transcribe locally (Pipeline._transcribe).
 async function transcribe(job: StoredJob): Promise<StoredJob> {
+  const source = job.source!;
+  if (source.caption_track === null || job.options.transcribe_locally) return transcribeLocally(job);
+  jobs.saveTranscript(job.id, parseJson3(jobs.file(job.id, source.caption_track).textSync(), job.options.language));
+  return job;
+}
+
+// Why the whole episode is transcribed locally, as the Job is told (Pipeline._transcribe_locally).
+function localReason(job: StoredJob): string {
+  if (job.upload) return "an uploaded file has no captions";
+  if (job.source!.caption_track) return "YouTube captions ignored";
+  return `no '${job.options.language}' YouTube captions`;
+}
+
+// A whole-episode transcription on the phone (Pipeline._transcribe_locally): Whisper's model fetched
+// first if it isn't here, the sound decoded, then each chunk heard in turn. The Transcript is saved
+// whole, as the stage's last step, so that a stopped or failed run starts over and a Retry after it
+// skips the stage (`done`).
+async function transcribeLocally(job: StoredJob): Promise<StoredJob> {
   const source = job.source!;
   const model = savedWhisperModel();
   const parts: Word[][] = [];
@@ -270,7 +407,7 @@ async function transcribe(job: StoredJob): Promise<StoredJob> {
     jobs.update(job.id, { progress: 0, message: DECODING_MESSAGE });
     audio = await transcriber.decode(jobs.file(job.id, source.video).uri, reporter(job.id, (fraction) => 100 * fraction));
     checkStop(job.id);
-    job = jobs.update(job.id, { progress: 0, message: transcribingMessage("an uploaded file has no captions") });
+    job = jobs.update(job.id, { progress: 0, message: transcribingMessage(localReason(job)) });
     for await (const [start, end] of transcriber.chunks(audio)) {
       checkStop(job.id);
       const duration = audio.duration;
@@ -468,4 +605,18 @@ async function openProject(job: StoredJob): Promise<StoredJob> {
   jobs.changeCandidates(job.id, (_, previous) => [previous.length ? previous : fresh, null]);
   jobs.saveTranscript(job.id, transcript);
   return jobs.get(job.id);
+}
+
+// The yt-dlp the app ships goes stale as YouTube changes (the bundled one finds only 360p): before
+// the first download on this phone, update it once, as the owner would with "Perbarui yt-dlp". A
+// failed update is no reason to stop: the download then tries with the yt-dlp there is.
+async function freshenYtDlp(job: StoredJob): Promise<void> {
+  try {
+    const { updated } = await ytDlp.version();
+    if (updated) return;
+    jobs.update(job.id, { message: "Updating yt-dlp before its first download on this phone." });
+    await ytDlp.update("stable");
+  } catch (error) {
+    console.warn(`local backend: Job ${job.id}: couldn't update yt-dlp`, error);
+  }
 }

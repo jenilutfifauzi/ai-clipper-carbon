@@ -14,6 +14,7 @@
 import type { Candidate, Clip, RenderedClip, Word } from "@/shared/api";
 
 import { ffmpegRunner } from "../native/ffmpeg";
+import { followJob } from "../native/work";
 import { MEASURED_DIR } from "../render/audioEffects";
 import { ANALYSIS_DIR, analysisFile, FACE_MODEL, faceSize, NO_FACE_MODEL, sceneCommand, scenesOf, type ClipAnalysis } from "../render/analysis";
 import type { FrameFaces } from "../render/planner";
@@ -181,6 +182,8 @@ export function missingMediaWords(job: StoredJob, candidate: Candidate): media.M
 export async function runRenders(jobId: string): Promise<void> {
   recover(jobId);
   let count = 0;
+  // Kept running in the background (the foreground service), showing the Job's progress.
+  const work = followJob(jobId);
   try {
     for (;;) {
       const started = next(jobId, count);
@@ -200,6 +203,7 @@ export async function runRenders(jobId: string): Promise<void> {
     }
   } finally {
     await transcriber.release(); // frees Whisper's memory, if a Clip was transcribed
+    work.end();
   }
 }
 

@@ -2042,6 +2042,17 @@ export interface AppSettingsUpdate {
   thinking: boolean;
 }
 
+// The phone's yt-dlp (GET /system/yt-dlp): its version, or why it isn't in this build.
+export interface YtDlpInfo {
+  available: boolean;
+  version: string | null;
+  reason: string | null;
+}
+
+export interface YtDlpUpdate extends YtDlpInfo {
+  status: "DONE" | "ALREADY_UP_TO_DATE";
+}
+
 export const api = {
   getSettings: () => request<AppSettings>("/settings"),
   saveSettings: (settings: AppSettingsUpdate) =>
@@ -2058,6 +2069,9 @@ export const api = {
     return request<AppSettings>("/settings/youtube-cookies", { method: "POST", body });
   },
   deleteYoutubeCookies: () => request<void>("/settings/youtube-cookies", { method: "DELETE" }),
+  // The phone's only: the yt-dlp it downloads YouTube links with, and its update to the latest release.
+  getYtDlp: () => request<YtDlpInfo>("/system/yt-dlp"),
+  updateYtDlp: () => request<YtDlpUpdate>("/system/yt-dlp/update", { method: "POST", body: JSON.stringify({ channel: "stable" }) }),
   // Newest first: a page of `limit`, the one before the Job created at `before` (the last listed);
   // with `project`, only the Projects (true) or only the clipper's Jobs (false).
   listJobs: (page: { limit: number; before?: string; project?: boolean }) => {

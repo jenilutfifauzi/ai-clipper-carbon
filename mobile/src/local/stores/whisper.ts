@@ -11,7 +11,6 @@
 // separate MLX worker can, and it is stopped by `stop`.
 
 import { Directory, DownloadTask, File, Paths } from "expo-file-system";
-import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
 // whisper.rn's package exports name no "." entry, only "./*": "whisper.rn/index" is its index for
 // Metro (its src) and, through tsconfig's paths, for tsc (its built types; its src doesn't typecheck
 // under this app's settings).
@@ -20,8 +19,10 @@ import type { WhisperContext, WhisperVadContext } from "whisper.rn/index";
 import type { Word } from "@/shared/api";
 
 import AudioDecoder from "../../../modules/audio-decoder";
+import { beginWork, type WorkHandle } from "../native/work";
 import { dataDir, ensureDir, removeDir } from "../storage";
 import {
+  chunkProgress,
   CHUNK_SECS,
   needsCut,
   partAction,
@@ -44,8 +45,10 @@ export const modelFile = (model: WhisperModel) => new File(modelsDir(), `${model
 
 // How many times a download that fails is taken up again before the Job fails (whisper_model.ATTEMPTS).
 const ATTEMPTS = 3;
-// The screen is kept on from `prepare` to `release`: Android may pause an app whose screen sleeps.
-const KEEP_AWAKE = "ai-clipper-transcription";
+// From `prepare` to `release` a Work (native/work.ts) keeps the app running with the screen off or in
+// the background: the foreground service and its partial wake lock. The screen isn't kept on any more:
+// whisper.cpp runs on the CPU (no GPU), which the wake lock keeps awake, and a dark screen saves the
+// battery and heat a long transcription costs.
 
 // whisper.rn, loaded on first use: the app opens whatever becomes of its native side.
 const whisperRn = () => import("whisper.rn/index");
@@ -82,15 +85,25 @@ class PhoneTranscriber {
   private download: AbortController | null = null;
   private abortWhisper: (() => Promise<void>) | null = null;
   private scratch: Directory | null = null;
+  // Begun by `prepare`, ended by `release`; it shows the step running and is idle between steps.
+  private work: WorkHandle | null = null;
 
   // Have Whisper's model and the VAD's at hand, downloading what isn't (whisper_model.fetch): into a
   // `.part` file, taken up where it stopped after a failure, a stop or a restart, and installed once
   // it has all its bytes. `downloading` is told the bytes arrived and the total.
   async prepare(model: WhisperModel, downloading: (arrived: number, total: number | null) => void): Promise<void> {
     const generation = this.generation;
-    activateKeepAwakeAsync(KEEP_AWAKE).catch(() => undefined);
-    await this.fetch(VAD_MODEL, () => undefined, generation);
-    await this.fetch(model, downloading, generation);
+    this.work ??= beginWork("whisper", "Transcribing");
+    const work = this.work;
+    try {
+      await this.fetch(VAD_MODEL, () => undefined, generation);
+      await this.fetch(model, (arrived, total) => {
+        work.update({ title: "Downloading the Whisper model", fraction: total ? arrived / total : null, text: null });
+        downloading(arrived, total);
+      }, generation);
+    } finally {
+      work.idle();
+    }
   }
 
   // Whether the model is downloaded whole.
@@ -150,7 +163,12 @@ class PhoneTranscriber {
     const generation = this.generation;
     const scratch = this.scratchDir();
     const file = new File(scratch, "audio.wav");
-    const subscription = AudioDecoder.addListener("onDecodeProgress", ({ progress }) => onProgress(progress));
+    const work = this.work;
+    work?.update({ title: "Transcribing", fraction: 0, text: "Reading the sound" });
+    const subscription = AudioDecoder.addListener("onDecodeProgress", ({ progress }) => {
+      work?.progress(progress);
+      onProgress(progress);
+    });
     try {
       const decoded = await AudioDecoder.decodeToWavAsync(uri, file.uri, start, end);
       this.check(generation);
@@ -161,6 +179,7 @@ class PhoneTranscriber {
       throw error;
     } finally {
       subscription.remove();
+      work?.idle();
     }
   }
 
@@ -199,21 +218,29 @@ class PhoneTranscriber {
     const speech = speechRanges(segments, last - first);
     if (!speech.length) return { words: [], speech: 0 };
     const joined = await this.slice(audio, "speech.wav", speech.flatMap(([begin, finish]) => [first + begin, first + finish]), generation);
-    const context = await this.whisperContext(model, generation);
-    const task = context.transcribe(joined.uri, {
-      language: whisperLanguage(language),
-      // One token per result segment, each with its own times (whisper.cpp's word timestamps):
-      // wordsOfPieces joins the tokens into Words.
-      maxLen: 1,
-      tokenTimestamps: true,
-      onProgress: (percent) => onProgress(percent / 100),
-    });
-    this.abortWhisper = task.stop;
+    const work = this.work;
+    // How far into the whole sound (the episode, or the Clip's) Whisper has got.
+    const shown = (fraction: number) => work?.update({ title: "Transcribing", fraction: chunkProgress(start, end, fraction, audio.duration) / 100, text: null });
+    shown(0);
     let result;
     try {
+      const context = await this.whisperContext(model, generation);
+      const task = context.transcribe(joined.uri, {
+        language: whisperLanguage(language),
+        // One token per result segment, each with its own times (whisper.cpp's word timestamps):
+        // wordsOfPieces joins the tokens into Words.
+        maxLen: 1,
+        tokenTimestamps: true,
+        onProgress: (percent) => {
+          shown(percent / 100);
+          onProgress(percent / 100);
+        },
+      });
+      this.abortWhisper = task.stop;
       result = await this.guard(generation, task.promise);
     } finally {
       this.abortWhisper = null;
+      work?.idle();
     }
     if (result.isAborted) throw new TranscriptionStopped();
     return {
@@ -240,7 +267,8 @@ class PhoneTranscriber {
     const vad = this.vad;
     this.whisper = null;
     this.vad = null;
-    deactivateKeepAwake(KEEP_AWAKE).catch(() => undefined);
+    this.work?.end();
+    this.work = null;
     if (this.scratch) {
       try {
         removeDir(this.scratch);

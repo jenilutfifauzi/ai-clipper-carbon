@@ -22,7 +22,7 @@ The backend (`backend/app`, ~33k lines of Python) needs, besides FastAPI and SQL
 | Narration / voices (`kokoro.py`, `narration.py`) | sherpa-onnx Kokoro | **sherpa-onnx Kokoro** (the same model), in the app's own module (`modules/kokoro-tts`, slice 6) |
 | Faces, people, mattes (`person_model.py`, `matte.py`, Split layouts) | mediapipe, onnxruntime, opencv | **ML Kit** face detection / subject segmentation, or MediaPipe Tasks for Android |
 | Storage (`storage.py`, `database.py`) | SQLite + files on disk | **expo-sqlite** + **expo-file-system** |
-| YouTube URLs (`references.py`) | yt-dlp | **youtubedl-android** (yt-dlp + Python + FFmpeg packaged for Android, as Seal and YTDLnis use; yt-dlp updatable in the app), with the owner's cookies file. Needs the internet, like Gemini |
+| YouTube URLs (`video_source.py`, `references.py`) | yt-dlp | **youtubedl-android** (yt-dlp + Python packaged for Android, as Seal and YTDLnis use; yt-dlp updatable in the app), with the owner's cookies file; its formats merged by FFmpegKit. Needs the internet, like Gemini. Done (slice 8) |
 
 Running the Python backend inside the APK (Chaquopy) was considered and set aside: faster-whisper
 (CTranslate2), mediapipe and opencv-contrib 5 have no known Android builds, ffmpeg would still have to
@@ -156,6 +156,50 @@ so the 30k ported UI lines stay as they are. `NativeEventSource` streams become 
    (`/narrations/{id}/events`); no Thread migration from the single-chat files (the phone never had
    them). Untested: live calls to the providers' APIs (only scripted streams).
 
+Running in the background (2026-12-01, pending the CI build): long work (a Job's stages, render runs,
+Whisper, the model downloads, Narrations, Mattes) begins a Work (`src/local/native/work.ts`,
+reference-counted by `workTracker.ts`), which keeps `modules/work-service`'s foreground service
+(mediaProcessing on Android 15+, dataSync on 10–14; a partial wake lock; a low-importance ongoing
+notification, "Transcribing · 42%", a tap opens the app) running until a moment after the last ends;
+POST_NOTIFICATIONS is asked once, the first time work starts. Replaces whisper.ts's keep-awake.
+
+8. **YouTube links.** yt-dlp on the phone.
+   Done (2026-12-01), pending the CI build and a run on a phone: `modules/yt-dlp` (Kotlin) runs
+   youtubedl-android `io.github.junkfood02.youtubedl-android:library:0.18.1` (Maven Central, the
+   maintained releases of yausername/youtubedl-android; JitPack's builds fail since 0.14.0): Python
+   3.12, QuickJS (yt-dlp's JavaScript runtime for YouTube) and yt-dlp 2025.11.12, initialised as the
+   module is created (Python unpacked into noBackupFilesDir), each run on a thread of its own, its
+   stdout sent line by line, cancelled by process id on Stop. Its executables run from
+   nativeLibraryDir, so the app extracts its native libraries (`plugins/withExtractedNativeLibs.js`:
+   `expo.useLegacyPackaging=true`). Its `ffmpeg` module is left out (35.6 MB per ABI; its file
+   names don't collide with FFmpegKit's, but the app has FFmpegKit): without ffmpeg yt-dlp downloads
+   the formats it chose as separate files (`--no-abort-on-error`, the command line's default, makes
+   "merging … but ffmpeg is not installed" a warning), and `stores/jobsPipeline.ts` merges them with
+   FFmpegKit using the arguments yt-dlp's FFmpegMergerPP runs (or FFmpegVideoRemuxerPP's for a single
+   non-mp4 format, FFmpegFixupM3u8PP's for an HLS mp4) into `source.mp4`, as the backend's
+   VIDEO_FILE. `stores/youtube.ts` gives yt-dlp the backend's options as arguments (format, format
+   sort, merge format, `source.%(ext)s`, json3 auto-captions in `<lang>-orig`/`<lang>` as escaped
+   regexes, no playlists, `--cookies` with the uploaded cookies file; youtubedl-android adds
+   `--cache-dir` in the app's cache, `--js-runtimes quickjs:…` and its `--ffmpeg-location`), has it
+   print the chosen formats at `before_dl` and each progress report as JSON, and reads them with
+   DownloadProgress's rules (progress in whole percents, as Pipeline._reporter); a failure is
+   yt-dlp's first ERROR with the hint to update yt-dlp in Pengaturan. The video is read for its
+   metadata as an upload is (and gets a preview copy if this phone can't play it); the transcribing
+   stage parses the json3 captions (parse_json3) when there are some in the Job's language and
+   "transcribe locally" is off, else Whisper runs with the server's reasons. A phone-only GET
+   /system/yt-dlp (its version) and POST /system/yt-dlp/update (the latest stable release from
+   GitHub; refused while a download runs) back the "Perbarui yt-dlp" button under Cookies YouTube in
+   Pengaturan. Checked against the backend's own code by `test/fixtures/make_youtube_fixture.py`:
+   the phone's arguments parsed by yt-dlp's parse_options into the backend's options, the lines
+   yt-dlp prints from them, DownloadProgress's reports, the merger's, remuxer's and fixup's ffmpeg
+   commands, the caption track and parse_json3; and, on a computer, a real download with the phone's
+   arguments and no ffmpeg (two formats, then merged by the same arguments). Not ported: few-shot
+   examples (no Reference Set on the phone, as in slice 3). The bundled yt-dlp (2025.11.12) found
+   only YouTube's 360p format 18 in that check where 2026.08.19 found the 1080p-and-below DASH
+   formats: update yt-dlp in Pengaturan after installing. Size: about 15 MB of native libraries per
+   ABI (Python 14.3 MB, QuickJS 0.9 MB on arm64) and 3.2 MB of yt-dlp, plus Python unpacked on the
+   phone; the APK's native libraries are now compressed (and extracted at install).
+
 ## What will be lost or weaker offline
 
 - YouTube links and Gemini need the internet; a Job from a video on the phone transcribes offline.
@@ -165,7 +209,8 @@ so the 30k ported UI lines stay as they are. `NativeEventSource` streams become 
 
 ## Sources
 
-- youtubedl-android: https://github.com/yausername/youtubedl-android
+- youtubedl-android: https://github.com/yausername/youtubedl-android ,
+  https://repo1.maven.org/maven2/io/github/junkfood02/youtubedl-android/
 
 - whisper.rn: https://github.com/mybigday/whisper.rn
 - llama.rn: https://www.npmjs.com/package/llama.rn/

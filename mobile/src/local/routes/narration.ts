@@ -8,6 +8,7 @@ import { Directory, File } from "expo-file-system";
 import { stream } from "../events";
 import { HttpError, LocalFile, del, get, post, put, type Request } from "../http";
 import { ffmpegRunner } from "../native/ffmpeg";
+import { beginWork } from "../native/work";
 import { dataDir } from "../storage";
 import { Invalid, bool, float, language, nullable, object, optional, required, str, validate, type Schema } from "../stores/libraryValidation";
 import { KokoroBusy, kokoroModel, kokoroSpeech } from "../stores/kokoro";
@@ -24,6 +25,7 @@ import {
   NarrationNotFound,
   NarrationRefused,
   NarrationRunner,
+  READING,
   VOICE_SAMPLES_DIR,
 } from "../stores/narration";
 import { pathOf, uriOf } from "../stores/renderIo";
@@ -207,7 +209,9 @@ post(
   async (request) => {
     const asked = body(request, narrationBody);
     try {
-      return { id: await narrations.start(asked) };
+      const id = await narrations.start(asked);
+      followNarration(id);
+      return { id };
     } catch (error) {
       if (error instanceof NarrationRefused) throw new HttpError(422, error.message);
       if (error instanceof NarrationBusy) throw new HttpError(409, error.message);
@@ -216,6 +220,25 @@ post(
   },
   202,
 );
+
+// A Work (native/work.ts) while the Narration is made, so that it goes on in the background: "Narrating
+// · 40%" as its sentences are read, its stage under it.
+function followNarration(id: string): void {
+  const work = beginWork(`narration-${id}`, "Narrating");
+  try {
+    narrations.listen(id, ([name, data]) => {
+      if (name === "progress") {
+        const { stage, done, of } = data as { stage: string; done: number; of: number };
+        work.progress(stage === READING && of > 0 ? done / of : null, stage);
+      } else {
+        work.end();
+      }
+    });
+  } catch (error) {
+    work.end();
+    throw error;
+  }
+}
 
 // The Narration's progress, then its outcome (`done` with its Media Library item, `failed` with the
 // message, or `cancelled`), and the stream ends. Opened late, it still tells it all. An unknown one is

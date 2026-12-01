@@ -21,6 +21,7 @@
 import { Directory, DownloadTask, File } from "expo-file-system";
 
 import KokoroTts from "../../../modules/kokoro-tts";
+import { beginWork, type WorkHandle } from "../native/work";
 import { dataDir, ensureDir, removeDir } from "../storage";
 import { KOKORO_VOICES, KOKORO_VOICE_LIST, noKokoroVoice, SpeechError, type Voice, type VoiceEngine } from "./voices";
 
@@ -61,6 +62,8 @@ interface Download {
   cancelled: boolean;
   aborter: AbortController;
   running: boolean;
+  // Keeps the download, check and unpacking running in the background (native/work.ts).
+  work?: WorkHandle;
 }
 
 class KokoroModel {
@@ -183,12 +186,15 @@ class KokoroModel {
 
   private progress(run: Download, done: number): void {
     if (this.download === run && this.stateNow === "downloading") this.done = done;
+    run.work?.progress(done / KOKORO_BYTES);
   }
 
   private async run(run: Download): Promise<void> {
+    run.work = beginWork("kokoro", "Downloading Kokoro");
     try {
       ensureDir(modelsDir());
       await this.fetch(run);
+      run.work.progress(null, "Checking and unpacking");
       await this.check();
       if (run.cancelled) throw new DownloadCancelled();
       await this.install();
@@ -209,6 +215,7 @@ class KokoroModel {
       } catch (error) {
         console.warn("kokoro: the staging folder wasn't removed", error);
       }
+      run.work.end();
     }
   }
 

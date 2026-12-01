@@ -9,6 +9,7 @@
 import { CryptoDigestAlgorithm, digest } from "expo-crypto";
 import { DownloadTask, File } from "expo-file-system";
 
+import { beginWork } from "../native/work";
 import { dataDir, ensureDir } from "../storage";
 import { partAction } from "./transcription";
 
@@ -109,6 +110,7 @@ function end(run: Download, ended: DownloadState, said: string | null = null): v
 
 async function fetchModel(run: Download): Promise<void> {
   const part = partFile();
+  const work = beginWork("person-model", "Downloading the person model");
   try {
     ensureDir(modelsDir());
     const action = partAction(part.exists ? part.size : null, PERSON_MODEL_BYTES);
@@ -117,6 +119,7 @@ async function fetchModel(run: Download): Promise<void> {
       const options = {
         onProgress: ({ bytesWritten }: { bytesWritten: number }) => {
           if (current === run && state === "downloading") done = bytesWritten;
+          work.progress(bytesWritten / PERSON_MODEL_BYTES);
         },
         signal: run.controller.signal,
       };
@@ -133,6 +136,7 @@ async function fetchModel(run: Download): Promise<void> {
       }
     }
     if (run.controller.signal.aborted) throw new Cancelled();
+    work.progress(null, "Checking the download");
     const bytes = await part.bytes();
     const hash = Array.from(new Uint8Array(await digest(CryptoDigestAlgorithm.SHA256, bytes)), (byte) => byte.toString(16).padStart(2, "0")).join("");
     if (hash !== PERSON_MODEL_SHA256) {
@@ -148,5 +152,7 @@ async function fetchModel(run: Download): Promise<void> {
   } catch (error) {
     if (error instanceof Cancelled) end(run, "absent");
     else end(run, "failed", (error as Error).message.startsWith(NAME) ? (error as Error).message : `${NAME} couldn't be downloaded: ${(error as Error).message}`);
+  } finally {
+    work.end();
   }
 }

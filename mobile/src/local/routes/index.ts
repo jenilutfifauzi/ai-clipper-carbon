@@ -8,5 +8,6 @@ import "./ffmpeg";
 import "./narration";
 import "./mattes";
 import "./agent";
+import "./ytdlp";
 // Last: what isn't ported yet answers 501, after every route that is.
 import "./unavailable";

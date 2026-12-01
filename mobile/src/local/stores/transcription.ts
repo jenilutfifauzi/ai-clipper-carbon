@@ -268,7 +268,7 @@ export const DECODING_MESSAGE = "Reading the episode's sound for Whisper.";
 
 // While it transcribes: why it is transcribed here, and what the phone needs meanwhile.
 export function transcribingMessage(reason: string): string {
-  return `Transcribing the whole episode on the phone (${reason}). Keep the app open until it's done: on a phone it can take longer than the episode itself.`;
+  return `Transcribing the whole episode on the phone (${reason}). It carries on with the screen off (see the notification); on a phone it can take longer than the episode itself.`;
 }
 
 // The Job's progress, in percent with one decimal, at `fraction` of the chunk from `start` to `end`

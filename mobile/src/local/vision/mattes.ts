@@ -394,7 +394,15 @@ class Lock {
 
 // The app's Matte maker (matte.py's MatteRunner): the pieces the editor asks for, one at a time, in the
 // background, latest request first; and those a render needs, made in its turn. `installed()` says
-// whether the person model is downloaded; `seams()` gives what making needs (or throws why it can't).
+// whether the person model is downloaded; `seams()` gives what making needs (or throws why it can't);
+// `work()`, when given, is begun while the asked-for pieces are made and ended once none is left (the
+// app's foreground service, native/work.ts; a render's pieces are made under the render's).
+// What the MatteRunner tells of the pieces it makes in the background: how far the one being made is.
+export interface MatteWork {
+  progress(done: number): void;
+  end(): void;
+}
+
 export class MatteRunner {
   readonly version = MATTER_VERSION;
   private requests: Wanted[][] = [];
@@ -405,10 +413,12 @@ export class MatteRunner {
 
   private readonly installed: () => boolean;
   private readonly seams: () => MatteSeams;
+  private readonly work: () => MatteWork;
 
-  constructor(installed: () => boolean, seams: () => MatteSeams) {
+  constructor(installed: () => boolean, seams: () => MatteSeams, work: () => MatteWork = () => ({ progress: () => {}, end: () => {} })) {
     this.installed = installed;
     this.seams = seams;
+    this.work = work;
   }
 
   ready(): boolean {
@@ -555,6 +565,7 @@ export class MatteRunner {
 
   // Make the pieces asked for, latest request first, until none is left.
   private async run(): Promise<void> {
+    const work = this.work();
     try {
       for (;;) {
         while (this.requests.length && !this.requests[this.requests.length - 1].length) this.requests.pop();
@@ -562,8 +573,10 @@ export class MatteRunner {
         const [mattes, subject, piece] = this.requests[this.requests.length - 1].shift()!;
         const target = await mattes.path(subject, this.version, piece);
         this.making = [target, 0.0];
+        work.progress(0);
         const report = (done: number) => {
           if (this.making !== null && this.making[0] === target) this.making = [target, pyRound(done, 3)];
+          work.progress(done);
         };
         try {
           await this.one.run(async () => {
@@ -587,6 +600,7 @@ export class MatteRunner {
       }
     } finally {
       this.running = false;
+      work.end();
     }
   }
 }
