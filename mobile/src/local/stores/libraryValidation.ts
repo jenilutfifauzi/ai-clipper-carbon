@@ -603,6 +603,9 @@ export const templateBody = object(
 );
 
 // settings_api.py's SettingsUpdate.
+// PUT /settings/whisper-model's body (the phone's only).
+export const whisperModelUpdate = object("WhisperModelUpdate", { model: required(str({ min: 1, max: 80 })) }, { kind: "model" });
+
 export const settingsUpdate = object(
   "SettingsUpdate",
   {

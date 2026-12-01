@@ -1,6 +1,6 @@
 // The Jobs, Candidates and Revisions routes of backend/app/api.py, their event streams, and the Job
 // files the server serves under /media, answered by the local backend (src/local/stores/jobs*.ts,
-// candidates.ts, revisions.ts). What needs a later slice (transcription, the LLM, ffmpeg's renders and
+// candidates.ts, revisions.ts, mediaWords.ts). What needs a later slice (the LLM, ffmpeg's renders and
 // previews) answers 501 with what isn't available yet.
 
 import { File, Paths } from "expo-file-system";
@@ -47,7 +47,10 @@ import {
   type FieldError,
   type StoredJob,
 } from "../stores/jobsModel";
-import { resume, resumeInterrupted, retry, stop, submit } from "../stores/jobsPipeline";
+import { hasMediaWords, mediaLanguage, resume, resumeInterrupted, retry, stop, submit, transcribeMedia } from "../stores/jobsPipeline";
+import * as media from "../stores/media";
+import { mediaWords } from "../stores/mediaWords";
+import { savedWhisperModel } from "../stores/settings";
 import { changedParts, editOf, type Edit } from "../stores/revisions";
 import { newHexId } from "../storage";
 
@@ -466,6 +469,51 @@ function told(jobId: string, notices: string[]): void {
   if (fresh.length) jobs.update(jobId, { warnings: [...warnings, ...fresh.map((message) => ({ stage: "analyzing" as const, message }))] });
 }
 
+// ---- A video's Media Words (api.media_words_of, transcribe_media_words) ----
+
+function mediaWordsView(jobId: string, mediaId: string) {
+  const found = job(jobId);
+  const item = media.find(mediaId);
+  if (item === null) throw new HttpError(404, `No media ${mediaId}`);
+  if (!hasMediaWords(item)) throw new HttpError(422, `${item.name} isn't a video with sound: it has no Media Words`);
+  const language = mediaLanguage(found, item);
+  const model = savedWhisperModel().id;
+  const status = mediaWords.status(item.id, language, model);
+  return {
+    media_id: item.id,
+    language,
+    status,
+    error: mediaWords.error(item.id, language, model),
+    words: status === "ready" ? mediaWords.saved(item.id, language, model) : null,
+  };
+}
+
+get("/jobs/{job_id}/media/{media_id}/words", ({ params }) => mediaWordsView(params.job_id, params.media_id));
+
+post(
+  "/jobs/{job_id}/media/{media_id}/words",
+  (request) => {
+    const { job_id: jobId, media_id: mediaId } = request.params;
+    const view = mediaWordsView(jobId, mediaId);
+    const body = bodyObject(request, true);
+    if (body) {
+      const errors = forbidExtra(body, ["again"]);
+      if (body.again !== undefined && typeof body.again !== "boolean") {
+        errors.push({ type: "bool_type", loc: ["body", "again"], msg: "Input should be a valid boolean", input: body.again });
+      }
+      if (errors.length) throw invalid(errors);
+    }
+    try {
+      transcribeMedia(jobId, media.get(view.media_id), body?.again === true);
+    } catch (error) {
+      if (error instanceof JobConflict) throw new HttpError(409, `${error.message}: its videos' Media Words can't be transcribed`);
+      throw error;
+    }
+    return mediaWordsView(jobId, view.media_id);
+  },
+  202,
+);
+
 // ---- Event streams (app/events.py). A string's data is sent JSON-encoded, as FastAPI's are. ----
 
 stream("/jobs/{job_id}/events", (params, emit) => {
@@ -579,8 +627,6 @@ const UNAVAILABLE: [string, string, string][] = [
   ["GET", "/jobs/{job_id}/peaks/v1/{start}.peaks", "The waveform isn't"],
   ["GET", "/jobs/{job_id}/texts/{name}", "Picture layers aren't"],
   ["POST", "/jobs/{job_id}/retimed", "Previewing reversed or retimed video isn't"],
-  ["GET", "/jobs/{job_id}/media/{media_id}/words", "Transcribing a video's words isn't"],
-  ["POST", "/jobs/{job_id}/media/{media_id}/words", "Transcribing a video's words isn't"],
   ["POST", "/jobs/{job_id}/templates/apply", "Applying a Template isn't"],
 ];
 

@@ -4,7 +4,7 @@ This is the Android-only Expo/React Native client for AI Clipper Carbon (Expo SD
 
 Before changing Expo or React Native APIs, check `mobile/package.json` and use the versioned SDK docs (`https://docs.expo.dev/versions/v58.0.0/`) or the SDK 58 documentation index. Use `npx expo install` for Expo packages so the installed versions match the SDK.
 
-The native project is generated from `app.json` and local modules; `android/` is ignored and must not be hand-edited. The Android-only Media3 module lives in `modules/on-device-renderer/`. Changes to its Kotlin code or native dependencies require a development-build rebuild; Expo Go cannot run this app.
+The native project is generated from `app.json` and local modules; `android/` is ignored and must not be hand-edited. The Android-only Media3 module lives in `modules/on-device-renderer/`. The audio decoder that feeds Whisper (MediaCodec to a 16 kHz WAV) lives in `modules/audio-decoder/`; speech recognition is whisper.rn (whisper.cpp, built from source by Gradle). Changes to its Kotlin code or native dependencies require a development-build rebuild; Expo Go cannot run this app.
 
 ## App conventions
 

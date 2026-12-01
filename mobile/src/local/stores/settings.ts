@@ -3,13 +3,16 @@
 // in the data directory's JSON: settings.json holds only the provider, the models, the base URL and
 // thinking. The YouTube cookies file is kept where the server keeps it (youtube/cookies.txt in the data
 // directory), for the YouTube download to read. The settings answered never carry a key: only whether
-// one is set.
+// one is set. The phone also keeps which Whisper model transcribes (the server's WHISPER_MODEL, which
+// its environment sets): `whisper_model` in settings.json, chosen among WHISPER_MODELS.
 
 import * as SecureStore from "expo-secure-store";
 
 import { HttpError } from "../http";
 import { dataFile, readJson, removeFile, writeJson, ensureDir } from "../storage";
 import { workerBusy } from "./libraryUses";
+import { WHISPER_MODELS, whisperModel, type WhisperModel } from "./transcription";
+import { transcriber } from "./whisper";
 
 export const SETTINGS_FILE = "settings.json";
 export const YOUTUBE_COOKIES = ["youtube", "cookies.txt"] as const;
@@ -31,6 +34,7 @@ interface Saved {
   llm_base_url?: string;
   llm_model?: string;
   llm_thinking?: boolean;
+  whisper_model?: string;
 }
 
 // The settings in force: the saved ones over config.py's defaults, the keys included. Never answered.
@@ -52,6 +56,9 @@ export interface SettingsView {
   thinking: boolean;
   api_key_configured: boolean;
   youtube_cookies_uploaded: boolean;
+  // The phone's only: the Whisper model that transcribes, and those it can choose from.
+  whisper_model: string;
+  whisper_models: { id: string; label: string; size_bytes: number; downloaded: boolean }[];
 }
 
 const saved = (): Saved => readJson<Saved>(dataFile(SETTINGS_FILE)) ?? {};
@@ -71,6 +78,9 @@ export async function llmSettings(): Promise<LlmSettings> {
   };
 }
 
+// The Whisper model the Jobs and Media Words are transcribed with.
+export const savedWhisperModel = (): WhisperModel => whisperModel(saved().whisper_model);
+
 // The YouTube cookies file the download reads (Netscape format), or null when none is uploaded.
 export function youtubeCookiesFile(): string | null {
   const file = dataFile(...YOUTUBE_COOKIES);
@@ -87,6 +97,8 @@ export async function view(): Promise<SettingsView> {
     thinking: settings.llm_thinking,
     api_key_configured: Boolean(provider === "gemini" ? settings.gemini_api_key : settings.llm_api_key),
     youtube_cookies_uploaded: youtubeCookiesFile() !== null,
+    whisper_model: savedWhisperModel().id,
+    whisper_models: WHISPER_MODELS.map((model) => ({ id: model.id, label: model.label, size_bytes: model.bytes, downloaded: transcriber.has(model) })),
   };
 }
 
@@ -137,6 +149,15 @@ export async function save(update: SettingsUpdate): Promise<SettingsView> {
     if (key) await SecureStore.setItemAsync(GEMINI_KEY, key);
   }
   writeJson(dataFile(SETTINGS_FILE), values);
+  return view();
+}
+
+// PUT /settings/whisper-model: the Whisper model the next transcriptions use, downloaded by the first.
+// (A model downloaded before is kept, so that choosing it again needn't download it.)
+export async function saveWhisperModel(id: string): Promise<SettingsView> {
+  ensureIdle();
+  if (!WHISPER_MODELS.some((model) => model.id === id)) throw new HttpError(422, `No Whisper model ${id}: choose one of ${WHISPER_MODELS.map((model) => model.id).join(", ")}.`);
+  writeJson(dataFile(SETTINGS_FILE), { ...saved(), whisper_model: id });
   return view();
 }
 

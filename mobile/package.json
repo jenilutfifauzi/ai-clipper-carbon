@@ -5,6 +5,7 @@
   "dependencies": {
     "@clerk/expo": "^4.15.1",
     "@clerk/expo-native-components": "^0.4.4",
+    "buffer": "^6.0.3",
     "expo": "~58.0.23",
     "expo-application": "~58.1.2",
     "expo-asset": "~58.0.21",
@@ -18,6 +19,7 @@
     "expo-file-system": "~58.0.15",
     "expo-font": "~58.0.11",
     "expo-image-picker": "~58.0.10",
+    "expo-keep-awake": "~58.0.4",
     "expo-linear-gradient": "~58.0.4",
     "expo-linking": "~58.0.16",
     "expo-media-library": "~58.0.13",
@@ -37,7 +39,8 @@
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.30.1",
     "react-native-svg": "15.16.0",
-    "react-native-url-polyfill": "^4.0.0"
+    "react-native-url-polyfill": "^4.0.0",
+    "whisper.rn": "^0.7.4"
   },
   "devDependencies": {
     "@types/react": "~19.3.0",

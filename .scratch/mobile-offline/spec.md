@@ -40,8 +40,10 @@ so the 30k ported UI lines stay as they are. `NativeEventSource` streams become 
 
 1. **No sign-in, local store.** Drop Clerk from the app; `api` answers from expo-sqlite: Jobs from a
    picked video, Candidates, Revisions, settings, presets, Looks, logos, fonts, Media Library.
-2. **Transcribe on the phone.** Decode audio to 16 kHz PCM (MediaCodec), VAD + Whisper via sherpa-onnx;
-   model downloaded once in Pengaturan (tiny/base/small, multilingual for Indonesian).
+2. **Transcribe on the phone.** Done (2026-12-01): audio decoded to 16 kHz mono WAV by
+   modules/audio-decoder (MediaCodec + windowed-sinc resampling), Silero VAD chunks and Whisper via
+   whisper.rn (whisper.cpp; word times from token timestamps), the ggml model (Small, 190 MB, by
+   default) downloaded once as its own step. Media Words too.
 3. **Choose Candidates with Gemini.** The backend's selection and planner prompts (`prompts.py`,
    `fewshot.py`, `selection.py`) sent from the phone to the Gemini API with the key from Pengaturan.
 4. **Render on the phone.** Extend the Media3 module from Local Render to the backend's render plan:

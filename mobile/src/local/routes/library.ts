@@ -36,6 +36,7 @@ import {
   textPresetChange,
   textPresetChoice,
   validate,
+  whisperModelUpdate,
   type Schema,
 } from "../stores/libraryValidation";
 import * as logos from "../stores/logos";
@@ -90,6 +91,8 @@ put("/settings", (request) => {
   const update = body(request, settingsUpdate);
   return settings.save(update);
 });
+
+put("/settings/whisper-model", (request) => settings.saveWhisperModel(body(request, whisperModelUpdate).model));
 
 post("/settings/youtube-cookies", async (request) => {
   const file = upload(request);

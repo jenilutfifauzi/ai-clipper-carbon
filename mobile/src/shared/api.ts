@@ -2003,6 +2003,17 @@ export interface AppSettings {
   thinking: boolean;
   api_key_configured: boolean;
   youtube_cookies_uploaded: boolean;
+  // The phone's only (its local backend; the server's model is set by its environment): the Whisper
+  // model that transcribes on the phone, and those it can choose from.
+  whisper_model?: string;
+  whisper_models?: WhisperModelChoice[];
+}
+export interface WhisperModelChoice {
+  id: string;
+  label: string;
+  size_bytes: number;
+  // Already downloaded to the phone.
+  downloaded: boolean;
 }
 export interface AppSettingsUpdate {
   provider: SettingsProvider;
@@ -2016,6 +2027,9 @@ export const api = {
   getSettings: () => request<AppSettings>("/settings"),
   saveSettings: (settings: AppSettingsUpdate) =>
     request<AppSettings>("/settings", { method: "PUT", body: JSON.stringify(settings) }),
+  // The phone's only: the Whisper model its next transcriptions use.
+  saveWhisperModel: (model: string) =>
+    request<AppSettings>("/settings/whisper-model", { method: "PUT", body: JSON.stringify({ model }) }),
   uploadYoutubeCookies: (file: File) => {
     const body = new FormData();
     body.append("file", formFile(file));

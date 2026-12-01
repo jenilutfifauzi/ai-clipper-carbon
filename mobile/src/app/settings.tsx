@@ -30,6 +30,7 @@ export default function SettingsScreen() {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [removingCookies, setRemovingCookies] = useState(false);
+  const [savingWhisper, setSavingWhisper] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [modelFocused, setModelFocused] = useState(false);
@@ -80,6 +81,22 @@ export default function SettingsScreen() {
       setError(reason instanceof Error ? reason.message : "Pengaturan AI gagal disimpan.");
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function chooseWhisperModel(id: string) {
+    setSavingWhisper(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const updated = await api.saveWhisperModel(id);
+      setSettings(updated);
+      const chosen = updated.whisper_models?.find((model) => model.id === id);
+      setNotice(chosen?.downloaded ? "Model Whisper diganti." : "Model Whisper diganti. Model ini diunduh saat transkripsi berikutnya.");
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Model Whisper gagal diganti.");
+    } finally {
+      setSavingWhisper(false);
     }
   }
 
@@ -275,6 +292,32 @@ export default function SettingsScreen() {
           </View>
         )}
       </View>
+
+      {settings?.whisper_models && settings.whisper_model ? (
+        <View style={section}>
+          <View>
+            <T weight="600" role="header">
+              Transkripsi di HP
+            </T>
+            <T size="sm" tone="muted" style={{ marginTop: 4 }}>
+              Whisper mengubah suara video menjadi teks langsung di HP, tanpa internet. Model diunduh sekali, saat transkripsi pertama.
+            </T>
+          </View>
+          <Select
+            label="Model Whisper"
+            value={settings.whisper_model}
+            disabled={savingWhisper}
+            options={settings.whisper_models.map((model) => ({
+              value: model.id,
+              label: `${model.label} · ${Math.round(model.size_bytes / 1e6)} MB${model.downloaded ? " · sudah diunduh" : ""}`,
+            }))}
+            onChange={(id) => void chooseWhisperModel(id)}
+          />
+          <T size="xs" tone="muted">
+            Model lebih besar lebih akurat tetapi lebih lambat dan butuh lebih banyak memori. Small cukup untuk bahasa Indonesia.
+          </T>
+        </View>
+      ) : null}
 
       <View style={section}>
         <View>
