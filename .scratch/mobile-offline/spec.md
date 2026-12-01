@@ -54,7 +54,7 @@ so the 30k ported UI lines stay as they are. `NativeEventSource` streams become 
    request pacing and quota waits in `waiting_quota`). Score answers are kept in scores.json so a
    Retry resumes; selection.json is saved; review work is kept on a re-run. No few-shot examples
    (no Reference Set or YouTube captions on the phone; the backend without a Reference Set has none
-   either), audio-signal mode off, and the Template still not applied (the Job is told). The owner's
+   either), audio-signal mode off, and the Job's Template applied to its new Candidates as the server does (jobsPipeline.ts: `newCandidatesTemplate` resolves the default Template and tells the Job when a chosen one is gone; `branded` then fits it to the Candidates). The owner's
    range edits and manual Candidates snap to Words as on the server (`selection.snap`, review's
    `_snapped_keys`/`rewindow`, checked by `test/fixtures/make_review_fixture.py`).
 4. **Render on the phone.** Extend the Media3 module from Local Render to the backend's render plan:
