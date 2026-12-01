@@ -1,3 +1,6 @@
+// Must stay first: the shared modules below need these globals when they load.
+import "@/lib/polyfills";
+
 import { ClerkProvider, useAuth } from "@clerk/expo";
 import { AuthView } from "@clerk/expo/native-components";
 import { tokenCache } from "@clerk/expo/token-cache";
