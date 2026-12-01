@@ -61,7 +61,8 @@
       "expo-asset",
       "./plugins/withoutGoogleTelemetry",
       "./plugins/withExtractedNativeLibs",
-      "./plugins/withR8DontWarn"
+      "./plugins/withR8DontWarn",
+      "./plugins/withoutMinify"
     ],
     "experiments": {
       "typedRoutes": true,
