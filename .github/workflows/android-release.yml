@@ -8,6 +8,7 @@ on:
     branches:
       - feat/android-native-full-parity
       - claude/android-native-parity-review-t9tqyd
+      - feat/mobile-web-parity
     paths:
       - "mobile/**"
       - ".github/workflows/android-release.yml"
@@ -136,6 +137,6 @@ jobs:
             - **Signing:** ${{ steps.meta.outputs.signing == 'release' && 'release keystore' || 'debug key. For testing only; uninstall it before installing a build signed with another key.' }}
             - **Sign-in and AI Jobs:** ${{ steps.meta.outputs.account == 'yes' && 'configured' || 'not configured in this build. Only Local Render (trim, 9:16 crop, captions, hook, watermark on the phone) works.' }}
             - **ABIs:** arm64-v8a, armeabi-v7a, x86_64. Android 7.0 or later.
-            - **Checked automatically:** type check, unit tests, and that the app opens to its home and Local Render screens on an Android 14 emulator. Rendering a real video, saving to the gallery and sharing have not been run on a device.
+            - **Checked automatically:** type check, unit tests, and that the app opens to its first screen on an Android 14 emulator. Signing in, AI Jobs, the editors, rendering, saving to the gallery and sharing have not been run on a device.
 
             Install: download the `.apk` on the phone, open it, and allow installing from that source.

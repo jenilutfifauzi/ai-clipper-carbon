@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs the APK on the running emulator and checks that the app really opens: the process stays
-# alive, nothing crashed, and the home and Local Render screens show their text.
+# alive, nothing crashed, and its first screen (and Local Render, when it can be reached) shows.
 #
 #   smoke-test.sh <apk> <account: yes|no>
 set -euo pipefail
@@ -38,13 +38,15 @@ adb logcat -c
 adb install -r "$apk"
 adb shell monkey -p "$package" -c android.intent.category.LAUNCHER 1 >/dev/null
 
-expect_text "Buat klip pendek" home
 if [ "$account" = "no" ]; then
+  # Without the account's configuration the app opens on the welcome, which leads to Local Render.
   expect_text "Login belum dikonfigurasi" home-unconfigured
+  adb shell am start -W -a android.intent.action.VIEW -d "aiclipcarbon://local-render" "$package" >/dev/null
+  expect_text "Pilih video dari galeri" local-render
+else
+  # Signed out, the app waits on the Masuk screen; Clerk has loaded once it shows.
+  expect_text "Masuk untuk melanjutkan" home-signed-out
 fi
-
-adb shell am start -W -a android.intent.action.VIEW -d "aiclipcarbon://local-render" "$package" >/dev/null
-expect_text "Pilih video dari galeri" local-render
 
 adb logcat -d > "$out/logcat.txt"
 if grep -q "FATAL EXCEPTION" "$out/logcat.txt"; then

@@ -4,6 +4,8 @@
 // server's origin (EXPO_PUBLIC_API_BASE_URL), a Bearer token on uploads too, and files picked from
 // the phone (NativeFile) in place of the browser's File.
 
+import { File as DiskFile } from "expo-file-system";
+
 import { apiRoot } from "@/lib/config";
 
 // A file picked on the phone (the document or image picker): what FormData takes in React Native.
@@ -14,6 +16,14 @@ export interface NativeFile {
   size: number;
 }
 type File = NativeFile;
+
+// A picked file as a part of a FormData that `fetch` sends. Expo's fetch reads a part's bytes
+// itself and refuses React Native's { uri } parts ("Unsupported FormDataPart implementation");
+// the XHR uploads below still take the NativeFile as it is.
+function formFile(file: NativeFile): Blob {
+  const bytes = async () => new Uint8Array(await new DiskFile(file.uri).arrayBuffer());
+  return { name: file.name, type: file.type, size: file.size, bytes } as unknown as Blob;
+}
 
 // The API's root on the configured server: "https://host/api".
 export function apiBase(): string {
@@ -2007,7 +2017,7 @@ export const api = {
     request<AppSettings>("/settings", { method: "PUT", body: JSON.stringify(settings) }),
   uploadYoutubeCookies: (file: File) => {
     const body = new FormData();
-    body.append("file", file as unknown as Blob);
+    body.append("file", formFile(file));
     return request<AppSettings>("/settings/youtube-cookies", { method: "POST", body });
   },
   deleteYoutubeCookies: () => request<void>("/settings/youtube-cookies", { method: "DELETE" }),
@@ -2081,7 +2091,7 @@ export const api = {
   listFonts: () => request<FontInfo[]>("/fonts"),
   importFont: (file: File) => {
     const form = new FormData();
-    form.append("file", file as unknown as Blob);
+    form.append("file", formFile(file));
     return request<FontImported>("/fonts", { method: "POST", body: form });
   },
   // The Candidate's Render Plan, or that of an unsaved draft of its edits.
@@ -2161,7 +2171,7 @@ export const api = {
   // A .cube file (a 3D table, 2 to 65 a side) as a new Imported Look; rejects naming its bad line.
   importLook: (file: File) => {
     const form = new FormData();
-    form.append("file", file as unknown as Blob);
+    form.append("file", formFile(file));
     return request<Look>("/looks", { method: "POST", body: form });
   },
   // Rejects with an ApiError of 409, saying which clips' grades use it, while any does.
@@ -2178,7 +2188,7 @@ export const api = {
   // A PNG, JPEG or WebP image of 5 MB at most; rejects with the backend's message otherwise.
   uploadLogo: (file: File) => {
     const form = new FormData();
-    form.append("file", file as unknown as Blob);
+    form.append("file", formFile(file));
     return request<Logo>("/logos", { method: "POST", body: form });
   },
   deleteLogo: (id: string) => request<void>(`/logos/${id}`, { method: "DELETE" }),
