@@ -60,7 +60,8 @@
       "expo-audio",
       "expo-asset",
       "./plugins/withoutGoogleTelemetry",
-      "./plugins/withExtractedNativeLibs"
+      "./plugins/withExtractedNativeLibs",
+      "./plugins/withR8DontWarn"
     ],
     "experiments": {
       "typedRoutes": true,
