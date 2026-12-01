@@ -1,0 +1,45 @@
+import { File, Paths } from "expo-file-system";
+import * as MediaLibrary from "expo-media-library";
+import * as Sharing from "expo-sharing";
+
+import { absoluteUrl, authToken, isOwnUrl } from "@/shared/api";
+
+// What the web's downloads do, on a phone: a file the server serves is fetched with the owner's
+// token into the app's cache, then a video is saved to the gallery and any other file is handed to
+// Android's share sheet (where "Save to Files" and the apps are).
+
+async function fetchToCache(url: string, name: string): Promise<File> {
+  const absolute = absoluteUrl(url);
+  const token = isOwnUrl(absolute) ? await authToken() : null;
+  const target = new File(Paths.cache, name);
+  if (target.exists) target.delete();
+  return File.downloadFileAsync(absolute, target, { headers: token ? { Authorization: `Bearer ${token}` } : undefined, idempotent: true });
+}
+
+// Download `url` as `name`. Answers what was done, for the notice.
+export async function download(url: string, name: string): Promise<string> {
+  const file = await fetchToCache(url, name);
+  if (/\.(mp4|mov|m4v)$/i.test(name)) {
+    const permission = await MediaLibrary.requestPermissionsAsync(true, ["video"]);
+    if (permission.granted) {
+      await MediaLibrary.saveToLibraryAsync(file.uri);
+      return `Saved ${name} to the gallery`;
+    }
+  }
+  await share(file.uri, name);
+  return `Shared ${name}`;
+}
+
+// Hand `text` to the share sheet as a file named `name`, as the web's saveText downloads it.
+export async function saveText(text: string, name: string, type: string): Promise<void> {
+  const file = new File(Paths.cache, name);
+  if (file.exists) file.delete();
+  file.create();
+  file.write(text);
+  await share(file.uri, name, type);
+}
+
+async function share(uri: string, name: string, mimeType?: string): Promise<void> {
+  if (!(await Sharing.isAvailableAsync())) throw new Error("Sharing isn't available on this phone.");
+  await Sharing.shareAsync(uri, { dialogTitle: name, mimeType });
+}
