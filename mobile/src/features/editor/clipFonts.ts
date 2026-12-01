@@ -2,7 +2,7 @@ import * as Font from "expo-font";
 import { Directory, File, Paths } from "expo-file-system";
 import { useEffect, useSyncExternalStore } from "react";
 
-import { absoluteUrl, authToken, isOwnUrl, type FontInfo } from "@/shared/api";
+import { mediaSource, type FontInfo } from "@/shared/api";
 import { fontFamily } from "@/shared/fonts";
 
 // The Faces the preview sets its text in, as the web registers each with the document as a FontFace
@@ -21,14 +21,19 @@ function changed() {
 }
 
 async function load(font: FontInfo): Promise<void> {
-  const url = absoluteUrl(font.url);
-  const token = isOwnUrl(url) ? await authToken() : null;
+  const source = await mediaSource(font.url);
+  // The local backend's file is loaded where it is.
+  if (!/^https?:/i.test(source.uri)) {
+    await Font.loadAsync({ [fontFamily(font.id)]: source.uri });
+    loaded.set(font.id, font.url);
+    return;
+  }
   const folder = new Directory(Paths.cache, "clip-fonts");
   if (!folder.exists) folder.create({ intermediates: true, idempotent: true });
   // Named by its URL, which changes with its file.
   const name = `${font.id.replace(/[^\w-]/g, "_")}-${hash(font.url)}.ttf`;
   const target = new File(folder, name);
-  const file = target.exists ? target : await File.downloadFileAsync(url, target, { headers: token ? { Authorization: `Bearer ${token}` } : undefined, idempotent: true });
+  const file = target.exists ? target : await File.downloadFileAsync(source.uri, target, { headers: source.headers, idempotent: true });
   await Font.loadAsync({ [fontFamily(font.id)]: file.uri });
   loaded.set(font.id, font.url);
 }

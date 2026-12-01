@@ -1,0 +1,1087 @@
+[
+ {
+  "id": "text",
+  "name": "Text",
+  "style": {
+   "font": "montserrat-extrabold",
+   "size": 80.0,
+   "colour": "#FFFFFF",
+   "stroke_width": 4,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.6,
+    "blur": 0.0,
+    "distance": 0.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "none",
+    "colour": "#000000",
+    "opacity": 0.7,
+    "radius": 20.0,
+    "padding_x": 28.0,
+    "padding_y": 17.6
+   },
+   "line_height": 1.1,
+   "tracking": 0.0,
+   "align": "center",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "Text",
+  "category": "Basic",
+  "order": 10,
+  "builtin": true
+ },
+ {
+  "id": "soft-glow",
+  "name": "Soft Glow",
+  "style": {
+   "font": "poppins-semibold",
+   "size": 72.0,
+   "colour": "#FFFFFF",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.9,
+    "blur": 18.0,
+    "distance": 0.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "none",
+    "colour": "#000000",
+    "opacity": 0.7,
+    "radius": 20.0,
+    "padding_x": 28.0,
+    "padding_y": 17.6
+   },
+   "line_height": 1.1,
+   "tracking": 0.0,
+   "align": "center",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "Teks bersih",
+  "category": "Basic",
+  "order": 20,
+  "builtin": true
+ },
+ {
+  "id": "drop-shadow",
+  "name": "Drop Shadow",
+  "style": {
+   "font": "montserrat-black",
+   "size": 80.0,
+   "colour": "#FFFFFF",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 1.0,
+    "blur": 0.0,
+    "distance": 7.0,
+    "angle": 60.0
+   },
+   "plate": {
+    "shape": "none",
+    "colour": "#000000",
+    "opacity": 0.7,
+    "radius": 20.0,
+    "padding_x": 28.0,
+    "padding_y": 17.6
+   },
+   "line_height": 1.1,
+   "tracking": 0.0,
+   "align": "center",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "Lihat ini",
+  "category": "Basic",
+  "order": 30,
+  "builtin": true
+ },
+ {
+  "id": "title",
+  "name": "Title",
+  "style": {
+   "font": "anton",
+   "size": 130.0,
+   "colour": "#FFE600",
+   "stroke_width": 6,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.6,
+    "blur": 0.0,
+    "distance": 0.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "none",
+    "colour": "#000000",
+    "opacity": 0.7,
+    "radius": 32.5,
+    "padding_x": 45.5,
+    "padding_y": 28.6
+   },
+   "line_height": 1.1,
+   "tracking": 0.0,
+   "align": "center",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "Title",
+  "category": "Titles",
+  "order": 100,
+  "builtin": true
+ },
+ {
+  "id": "headline",
+  "name": "Headline",
+  "style": {
+   "font": "bebas-neue",
+   "size": 160.0,
+   "colour": "#FFFFFF",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.7,
+    "blur": 28.0,
+    "distance": 6.0,
+    "angle": 90.0
+   },
+   "plate": {
+    "shape": "none",
+    "colour": "#000000",
+    "opacity": 0.7,
+    "radius": 20.0,
+    "padding_x": 28.0,
+    "padding_y": 17.6
+   },
+   "line_height": 1.1,
+   "tracking": 4.0,
+   "align": "center",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "WAJIB TONTON",
+  "category": "Titles",
+  "order": 110,
+  "builtin": true
+ },
+ {
+  "id": "impact",
+  "name": "Impact",
+  "style": {
+   "font": "luckiest-guy",
+   "size": 150.0,
+   "colour": "#FFD60A",
+   "stroke_width": 10,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 1.0,
+    "blur": 0.0,
+    "distance": 12.0,
+    "angle": 60.0
+   },
+   "plate": {
+    "shape": "none",
+    "colour": "#000000",
+    "opacity": 0.7,
+    "radius": 20.0,
+    "padding_x": 28.0,
+    "padding_y": 17.6
+   },
+   "line_height": 1.1,
+   "tracking": 0.0,
+   "align": "center",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "GILA!",
+  "category": "Titles",
+  "order": 120,
+  "builtin": true
+ },
+ {
+  "id": "comic",
+  "name": "Comic",
+  "style": {
+   "font": "bangers",
+   "size": 150.0,
+   "colour": "#FFE14D",
+   "stroke_width": 8,
+   "stroke_colour": "#141414",
+   "shadow": {
+    "colour": "#E63946",
+    "opacity": 1.0,
+    "blur": 0.0,
+    "distance": 12.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "none",
+    "colour": "#000000",
+    "opacity": 0.7,
+    "radius": 20.0,
+    "padding_x": 28.0,
+    "padding_y": 17.6
+   },
+   "line_height": 1.1,
+   "tracking": 4.0,
+   "align": "center",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "BOOM!",
+  "category": "Titles",
+  "order": 130,
+  "builtin": true
+ },
+ {
+  "id": "editorial",
+  "name": "Editorial",
+  "style": {
+   "font": "dm-serif-display-italic",
+   "size": 124.0,
+   "colour": "#FFFFFF",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.6,
+    "blur": 24.0,
+    "distance": 4.0,
+    "angle": 90.0
+   },
+   "plate": {
+    "shape": "none",
+    "colour": "#000000",
+    "opacity": 0.7,
+    "radius": 20.0,
+    "padding_x": 28.0,
+    "padding_y": 17.6
+   },
+   "line_height": 1.1,
+   "tracking": 0.0,
+   "align": "center",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "Kisah Nyata",
+  "category": "Titles",
+  "order": 140,
+  "builtin": true
+ },
+ {
+  "id": "neon",
+  "name": "Neon",
+  "style": {
+   "font": "kanit-medium",
+   "size": 110.0,
+   "colour": "#FFF0FB",
+   "stroke_width": 3,
+   "stroke_colour": "#FF2BD6",
+   "shadow": {
+    "colour": "#FF2BD6",
+    "opacity": 1.0,
+    "blur": 36.0,
+    "distance": 0.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "none",
+    "colour": "#000000",
+    "opacity": 0.7,
+    "radius": 20.0,
+    "padding_x": 28.0,
+    "padding_y": 17.6
+   },
+   "line_height": 1.1,
+   "tracking": 6.0,
+   "align": "center",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "MALAM INI",
+  "category": "Titles",
+  "order": 150,
+  "builtin": true
+ },
+ {
+  "id": "stack",
+  "name": "Stack",
+  "style": {
+   "font": "anton",
+   "size": 150.0,
+   "colour": "#FFFFFF",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.75,
+    "blur": 30.0,
+    "distance": 0.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "none",
+    "colour": "#000000",
+    "opacity": 0.7,
+    "radius": 20.0,
+    "padding_x": 28.0,
+    "padding_y": 17.6
+   },
+   "line_height": 0.88,
+   "tracking": 0.0,
+   "align": "center",
+   "wrap_width": 600.0,
+   "fixed_height": 0.0
+  },
+  "sample": "3 KESALAHAN FATAL",
+  "category": "Titles",
+  "order": 160,
+  "builtin": true
+ },
+ {
+  "id": "label",
+  "name": "Label",
+  "style": {
+   "font": "montserrat-extrabold",
+   "size": 64.0,
+   "colour": "#000000",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.6,
+    "blur": 0.0,
+    "distance": 0.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "block",
+    "colour": "#FFFFFF",
+    "opacity": 1.0,
+    "radius": 16.0,
+    "padding_x": 22.4,
+    "padding_y": 14.08
+   },
+   "line_height": 1.1,
+   "tracking": 0.0,
+   "align": "center",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "Label",
+  "category": "Labels",
+  "order": 200,
+  "builtin": true
+ },
+ {
+  "id": "viral",
+  "name": "Viral",
+  "style": {
+   "font": "montserrat-black",
+   "size": 60.0,
+   "colour": "#FFFFFF",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.6,
+    "blur": 0.0,
+    "distance": 0.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "block",
+    "colour": "#E11D48",
+    "opacity": 1.0,
+    "radius": 10.0,
+    "padding_x": 28.0,
+    "padding_y": 14.0
+   },
+   "line_height": 1.1,
+   "tracking": 3.0,
+   "align": "center",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "VIRAL",
+  "category": "Labels",
+  "order": 210,
+  "builtin": true
+ },
+ {
+  "id": "pill",
+  "name": "Pill",
+  "style": {
+   "font": "poppins-semibold",
+   "size": 54.0,
+   "colour": "#111111",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.6,
+    "blur": 0.0,
+    "distance": 0.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "block",
+    "colour": "#FFD60A",
+    "opacity": 1.0,
+    "radius": 200.0,
+    "padding_x": 38.0,
+    "padding_y": 16.0
+   },
+   "line_height": 1.1,
+   "tracking": 0.0,
+   "align": "center",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "Episode 12",
+  "category": "Labels",
+  "order": 220,
+  "builtin": true
+ },
+ {
+  "id": "lower-third",
+  "name": "Lower Third",
+  "style": {
+   "font": "barlow-condensed-bold",
+   "size": 62.0,
+   "colour": "#FFFFFF",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.6,
+    "blur": 0.0,
+    "distance": 0.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "block",
+    "colour": "#111827",
+    "opacity": 0.88,
+    "radius": 6.0,
+    "padding_x": 30.0,
+    "padding_y": 16.0
+   },
+   "line_height": 1.1,
+   "tracking": 1.0,
+   "align": "left",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "Rina Pratiwi · Psikolog",
+  "category": "Labels",
+  "order": 230,
+  "builtin": true
+ },
+ {
+  "id": "highlight",
+  "name": "Highlight",
+  "style": {
+   "font": "permanent-marker",
+   "size": 64.0,
+   "colour": "#111111",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.6,
+    "blur": 0.0,
+    "distance": 0.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "strips",
+    "colour": "#FFE500",
+    "opacity": 1.0,
+    "radius": 4.0,
+    "padding_x": 20.0,
+    "padding_y": 10.0
+   },
+   "line_height": 1.3,
+   "tracking": 0.0,
+   "align": "center",
+   "wrap_width": 380.0,
+   "fixed_height": 0.0
+  },
+  "sample": "Ini bagian penting",
+  "category": "Labels",
+  "order": 240,
+  "builtin": true
+ },
+ {
+  "id": "part",
+  "name": "Part",
+  "style": {
+   "font": "staatliches",
+   "size": 58.0,
+   "colour": "#FFFFFF",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.6,
+    "blur": 0.0,
+    "distance": 0.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "block",
+    "colour": "#000000",
+    "opacity": 1.0,
+    "radius": 0.0,
+    "padding_x": 30.0,
+    "padding_y": 14.0
+   },
+   "line_height": 1.1,
+   "tracking": 10.0,
+   "align": "center",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "PART 2",
+  "category": "Labels",
+  "order": 250,
+  "builtin": true
+ },
+ {
+  "id": "subtitle",
+  "name": "Subtitle",
+  "style": {
+   "font": "montserrat-extrabold",
+   "size": 56.0,
+   "colour": "#FFFFFF",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.6,
+    "blur": 0.0,
+    "distance": 0.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "block",
+    "colour": "#000000",
+    "opacity": 0.6,
+    "radius": 14.0,
+    "padding_x": 19.6,
+    "padding_y": 12.32
+   },
+   "line_height": 1.1,
+   "tracking": 0.0,
+   "align": "center",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "Subtitle",
+  "category": "Subtitles",
+  "order": 300,
+  "builtin": true
+ },
+ {
+  "id": "bold-caption",
+  "name": "Bold Caption",
+  "style": {
+   "font": "poppins-black",
+   "size": 68.0,
+   "colour": "#FFFFFF",
+   "stroke_width": 6,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 1.0,
+    "blur": 0.0,
+    "distance": 6.0,
+    "angle": 90.0
+   },
+   "plate": {
+    "shape": "none",
+    "colour": "#000000",
+    "opacity": 0.7,
+    "radius": 20.0,
+    "padding_x": 28.0,
+    "padding_y": 17.6
+   },
+   "line_height": 1.05,
+   "tracking": 2.0,
+   "align": "center",
+   "wrap_width": 900.0,
+   "fixed_height": 0.0
+  },
+  "sample": "KAMU HARUS TAHU",
+  "category": "Subtitles",
+  "order": 310,
+  "builtin": true
+ },
+ {
+  "id": "strips",
+  "name": "Strips",
+  "style": {
+   "font": "poppins-semibold",
+   "size": 56.0,
+   "colour": "#FFFFFF",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.6,
+    "blur": 0.0,
+    "distance": 0.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "strips",
+    "colour": "#000000",
+    "opacity": 0.75,
+    "radius": 10.0,
+    "padding_x": 18.0,
+    "padding_y": 8.0
+   },
+   "line_height": 1.35,
+   "tracking": 0.0,
+   "align": "center",
+   "wrap_width": 480.0,
+   "fixed_height": 0.0
+  },
+  "sample": "Jadi intinya, jangan menyerah dulu",
+  "category": "Subtitles",
+  "order": 320,
+  "builtin": true
+ },
+ {
+  "id": "clean",
+  "name": "Clean",
+  "style": {
+   "font": "poppins-medium",
+   "size": 56.0,
+   "colour": "#FFFFFF",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.9,
+    "blur": 10.0,
+    "distance": 3.0,
+    "angle": 90.0
+   },
+   "plate": {
+    "shape": "none",
+    "colour": "#000000",
+    "opacity": 0.7,
+    "radius": 20.0,
+    "padding_x": 28.0,
+    "padding_y": 17.6
+   },
+   "line_height": 1.1,
+   "tracking": 0.0,
+   "align": "center",
+   "wrap_width": 900.0,
+   "fixed_height": 0.0
+  },
+  "sample": "Dan itu yang bikin beda",
+  "category": "Subtitles",
+  "order": 330,
+  "builtin": true
+ },
+ {
+  "id": "classic",
+  "name": "Classic",
+  "style": {
+   "font": "barlow-condensed-semibold",
+   "size": 64.0,
+   "colour": "#FFE14D",
+   "stroke_width": 3,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.6,
+    "blur": 0.0,
+    "distance": 0.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "none",
+    "colour": "#000000",
+    "opacity": 0.7,
+    "radius": 20.0,
+    "padding_x": 28.0,
+    "padding_y": 17.6
+   },
+   "line_height": 1.1,
+   "tracking": 1.0,
+   "align": "center",
+   "wrap_width": 900.0,
+   "fixed_height": 0.0
+  },
+  "sample": "menurut saya, itu kuncinya",
+  "category": "Subtitles",
+  "order": 340,
+  "builtin": true
+ },
+ {
+  "id": "sticker",
+  "name": "Sticker",
+  "style": {
+   "font": "passion-one-black",
+   "size": 120.0,
+   "colour": "#FF006E",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.6,
+    "blur": 0.0,
+    "distance": 0.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "block",
+    "colour": "#FFFFFF",
+    "opacity": 1.0,
+    "radius": 34.0,
+    "padding_x": 36.0,
+    "padding_y": 18.0
+   },
+   "line_height": 1.1,
+   "tracking": 2.0,
+   "align": "center",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "WOW",
+  "category": "Stickers",
+  "order": 400,
+  "builtin": true
+ },
+ {
+  "id": "bubble",
+  "name": "Bubble",
+  "style": {
+   "font": "titan-one",
+   "size": 96.0,
+   "colour": "#FFFFFF",
+   "stroke_width": 12,
+   "stroke_colour": "#FF4D9D",
+   "shadow": {
+    "colour": "#7A0045",
+    "opacity": 1.0,
+    "blur": 0.0,
+    "distance": 8.0,
+    "angle": 90.0
+   },
+   "plate": {
+    "shape": "none",
+    "colour": "#000000",
+    "opacity": 0.7,
+    "radius": 20.0,
+    "padding_x": 28.0,
+    "padding_y": 17.6
+   },
+   "line_height": 1.1,
+   "tracking": 0.0,
+   "align": "center",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "LUCU BANGET",
+  "category": "Stickers",
+  "order": 410,
+  "builtin": true
+ },
+ {
+  "id": "brush",
+  "name": "Brush",
+  "style": {
+   "font": "caveat-brush",
+   "size": 120.0,
+   "colour": "#FFE14D",
+   "stroke_width": 5,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.8,
+    "blur": 0.0,
+    "distance": 6.0,
+    "angle": 90.0
+   },
+   "plate": {
+    "shape": "none",
+    "colour": "#000000",
+    "opacity": 0.7,
+    "radius": 20.0,
+    "padding_x": 28.0,
+    "padding_y": 17.6
+   },
+   "line_height": 1.1,
+   "tracking": 0.0,
+   "align": "center",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "Mantap!",
+  "category": "Stickers",
+  "order": 420,
+  "builtin": true
+ },
+ {
+  "id": "script",
+  "name": "Script",
+  "style": {
+   "font": "pacifico",
+   "size": 110.0,
+   "colour": "#FFFFFF",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#FF2D87",
+    "opacity": 1.0,
+    "blur": 0.0,
+    "distance": 6.0,
+    "angle": 90.0
+   },
+   "plate": {
+    "shape": "none",
+    "colour": "#000000",
+    "opacity": 0.7,
+    "radius": 20.0,
+    "padding_x": 28.0,
+    "padding_y": 17.6
+   },
+   "line_height": 1.1,
+   "tracking": 0.0,
+   "align": "center",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "Terima kasih",
+  "category": "Stickers",
+  "order": 430,
+  "builtin": true
+ },
+ {
+  "id": "quote-card",
+  "name": "Quote Card",
+  "style": {
+   "font": "dm-serif-display-italic",
+   "size": 64.0,
+   "colour": "#1A1A1A",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.6,
+    "blur": 0.0,
+    "distance": 0.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "block",
+    "colour": "#FFFFFF",
+    "opacity": 1.0,
+    "radius": 28.0,
+    "padding_x": 56.0,
+    "padding_y": 44.0
+   },
+   "line_height": 1.25,
+   "tracking": 0.0,
+   "align": "left",
+   "wrap_width": 820.0,
+   "fixed_height": 0.0
+  },
+  "sample": "“Gagal itu bagian dari proses.”",
+  "category": "Quotes",
+  "order": 500,
+  "builtin": true
+ },
+ {
+  "id": "quote-dark",
+  "name": "Quote Dark",
+  "style": {
+   "font": "poppins-medium",
+   "size": 58.0,
+   "colour": "#FFFFFF",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.6,
+    "blur": 0.0,
+    "distance": 0.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "block",
+    "colour": "#111111",
+    "opacity": 0.85,
+    "radius": 28.0,
+    "padding_x": 56.0,
+    "padding_y": 44.0
+   },
+   "line_height": 1.25,
+   "tracking": 0.0,
+   "align": "left",
+   "wrap_width": 780.0,
+   "fixed_height": 0.0
+  },
+  "sample": "Uang bukan segalanya, tapi semua butuh uang.",
+  "category": "Quotes",
+  "order": 510,
+  "builtin": true
+ },
+ {
+  "id": "quote-big",
+  "name": "Big Quote",
+  "style": {
+   "font": "abril-fatface",
+   "size": 92.0,
+   "colour": "#FFF4E0",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.7,
+    "blur": 26.0,
+    "distance": 4.0,
+    "angle": 90.0
+   },
+   "plate": {
+    "shape": "none",
+    "colour": "#000000",
+    "opacity": 0.7,
+    "radius": 20.0,
+    "padding_x": 28.0,
+    "padding_y": 17.6
+   },
+   "line_height": 1.1,
+   "tracking": 0.0,
+   "align": "center",
+   "wrap_width": 860.0,
+   "fixed_height": 0.0
+  },
+  "sample": "“Mulai dari yang kecil.”",
+  "category": "Quotes",
+  "order": 520,
+  "builtin": true
+ },
+ {
+  "id": "question",
+  "name": "Question",
+  "style": {
+   "font": "poppins-bold",
+   "size": 60.0,
+   "colour": "#FFFFFF",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.6,
+    "blur": 0.0,
+    "distance": 0.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "block",
+    "colour": "#2563EB",
+    "opacity": 1.0,
+    "radius": 28.0,
+    "padding_x": 38.0,
+    "padding_y": 22.0
+   },
+   "line_height": 1.1,
+   "tracking": 0.0,
+   "align": "center",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "Kenapa begitu?",
+  "category": "Callouts",
+  "order": 600,
+  "builtin": true
+ },
+ {
+  "id": "warning",
+  "name": "Warning",
+  "style": {
+   "font": "oswald-bold",
+   "size": 64.0,
+   "colour": "#111111",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.6,
+    "blur": 0.0,
+    "distance": 0.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "block",
+    "colour": "#FACC15",
+    "opacity": 1.0,
+    "radius": 8.0,
+    "padding_x": 32.0,
+    "padding_y": 18.0
+   },
+   "line_height": 1.1,
+   "tracking": 2.0,
+   "align": "center",
+   "wrap_width": 0.0,
+   "fixed_height": 0.0
+  },
+  "sample": "AWAS SALAH PAHAM",
+  "category": "Callouts",
+  "order": 610,
+  "builtin": true
+ },
+ {
+  "id": "tip",
+  "name": "Tip",
+  "style": {
+   "font": "montserrat-bold",
+   "size": 54.0,
+   "colour": "#0B3D2E",
+   "stroke_width": 0,
+   "stroke_colour": "#000000",
+   "shadow": {
+    "colour": "#000000",
+    "opacity": 0.6,
+    "blur": 0.0,
+    "distance": 0.0,
+    "angle": 45.0
+   },
+   "plate": {
+    "shape": "block",
+    "colour": "#A7F3D0",
+    "opacity": 1.0,
+    "radius": 24.0,
+    "padding_x": 40.0,
+    "padding_y": 28.0
+   },
+   "line_height": 1.25,
+   "tracking": 0.0,
+   "align": "left",
+   "wrap_width": 560.0,
+   "fixed_height": 0.0
+  },
+  "sample": "Tips: mulai dari 10 menit sehari",
+  "category": "Callouts",
+  "order": 620,
+  "builtin": true
+ }
+]

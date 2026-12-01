@@ -3,7 +3,7 @@ import { Camera, ImagePlus, Loader2 } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 
-import { absoluteUrl, api, authToken, isOwnUrl, uploadMedia, type CandidateChange, type NativeFile } from "@/shared/api";
+import { api, mediaSource, uploadMedia, type CandidateChange, type NativeFile } from "@/shared/api";
 import { frameFileName } from "@/shared/pages/job/editor/saveFrame";
 import { Button, Spin, T } from "@/ui/components";
 import { MenuSheet } from "@/ui/extras";
@@ -16,13 +16,15 @@ import { useTokens } from "@/ui/theme";
 
 const NOTE_MS = 4000;
 
-// The saved frame's PNG fetched with the owner's token into the app's cache, as a file to upload.
+// The saved frame's PNG fetched with the owner's token into the app's cache (copied there from the
+// local backend), as a file to upload.
 async function cachedFrame(url: string, name: string): Promise<NativeFile> {
-  const absolute = absoluteUrl(url);
-  const token = isOwnUrl(absolute) ? await authToken() : null;
+  const source = await mediaSource(url);
   const target = new File(Paths.cache, name);
   if (target.exists) target.delete();
-  const file = await File.downloadFileAsync(absolute, target, { headers: token ? { Authorization: `Bearer ${token}` } : undefined, idempotent: true });
+  let file = target;
+  if (!/^https?:/i.test(source.uri)) new File(source.uri).copy(target);
+  else file = await File.downloadFileAsync(source.uri, target, { headers: source.headers, idempotent: true });
   return { uri: file.uri, name, type: "image/png", size: file.size ?? 0 };
 }
 

@@ -5,7 +5,7 @@ import { Directory, File, Paths } from "expo-file-system";
 import * as Font from "expo-font";
 import { useEffect, useState } from "react";
 
-import { absoluteUrl, api, authToken, isOwnUrl, type NativeFile, type FontImported, type FontInfo } from "./api";
+import { api, mediaSource, type NativeFile, type FontImported, type FontInfo } from "./api";
 import { listStore } from "./listStore";
 
 // Each Face's registration under way or done, by its file's URL (which changes with the file): true once it is loaded.
@@ -55,13 +55,17 @@ export function registerFace(font: FontInfo): Promise<boolean> {
 // Fetched into the cache folder and named as features/editor/clipFonts.ts names it (by its URL, which
 // changes with its file), so that the preview's loading and this find the same file.
 async function loadFace(font: FontInfo, family: string): Promise<boolean> {
-  const url = absoluteUrl(font.url);
-  const token = isOwnUrl(url) ? await authToken() : null;
+  const source = await mediaSource(font.url);
+  // The local backend's file is loaded where it is.
+  if (!/^https?:/i.test(source.uri)) {
+    await Font.loadAsync({ [family]: source.uri });
+    return true;
+  }
   const folder = new Directory(Paths.cache, "clip-fonts");
   if (!folder.exists) folder.create({ intermediates: true, idempotent: true });
   const target = new File(folder, `${font.id.replace(/[^\w-]/g, "_")}-${hash(font.url)}.ttf`);
   if (!target.exists) {
-    await File.downloadFileAsync(url, target, { headers: token ? { Authorization: `Bearer ${token}` } : undefined, idempotent: true });
+    await File.downloadFileAsync(source.uri, target, { headers: source.headers, idempotent: true });
   }
   await Font.loadAsync({ [family]: target.uri });
   return true;

@@ -1,5 +1,6 @@
 // Must stay first: the shared modules below need these globals when they load.
 import "@/lib/polyfills";
+import "@/local/routes";
 
 import { ClerkProvider, useAuth } from "@clerk/expo";
 import { AuthView } from "@clerk/expo/native-components";
@@ -67,7 +68,7 @@ function Themed() {
   return (
     <>
       <StatusBar style={theme === "dark" ? "light" : "dark"} />
-      {/* A build without a Clerk key still opens: it offers only the on-device render. */}
+      {/* Signed in only to a server; the local backend (the default) has no account. */}
       {clerkPublishableKey ? (
         <ClerkProvider publishableKey={clerkPublishableKey} tokenCache={tokenCache}>
           <ClerkRoot />

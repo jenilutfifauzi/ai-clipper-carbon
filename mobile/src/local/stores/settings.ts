@@ -1,0 +1,180 @@
+// The Settings screen's AI and YouTube configuration (backend/app/settings_api.py, settings_store.py,
+// config.py), kept on the phone. The API keys are kept by expo-secure-store (Android's Keystore), never
+// in the data directory's JSON: settings.json holds only the provider, the models, the base URL and
+// thinking. The YouTube cookies file is kept where the server keeps it (youtube/cookies.txt in the data
+// directory), for the YouTube download to read. The settings answered never carry a key: only whether
+// one is set.
+
+import * as SecureStore from "expo-secure-store";
+
+import { HttpError } from "../http";
+import { dataFile, readJson, removeFile, writeJson, ensureDir } from "../storage";
+import { workerBusy } from "./libraryUses";
+
+export const SETTINGS_FILE = "settings.json";
+export const YOUTUBE_COOKIES = ["youtube", "cookies.txt"] as const;
+export const MAX_COOKIE_BYTES = 2 * 1024 * 1024;
+
+// config.py's defaults, which the environment would override on the server.
+export const DEFAULT_GEMINI_MODEL = "gemini-3.8-flash";
+export const DEFAULT_LLM_BASE_URL = "https://api.deepseek.com";
+export const DEFAULT_LLM_MODEL = "deepseek-flash";
+
+// The secure store's keys of the two secrets (letters, digits, ".", "-" and "_" only).
+const GEMINI_KEY = "ai-clipper.gemini_api_key";
+const LLM_KEY = "ai-clipper.llm_api_key";
+
+// What settings.json holds: SavedAppSettings without its keys.
+interface Saved {
+  llm_provider?: "gemini" | "openai";
+  gemini_model?: string;
+  llm_base_url?: string;
+  llm_model?: string;
+  llm_thinking?: boolean;
+}
+
+// The settings in force: the saved ones over config.py's defaults, the keys included. Never answered.
+export interface LlmSettings {
+  llm_provider: "gemini" | "openai";
+  gemini_model: string;
+  gemini_api_key: string | null;
+  llm_base_url: string;
+  llm_model: string;
+  llm_api_key: string | null;
+  llm_thinking: boolean;
+}
+
+// settings_api.py's SettingsView.
+export interface SettingsView {
+  provider: "gemini" | "openai-compatible";
+  model: string;
+  base_url: string | null;
+  thinking: boolean;
+  api_key_configured: boolean;
+  youtube_cookies_uploaded: boolean;
+}
+
+const saved = (): Saved => readJson<Saved>(dataFile(SETTINGS_FILE)) ?? {};
+
+// The LLM settings the Gemini calls are made with (selection, planner, agent): the key from the
+// secure store.
+export async function llmSettings(): Promise<LlmSettings> {
+  const values = saved();
+  return {
+    llm_provider: values.llm_provider ?? "gemini",
+    gemini_model: values.gemini_model ?? DEFAULT_GEMINI_MODEL,
+    gemini_api_key: (await SecureStore.getItemAsync(GEMINI_KEY)) || null,
+    llm_base_url: values.llm_base_url ?? DEFAULT_LLM_BASE_URL,
+    llm_model: values.llm_model ?? DEFAULT_LLM_MODEL,
+    llm_api_key: (await SecureStore.getItemAsync(LLM_KEY)) || null,
+    llm_thinking: values.llm_thinking ?? false,
+  };
+}
+
+// The YouTube cookies file the download reads (Netscape format), or null when none is uploaded.
+export function youtubeCookiesFile(): string | null {
+  const file = dataFile(...YOUTUBE_COOKIES);
+  return file.exists ? file.uri : null;
+}
+
+export async function view(): Promise<SettingsView> {
+  const settings = await llmSettings();
+  const provider = settings.llm_provider === "gemini" ? "gemini" : "openai-compatible";
+  return {
+    provider,
+    model: provider === "gemini" ? settings.gemini_model : settings.llm_model,
+    base_url: provider === "gemini" ? null : settings.llm_base_url,
+    thinking: settings.llm_thinking,
+    api_key_configured: Boolean(provider === "gemini" ? settings.gemini_api_key : settings.llm_api_key),
+    youtube_cookies_uploaded: youtubeCookiesFile() !== null,
+  };
+}
+
+function ensureIdle(): void {
+  if (workerBusy()) throw new HttpError(409, "Tunggu sampai pekerjaan yang sedang berjalan selesai sebelum mengubah pengaturan.");
+}
+
+// A base URL as the server takes one: http(s), with a host, without a username or password.
+export function validBaseUrl(url: string): boolean {
+  const match = /^([A-Za-z][A-Za-z0-9+.-]*):\/\/([^/?#]*)/.exec(url);
+  if (!match) return false;
+  const scheme = match[1].toLowerCase();
+  const authority = match[2];
+  if (scheme !== "http" && scheme !== "https") return false;
+  if (authority.includes("@")) return false;
+  const host = authority.replace(/:\d*$/, "").replace(/^\[|\]$/g, "");
+  return host.length > 0;
+}
+
+export interface SettingsUpdate {
+  provider: "gemini" | "openai-compatible";
+  model: string;
+  base_url: string | null;
+  api_key: string | null;
+  thinking: boolean;
+}
+
+// PUT /settings: settings_api.py's put_settings.
+export async function save(update: SettingsUpdate): Promise<SettingsView> {
+  ensureIdle();
+  if (!update.model.trim()) throw new HttpError(422, "Enter a model name.");
+  const key = update.api_key ? update.api_key.trim() : "";
+  if (key.length > 4096) throw new HttpError(422, "API keys must be 4096 characters or fewer.");
+  const values: Saved = saved();
+  if (update.provider === "openai-compatible") {
+    if (!update.base_url) throw new HttpError(422, "Enter the OpenAI-compatible API base URL.");
+    if (!validBaseUrl(update.base_url.trim())) throw new HttpError(422, "Base URL must be an http(s) URL without a username or password.");
+    // (selection_audio_signal, which needs Gemini, is off on the phone: it has no backend configuration.)
+    Object.assign(values, {
+      llm_provider: "openai",
+      llm_model: update.model.trim(),
+      llm_base_url: update.base_url.trim().replace(/\/+$/, ""),
+      llm_thinking: update.thinking,
+    });
+    if (key) await SecureStore.setItemAsync(LLM_KEY, key);
+  } else {
+    Object.assign(values, { llm_provider: "gemini", gemini_model: update.model.trim() });
+    if (key) await SecureStore.setItemAsync(GEMINI_KEY, key);
+  }
+  writeJson(dataFile(SETTINGS_FILE), values);
+  return view();
+}
+
+// settings_api.py's _valid_youtube_cookie_file: a Netscape cookies.txt with a YouTube cookie.
+export function validYoutubeCookies(text: string): boolean {
+  const lines = text.replace(/^﻿/, "").split(/\r\n|\r|\n/);
+  const header = lines.find((line) => line.trim())?.trim().toLowerCase() ?? "";
+  if (!header.includes("netscape http cookie file") && !header.includes("http cookie file")) return false;
+  for (const line of lines) {
+    if (!line || (line.startsWith("#") && !line.startsWith("#HttpOnly_"))) continue;
+    const columns = line.split("\t");
+    const domain = columns[0].replace(/^#HttpOnly_/, "").replace(/^\.+/, "").toLowerCase();
+    if (columns.length >= 7 && domain.endsWith("youtube.com") && columns[6]) return true;
+  }
+  return false;
+}
+
+// POST /settings/youtube-cookies: the picked file's name and bytes.
+export async function saveYoutubeCookies(filename: string, bytes: Uint8Array): Promise<SettingsView> {
+  ensureIdle();
+  if (!filename.toLowerCase().endsWith(".txt")) throw new HttpError(422, "Upload a YouTube cookies.txt file in Netscape format.");
+  if (bytes.length > MAX_COOKIE_BYTES) throw new HttpError(413, "Cookie files must be 2 MB or smaller.");
+  let text: string;
+  try {
+    text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    throw new HttpError(422, "This file is not a Netscape cookies.txt with at least one YouTube cookie.");
+  }
+  if (!validYoutubeCookies(text)) throw new HttpError(422, "This file is not a Netscape cookies.txt with at least one YouTube cookie.");
+  const file = dataFile(...YOUTUBE_COOKIES);
+  ensureDir(file.parentDirectory);
+  if (file.exists) file.delete();
+  file.create();
+  file.writeSync(bytes);
+  return view();
+}
+
+export function deleteYoutubeCookies(): void {
+  ensureIdle();
+  removeFile(dataFile(...YOUTUBE_COOKIES));
+}

@@ -1,5 +1,7 @@
+import { File } from "expo-file-system";
 import type { ImageURISource } from "react-native";
 
+import { HttpError, isLocalUrl, resolveLocalUrl } from "@/local/http";
 import { authToken, isOwnUrl } from "@/shared/api";
 import { peaksPyramid, type Peaks } from "@/shared/pages/job/advanced/timelineView";
 
@@ -8,7 +10,8 @@ import { peaksPyramid, type Peaks } from "@/shared/pages/job/advanced/timelineVi
 // has). Peaks chunks are fetched with the Bearer token, at most MAX_LOADS at a time, in the order
 // asked for, dropped from the queue when no item wants them any more by the time a load is free, and
 // kept for the session with their pyramids built once, as on the web. Filmstrip chunks are not
-// fetched here: an <Image> loads (and Fresco caches) each one, from the source this gives it.
+// fetched here: an <Image> loads (and Fresco caches) each one, from the source this gives it. A
+// local:// URL (the local backend's) needs no token: it is the file the backend answers, read here.
 
 const MAX_LOADS = 2;
 // A chunk whose fetch failed (but not with a 404, which is for good) is asked for again after this.
@@ -38,14 +41,20 @@ export class NativeMediaCache {
   // Each image's source, made with the token of when it was first asked for and kept, so that a tile
   // drawn again gets the same object and isn't loaded again as the token turns over.
   private sources = new Map<string, ImageURISource>();
+  // The local:// images whose files are being looked up.
+  private resolving = new Set<string>();
 
   /**
-   * The source of the image at `url` (a Filmstrip chunk, a thumbnail), with the owner's token; null
-   * until the token is known, when every listener is told.
+   * The source of the image at `url` (a Filmstrip chunk, a thumbnail), with the owner's token (or the
+   * local backend's file); null until the token (or the file) is known, when every listener is told.
    */
   image(url: string): ImageURISource | null {
     const kept = this.sources.get(url);
     if (kept) return kept;
+    if (isLocalUrl(url)) {
+      this.resolve(url);
+      return null;
+    }
     const token = isOwnUrl(url) ? this.freshToken() : null;
     if (token === undefined) return null;
     const source = { uri: url, headers: token ? { Authorization: `Bearer ${token}` } : undefined };
@@ -68,7 +77,7 @@ export class NativeMediaCache {
       this.queue.set(url, {
         wanted: [wanted],
         run: async (signal) => {
-          const levels = peaksPyramid(readPeaks(await (await this.fetched(url, signal)).arrayBuffer()));
+          const levels = peaksPyramid(readPeaks(await this.fetched(url, signal)));
           if (this.generation === generation) this.peaksChunks.set(url, { levels, arrived: performance.now() });
         },
       });
@@ -92,6 +101,26 @@ export class NativeMediaCache {
     this.loading.clear();
     this.failed.clear();
     this.sources.clear();
+  }
+
+  // Look up the file of the local:// image at `url`, kept as its source once known; one that isn't
+  // there is asked for again after RETRY_MS (a 404 for good).
+  private resolve(url: string) {
+    if (this.resolving.has(url) || (this.failed.get(url) ?? -Infinity) > performance.now()) return;
+    this.resolving.add(url);
+    const generation = this.generation;
+    void resolveLocalUrl(url)
+      .then(
+        (uri) => {
+          if (this.generation !== generation) return;
+          this.sources.set(url, { uri });
+          this.tell();
+        },
+        (error) => {
+          if (this.generation === generation) this.failed.set(url, error instanceof HttpError && error.status === 404 ? Infinity : performance.now() + RETRY_MS);
+        },
+      )
+      .finally(() => this.resolving.delete(url));
   }
 
   private tell() {
@@ -120,12 +149,18 @@ export class NativeMediaCache {
     return this.token ? this.token.value : undefined;
   }
 
-  private async fetched(url: string, signal: AbortSignal): Promise<Response> {
+  private async fetched(url: string, signal: AbortSignal): Promise<ArrayBuffer> {
+    if (isLocalUrl(url)) {
+      const uri = await resolveLocalUrl(url).catch((error: unknown) => {
+        throw error instanceof HttpError && error.status === 404 ? new Gone(url) : error;
+      });
+      return new File(uri).arrayBuffer();
+    }
     const token = isOwnUrl(url) ? await authToken() : null;
     const answer = await fetch(url, { signal, headers: token ? { Authorization: `Bearer ${token}` } : undefined });
     if (answer.status === 404) throw new Gone(url);
     if (!answer.ok) throw new Error(`${answer.status} for ${url}`);
-    return answer;
+    return answer.arrayBuffer();
   }
 
   private next() {

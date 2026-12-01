@@ -4,6 +4,7 @@ import { AlertTriangle, Check, Clapperboard, KeyRound, Link2, Trash2, Upload } f
 import { useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 
+import { usesServer } from "@/lib/config";
 import { api, type AppSettings, type SettingsProvider } from "@/shared/api";
 import { Button, Field, glass, Label, Select, T } from "@/ui/components";
 import { Page } from "@/ui/Shell";
@@ -15,7 +16,8 @@ const PROVIDERS: { value: SettingsProvider; label: string }[] = [
 ];
 
 // Pengaturan (SettingsPage.tsx): the AI provider and model, and the YouTube cookies. On the phone it
-// also opens the on-device Local Render, which the web doesn't have.
+// also opens the on-device Local Render, which the web doesn't have. Without a server (the local
+// backend) there is no account: what is kept is kept on this phone.
 export default function SettingsScreen() {
   const t = useTokens();
   const [settings, setSettings] = useState<AppSettings | null>(null);
@@ -131,15 +133,17 @@ export default function SettingsScreen() {
         </T>
       </View>
 
-      <View
-        accessibilityRole="text"
-        style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, borderRadius: RADIUS.panel, borderWidth: 1, borderColor: t.waiting + "66", backgroundColor: t.waitingSurface, padding: 16 }}
-      >
-        <AlertTriangle size={18} color={t.waiting} style={{ marginTop: 2 }} />
-        <T size="sm" style={{ flex: 1 }}>
-          Pengaturan ini hanya berlaku untuk akunmu. API key dan cookies disimpan di server pada workspace akun yang terpisah; jangan bagikan sesi akunmu.
-        </T>
-      </View>
+      {usesServer ? (
+        <View
+          accessibilityRole="text"
+          style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, borderRadius: RADIUS.panel, borderWidth: 1, borderColor: t.waiting + "66", backgroundColor: t.waitingSurface, padding: 16 }}
+        >
+          <AlertTriangle size={18} color={t.waiting} style={{ marginTop: 2 }} />
+          <T size="sm" style={{ flex: 1 }}>
+            Pengaturan ini hanya berlaku untuk akunmu. API key dan cookies disimpan di server pada workspace akun yang terpisah; jangan bagikan sesi akunmu.
+          </T>
+        </View>
+      ) : null}
 
       <View style={section}>
         <View>
@@ -306,7 +310,9 @@ export default function SettingsScreen() {
         <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 6 }}>
           <Link2 size={13} color={t.muted} style={{ marginTop: 2 }} />
           <T size="xs" tone="muted" style={{ flex: 1 }}>
-            Cookies disimpan di server aplikasi dengan izin akses terbatas, tidak ditampilkan kembali, dan digunakan hanya untuk unduhan YouTube berikutnya.
+            {usesServer
+              ? "Cookies disimpan di server aplikasi dengan izin akses terbatas, tidak ditampilkan kembali, dan digunakan hanya untuk unduhan YouTube berikutnya."
+              : "Cookies disimpan di HP ini saja, tidak ditampilkan kembali, dan digunakan hanya untuk unduhan YouTube berikutnya."}
           </T>
         </View>
       </View>

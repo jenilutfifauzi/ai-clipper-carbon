@@ -3,6 +3,9 @@
 // token, reconnecting by itself after a drop as EventSource does. The ported hooks use it as they
 // use EventSource on the web.
 
+import { connect as connectLocal } from "@/local/events";
+import { isLocalUrl } from "@/local/http";
+
 import { authToken } from "./api";
 
 type Listener = (event: { data: string }) => void;
@@ -21,6 +24,8 @@ export class NativeEventSource {
 
   private listeners = new Map<string, Set<Listener>>();
   private xhr: XMLHttpRequest | null = null;
+  // The local backend's stream (a local:// URL): how to stop it.
+  private local: (() => void) | null = null;
   private seen = 0;
   private buffer = "";
   private lastId = "";
@@ -45,6 +50,17 @@ export class NativeEventSource {
     const xhr = this.xhr;
     this.xhr = null;
     xhr?.abort();
+    this.local?.();
+    this.local = null;
+  }
+
+  // An event as the server's stream would bring it.
+  private deliver(type: string, data: string, id?: string): void {
+    if (this.readyState === NativeEventSource.CLOSED) return;
+    if (id !== undefined) this.lastId = id;
+    const event = { data };
+    if (type === "message") this.onmessage?.(event);
+    this.listeners.get(type)?.forEach((listener) => listener(event));
   }
 
   private async connect(): Promise<void> {
@@ -52,6 +68,28 @@ export class NativeEventSource {
     this.readyState = NativeEventSource.CONNECTING;
     this.seen = 0;
     this.buffer = "";
+    if (isLocalUrl(this.url)) {
+      // Opened on the next tick, as a connection is: the caller sets its listeners first.
+      await Promise.resolve();
+      if (this.readyState === NativeEventSource.CLOSED) return;
+      // Open first, as the server's stream is open before its first event.
+      this.readyState = NativeEventSource.OPEN;
+      this.onopen?.();
+      if (this.readyState === NativeEventSource.CLOSED) return;
+      const stop = connectLocal(
+        this.url,
+        (type, data, id) => this.deliver(type, typeof data === "string" ? data : JSON.stringify(data), id),
+        this.lastId || null,
+      );
+      if (!stop) {
+        this.readyState = NativeEventSource.CLOSED;
+        this.onerror?.();
+        return;
+      }
+      if (this.readyState === NativeEventSource.CLOSED) stop();
+      else this.local = stop;
+      return;
+    }
     const token = await authToken().catch(() => null);
     if (this.readyState === NativeEventSource.CLOSED) return;
     const xhr = new XMLHttpRequest();

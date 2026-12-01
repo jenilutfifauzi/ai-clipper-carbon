@@ -1,14 +1,15 @@
-import { useVideoPlayer, VideoView } from "expo-video";
+import { useVideoPlayer, VideoView, type VideoSource } from "expo-video";
 import { AlertCircle, Download, Hourglass, Loader2, Play } from "lucide-react-native";
 import { useEffect, useMemo, useState } from "react";
 import { Image, Pressable, View } from "react-native";
 
-import { api, authToken, mediaUrl, type Aspect, type Candidate, type Clip, type ExportPresetList, type JobProgress, type RenderedClip, type StylePreset } from "@/shared/api";
+import { api, mediaUrl, type Aspect, type Candidate, type Clip, type ExportPresetList, type JobProgress, type RenderedClip, type StylePreset } from "@/shared/api";
 import { downloadName, formatBytes, timeLeft } from "@/shared/format";
 import { tallestAspect } from "@/shared/pages/job/editor/canvas";
 import { same } from "@/shared/pages/job/editor/merge";
 import { overridden } from "@/shared/pages/job/editor/useStyleDraft";
 import { againPreset, batchParts, settingsLine } from "@/shared/pages/job/exportPresets";
+import { useMediaSource } from "@/features/editor/nativeMedia";
 import { useApiSource } from "@/ui/ApiImage";
 import { Button, Panel, Skeleton, Spin, T } from "@/ui/components";
 import { CopyButton, ScoreRing } from "@/ui/extras";
@@ -161,14 +162,13 @@ function ClipPlayer({ uri, poster, label, shape }: { uri: string; poster: string
 }
 
 function Player({ uri, label }: { uri: string; label: string }) {
-  const [token, setToken] = useState<string | null | undefined>(undefined);
-  useEffect(() => void authToken().then(setToken), []);
-  if (token === undefined) return null;
-  return <AuthedPlayer uri={uri} token={token} label={label} />;
+  const source = useMediaSource(uri);
+  if (!source) return null;
+  return <SourcedPlayer source={source} label={label} />;
 }
 
-function AuthedPlayer({ uri, token, label }: { uri: string; token: string | null; label: string }) {
-  const player = useVideoPlayer({ uri, headers: token ? { Authorization: `Bearer ${token}` } : undefined }, (created) => created.play());
+function SourcedPlayer({ source, label }: { source: VideoSource; label: string }) {
+  const player = useVideoPlayer(source, (created) => created.play());
   return <VideoView player={player} nativeControls contentFit="contain" accessibilityLabel={`Clip: ${label}`} style={{ flex: 1 }} />;
 }
 

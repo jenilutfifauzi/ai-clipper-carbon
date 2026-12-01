@@ -7,6 +7,7 @@
 import { File as DiskFile } from "expo-file-system";
 
 import { apiRoot } from "@/lib/config";
+import { isLocalUrl, localFetch, LocalXhr, resolveLocalUrl } from "@/local/http";
 
 // A file picked on the phone (the document or image picker): what FormData takes in React Native.
 export interface NativeFile {
@@ -22,7 +23,7 @@ type File = NativeFile;
 // the XHR uploads below still take the NativeFile as it is.
 function formFile(file: NativeFile): Blob {
   const bytes = async () => new Uint8Array(await new DiskFile(file.uri).arrayBuffer());
-  return { name: file.name, type: file.type, size: file.size, bytes } as unknown as Blob;
+  return { uri: file.uri, name: file.name, type: file.type, size: file.size, bytes } as unknown as Blob;
 }
 
 // The API's root on the configured server: "https://host/api".
@@ -1958,7 +1959,7 @@ async function send(path: string, init?: RequestInit): Promise<Response> {
   const token = await clerkTokenProvider?.();
   if (token) headers.set("Authorization", `Bearer ${token}`);
 
-  const response = await fetch(`${apiBase()}${path}`, {
+  const response = await (isLocalUrl(apiBase()) ? localFetch : fetch)(`${apiBase()}${path}`, {
     ...init,
     headers,
   });
@@ -2557,7 +2558,7 @@ export function uploadJob(
   onProgress: (progress: UploadProgress) => void,
   project?: Project,
 ): { done: Promise<Job>; abort: () => void } {
-  const xhr = new XMLHttpRequest();
+  const xhr = (isLocalUrl(apiBase()) ? new LocalXhr() : new XMLHttpRequest()) as XMLHttpRequest;
   const done = new Promise<Job>((resolve, reject) => {
     xhr.upload.onprogress = (event) => onProgress({ loaded: event.loaded, total: event.total || file.size });
     xhr.onload = () => {
@@ -2600,7 +2601,7 @@ export const narrationEventsUrl = (id: string) => `${API()}/narrations/${encodeU
  * The backend converts it before it answers, so the upload reaching 100% isn't the end.
  */
 export function uploadMedia(file: File, onProgress: (progress: UploadProgress) => void): { done: Promise<MediaItem>; abort: () => void } {
-  const xhr = new XMLHttpRequest();
+  const xhr = (isLocalUrl(apiBase()) ? new LocalXhr() : new XMLHttpRequest()) as XMLHttpRequest;
   const done = new Promise<MediaItem>((resolve, reject) => {
     xhr.upload.onprogress = (event) => onProgress({ loaded: event.loaded, total: event.total || file.size });
     xhr.onload = () => {
@@ -2639,4 +2640,14 @@ async function sendAuthorized(xhr: XMLHttpRequest, path: string, form: FormData)
 // signed out.
 export async function authToken(): Promise<string | null> {
   return (await clerkTokenProvider?.()) ?? null;
+}
+
+// What an <Image>, a player or a download loads for `url`: the local backend's file:// URI for a
+// local:// URL, the server's own URLs with the owner's token, and others as they are.
+export async function mediaSource(url: string): Promise<{ uri: string; headers?: Record<string, string> }> {
+  const uri = absoluteUrl(url);
+  if (isLocalUrl(uri)) return { uri: await resolveLocalUrl(uri) };
+  if (!isOwnUrl(uri)) return { uri };
+  const token = await authToken();
+  return token ? { uri, headers: { Authorization: `Bearer ${token}` } } : { uri };
 }

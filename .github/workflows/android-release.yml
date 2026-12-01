@@ -30,10 +30,9 @@ jobs:
     defaults:
       run:
         working-directory: mobile
-    env:
-      # Public client configuration. Both may be unset: the app then offers only Local Render.
-      EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ vars.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY }}
-      EXPO_PUBLIC_API_BASE_URL: ${{ vars.EXPO_PUBLIC_API_BASE_URL }}
+    # No EXPO_PUBLIC_USE_SERVER: the app is built to run on its own, with the local backend and no
+    # sign-in (.scratch/mobile-offline/spec.md). A server build (EXPO_PUBLIC_USE_SERVER=1 with the
+    # Clerk key and the API's URL) is made by hand and smoke-tested with `smoke-test.sh <apk> server`.
     steps:
       - uses: actions/checkout@v4
 
@@ -69,7 +68,6 @@ jobs:
           echo "tag=android-v$version-build.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
           echo "apk=ai-clipper-carbon-$version-build.${{ github.run_number }}.apk" >> "$GITHUB_OUTPUT"
           if [ "$HAS_KEYSTORE" = "true" ]; then echo "signing=release" >> "$GITHUB_OUTPUT"; else echo "signing=debug" >> "$GITHUB_OUTPUT"; fi
-          if [ -n "$EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY" ] && [ -n "$EXPO_PUBLIC_API_BASE_URL" ]; then echo "account=yes" >> "$GITHUB_OUTPUT"; else echo "account=no" >> "$GITHUB_OUTPUT"; fi
 
       - name: Build the release APK
         working-directory: mobile/android
@@ -112,7 +110,7 @@ jobs:
           target: google_apis
           disable-animations: true
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: bash mobile/scripts/smoke-test.sh "${{ runner.temp }}/${{ steps.meta.outputs.apk }}" "${{ steps.meta.outputs.account }}"
+          script: bash mobile/scripts/smoke-test.sh "${{ runner.temp }}/${{ steps.meta.outputs.apk }}" local
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -135,8 +133,8 @@ jobs:
             Test build of the Android app from `${{ github.ref_name }}` at ${{ github.sha }}.
 
             - **Signing:** ${{ steps.meta.outputs.signing == 'release' && 'release keystore' || 'debug key. For testing only; uninstall it before installing a build signed with another key.' }}
-            - **Sign-in and AI Jobs:** ${{ steps.meta.outputs.account == 'yes' && 'configured' || 'not configured in this build. Only Local Render (trim, 9:16 crop, captions, hook, watermark on the phone) works.' }}
+            - **Offline:** no sign-in and no server. The app answers its own API on the phone and keeps its data there (Projects from a video on the phone, opened in the editors; Pengaturan with the Gemini key; presets, Looks, logos, fonts, the Media Library). Clips from a video or a YouTube link need transcribing and choosing Candidates with Gemini, and exporting needs rendering on the phone: those are still being built (.scratch/mobile-offline/spec.md); Local Render (trim, 9:16 crop, captions, hook, watermark on the phone) works.
             - **ABIs:** arm64-v8a, armeabi-v7a, x86_64. Android 7.0 or later.
-            - **Checked automatically:** type check, unit tests, and that the app opens to its first screen on an Android 14 emulator. Signing in, AI Jobs, the editors, rendering, saving to the gallery and sharing have not been run on a device.
+            - **Checked automatically:** type check, unit tests, and that the app opens to Home and to Local Render on an Android 14 emulator. Jobs, the editors, rendering, saving to the gallery and sharing have not been run on a device.
 
             Install: download the `.apk` on the phone, open it, and allow installing from that source.

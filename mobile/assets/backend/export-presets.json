@@ -1,0 +1,58 @@
+[
+ {
+  "id": "shorts",
+  "name": "Shorts / TikTok / Reels",
+  "settings": {
+   "codec": "h264",
+   "resolution": 1080,
+   "fps": null,
+   "quality": "recommended",
+   "bitrate": null,
+   "loudness": -14
+  },
+  "order": 0,
+  "builtin": true
+ },
+ {
+  "id": "small",
+  "name": "Small",
+  "settings": {
+   "codec": "h264",
+   "resolution": 720,
+   "fps": null,
+   "quality": "smallest",
+   "bitrate": null,
+   "loudness": -14
+  },
+  "order": 10,
+  "builtin": true
+ },
+ {
+  "id": "high-quality",
+  "name": "High quality",
+  "settings": {
+   "codec": "hevc",
+   "resolution": 1440,
+   "fps": null,
+   "quality": "high",
+   "bitrate": null,
+   "loudness": -14
+  },
+  "order": 20,
+  "builtin": true
+ },
+ {
+  "id": "archive",
+  "name": "Archive",
+  "settings": {
+   "codec": "hevc",
+   "resolution": 2160,
+   "fps": null,
+   "quality": "high",
+   "bitrate": null,
+   "loudness": null
+  },
+  "order": 30,
+  "builtin": true
+ }
+]
