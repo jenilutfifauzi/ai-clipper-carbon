@@ -17,6 +17,7 @@ import { download } from "@/ui/files";
 import { useTokens } from "@/ui/theme";
 import { candidateName, ratio } from "./CandidateList";
 import { RenderButton, SaveAudioButton } from "./RenderButton";
+import { watchPlayer } from "@/ui/watchPlayer";
 
 // How many more Clips are drawn each time "more" is reached.
 const BATCH = 6;
@@ -169,6 +170,7 @@ function Player({ uri, label }: { uri: string; label: string }) {
 
 function SourcedPlayer({ source, label }: { source: VideoSource; label: string }) {
   const player = useVideoPlayer(source, (created) => created.play());
+  useEffect(() => watchPlayer(player, "clip"), [player]);
   return <VideoView player={player} nativeControls contentFit="contain" accessibilityLabel={`Clip: ${label}`} style={{ flex: 1 }} />;
 }
 

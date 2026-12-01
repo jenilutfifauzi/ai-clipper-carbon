@@ -5,7 +5,7 @@ import { Pressable, View } from "react-native";
 import type { MediaItem } from "@/shared/api";
 import { layout, type BottomTab } from "@/shared/pages/job/advanced/workspaceLayout";
 import { raised, T } from "@/ui/components";
-import { useTokens } from "@/ui/theme";
+import { useTokens, hitSlopFor } from "@/ui/theme";
 import { KeyingContext, type Keying } from "./KeyCluster";
 import { KeyframesPane } from "./KeyframesPane";
 
@@ -74,7 +74,7 @@ export function BottomTabs({ value, onChange }: { value: BottomTab; onChange: (t
       {BOTTOM_TABS.map((tab) => {
         const selected = value === tab.value;
         return (
-          <Pressable
+          <Pressable hitSlop={hitSlopFor(32)}
             key={tab.value}
             accessibilityRole="tab"
             accessibilityState={{ selected }}

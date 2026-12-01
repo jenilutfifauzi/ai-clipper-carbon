@@ -10,7 +10,8 @@ import FACES from "../../../assets/backend/fonts/faces.json";
 import { dataDir, ensureDir } from "../storage";
 import { IMPORTED_DIR } from "../stores/fonts";
 import { BUNDLED_FONT_FILES } from "../stores/fontsBundled";
-import { provideFfmpeg } from "./ffmpeg";
+import { trackWork } from "../../ui/playbackLog";
+import { provideFfmpeg, type FfmpegRunner } from "./ffmpeg";
 import { filePath, nativeFfmpegRunner, type FfmpegNative } from "./ffmpegRunner";
 
 const FONTS = new Directory(Paths.document, "ffmpeg-fonts");
@@ -48,7 +49,28 @@ async function fontsDir(): Promise<string> {
   return filePath(bundled.uri).replace(/\/$/, "");
 }
 
-provideFfmpeg(nativeFfmpegRunner(FfmpegRunnerModule as FfmpegNative | null, fontsDir));
+// What an ffmpeg run is called in the playback log: its input and output files.
+function described(args: string[]): string {
+  const name = (path: string | undefined) => (path ?? "?").split("/").pop();
+  const input = args.indexOf("-i");
+  return `ffmpeg ${name(input >= 0 ? args[input + 1] : undefined)} -> ${name(args[args.length - 1])}`;
+}
+
+function logged(runner: FfmpegRunner): FfmpegRunner {
+  return {
+    ...runner,
+    async ffmpeg(args, options) {
+      const done = trackWork(described(args));
+      try {
+        return await runner.ffmpeg(args, options);
+      } finally {
+        done();
+      }
+    },
+  };
+}
+
+provideFfmpeg(logged(nativeFfmpegRunner(FfmpegRunnerModule as FfmpegNative | null, fontsDir)));
 
 // FFmpegKit's version and ABI, or why it didn't load; null without the module.
 export function ffmpegInfo() {

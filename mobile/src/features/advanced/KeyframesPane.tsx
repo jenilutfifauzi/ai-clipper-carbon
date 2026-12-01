@@ -14,7 +14,7 @@ import { valueAt } from "@/shared/pages/job/editor/keyframes";
 import { usePlayback } from "@/shared/pages/job/editor/playback";
 import { Button, raised, T, TYPE } from "@/ui/components";
 import { withAlpha } from "@/ui/fields";
-import { useTokens } from "@/ui/theme";
+import { useTokens, hitSlopFor } from "@/ui/theme";
 import { applyKeyed, KeyCluster, useKeyTime, usePickedKeyed, type Keying } from "./KeyCluster";
 import { EaseSelect, KEY_FIELDS } from "./KeyEase";
 
@@ -162,7 +162,7 @@ function Pane({ keying, fps, item: ref, keyed, rows }: { keying: Keying; fps: nu
       <View style={{ minHeight: 44, flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, rowGap: 4, borderBottomWidth: 1, borderBottomColor: t.border, paddingHorizontal: 8, paddingVertical: 4 }}>
         <View accessibilityLabel="View" style={{ flexDirection: "row", borderRadius: 10, backgroundColor: t.fill, padding: 2 }}>
           {(["dopesheet", "curves"] as const).map((name) => (
-            <Pressable
+            <Pressable hitSlop={hitSlopFor(32)}
               key={name}
               accessibilityRole="button"
               accessibilityState={{ selected: view === name }}

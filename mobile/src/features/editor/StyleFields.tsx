@@ -7,7 +7,7 @@ import { InspectorLayout } from "@/shared/components/inspectorLayout";
 import type { StyleControls, StylePart } from "@/shared/pages/job/editor/useStyleDraft";
 import { Skeleton, T } from "@/ui/components";
 import { FieldGrid, TurningChevron } from "@/ui/fields";
-import { useTokens } from "@/ui/theme";
+import { useTokens, hitSlopFor } from "@/ui/theme";
 
 /** The reset button of an overridden style field, after its label; nothing when it is the Preset's. */
 export function StyleMarker({ style, part, field, label }: { style: StyleControls; part: StylePart; field: string; label: string }) {
@@ -48,7 +48,7 @@ export function Group({ title, children }: { title: string; children: ReactNode 
     const open = !inspector.folded.includes(title);
     return (
       <View style={{ minWidth: 0, borderTopWidth: 1, borderTopColor: t.border, paddingTop: 4 }}>
-        <Pressable
+        <Pressable hitSlop={hitSlopFor(40)}
           accessibilityRole="button"
           accessibilityState={{ expanded: open }}
           onPress={() => inspector.onFold(title, open)}

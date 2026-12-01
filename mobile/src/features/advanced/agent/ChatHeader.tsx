@@ -9,7 +9,7 @@ import type { AgentTurnView } from "@/shared/pages/job/advanced/agent/agentStrea
 import { rememberedFollow } from "@/shared/pages/job/advanced/agent/follow";
 import { matchingThreads, type AgentThreads } from "@/shared/pages/job/advanced/agent/threads";
 import { Button, ConfirmDialog, Field, glass, Sheet, T } from "@/ui/components";
-import { RADIUS, TAP, useTokens } from "@/ui/theme";
+import { RADIUS, TAP, useTokens, hitSlopFor } from "@/ui/theme";
 import { ActionSheet } from "./menu";
 
 /** The chat as text: each turn's prompt after "You:", then the Agent's text after "Agent:". */
@@ -146,7 +146,7 @@ function ThreadList({ threads }: { threads: AgentThreads }) {
 
   return (
     <>
-      <Pressable
+      <Pressable hitSlop={hitSlopFor(32)}
         accessibilityRole="button"
         accessibilityLabel={`Chats: ${active?.title ?? "Agent"}`}
         accessibilityState={{ expanded: open }}

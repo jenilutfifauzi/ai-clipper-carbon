@@ -2,6 +2,7 @@ import { createVideoPlayer, type VideoPlayer, type VideoSource } from "expo-vide
 import { useEffect, useRef, useState } from "react";
 
 import { absoluteUrl, isOwnUrl, mediaSource } from "@/shared/api";
+import { watchPlayer } from "@/ui/watchPlayer";
 
 /**
  * The part of an HTMLMediaElement the web's preview modules use (playback.ts's decks, follow.ts,
@@ -21,6 +22,8 @@ import { absoluteUrl, isOwnUrl, mediaSource } from "@/shared/api";
  */
 // Every player made and not yet released, and whether their sound is held silent (holdSound).
 const live = new Set<NativeMedia>();
+// How many players were made: each is named by it in the playback log.
+let decks = 0;
 let held = false;
 
 /**
@@ -52,11 +55,13 @@ export class NativeMedia {
 
   constructor(player: VideoPlayer) {
     this.player = player;
+    decks += 1;
     player.timeUpdateEventInterval = TIME_UPDATE_SECS;
     player.preservesPitch = true;
     live.add(this);
     if (held) player.muted = true;
     this.subscriptions = [
+      { remove: watchPlayer(player, `deck${decks}`) },
       player.addListener("timeUpdate", ({ currentTime }) => {
         // A seek under way: the player may still report where it was.
         if (this.seekTimer) return;

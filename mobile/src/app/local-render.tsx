@@ -1,5 +1,6 @@
 import { useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from "react";
-import { Asset, requestPermissionsAsync } from "expo-media-library";
+import { Asset } from "expo-media-library";
+import { requestPermissionsAsync } from "expo-media-library/legacy";
 import * as ImagePicker from "expo-image-picker";
 import { router } from "expo-router";
 import * as Sharing from "expo-sharing";
@@ -24,6 +25,7 @@ import {
 } from "@/lib/localOverlayPlan";
 import { renderErrorMessage } from "@/lib/renderErrors";
 import { colors, TOUCH_TARGET } from "@/lib/theme";
+import { watchPlayer } from "@/ui/watchPlayer";
 
 type LocalVideo = {
   uri: string;
@@ -41,6 +43,7 @@ function VideoPreview({ uri, ref }: { uri: string; ref: Ref<PreviewHandle> }) {
   const player = useVideoPlayer(uri, (videoPlayer) => {
     videoPlayer.loop = true;
   });
+  useEffect(() => watchPlayer(player, "local-preview"), [player]);
   useImperativeHandle(
     ref,
     () => ({

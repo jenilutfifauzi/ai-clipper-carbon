@@ -3,7 +3,7 @@ import { Pressable, View, type StyleProp, type ViewStyle } from "react-native";
 
 import type { Aspect, Candidate } from "@/shared/api";
 import { raised, T } from "@/ui/components";
-import { RADIUS, useTokens } from "@/ui/theme";
+import { RADIUS, useTokens, hitSlopFor } from "@/ui/theme";
 
 // The Canvas Aspects a Candidate can have (docs/adr/0022), in the picker's order, each with what its
 // button tells a screen reader.
@@ -47,7 +47,7 @@ export function AspectPicker({ value, onPick, busy = false, style }: { value: As
         const on = aspect === value;
         const color = on ? t.text : t.muted;
         return (
-          <Pressable
+          <Pressable hitSlop={hitSlopFor(36)}
             key={aspect}
             accessibilityRole="button"
             accessibilityLabel={name}

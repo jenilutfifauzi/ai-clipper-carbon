@@ -11,7 +11,7 @@ import { ffmpegRunner } from "../native/ffmpeg";
 import { beginWork } from "../native/work";
 import { dataDir } from "../storage";
 import { Invalid, bool, float, language, nullable, object, optional, required, str, validate, type Schema } from "../stores/libraryValidation";
-import { KokoroBusy, kokoroModel, kokoroSpeech } from "../stores/kokoro";
+import { KOKORO_BYTES, KokoroBusy, kokoroModel, kokoroSpeech } from "../stores/kokoro";
 import * as media from "../stores/media";
 import {
   DEFAULT_PAUSE_SECS,
@@ -31,6 +31,7 @@ import {
 import { pathOf, uriOf } from "../stores/renderIo";
 import { saveVoiceSettings, ttsSettings } from "../stores/settings";
 import { SpeechError, cloudEngines, defaultEngine, wavBytes, type SpeechDeps, type VoiceEngine } from "../stores/voices";
+import { logError } from "@/ui/playbackLog";
 
 const folderPath = (directory: Directory) => pathOf(directory.uri).replace(/\/$/, "");
 
@@ -46,8 +47,27 @@ const speechDeps: SpeechDeps = {
 };
 
 // The engines offered now, in the engine picker's order: the cloud ones set up in Pengaturan, then Kokoro.
+// Kokoro's download state, "absent" when it can't be told (its folder unreadable) so that the tab still opens.
+function kokoroState(): ReturnType<typeof kokoroModel.state> {
+  try {
+    return kokoroModel.state();
+  } catch (error) {
+    console.warn("narration: Kokoro's state couldn't be read", error);
+    logError("kokoro state", error);
+    return { state: "absent", done: 0, total: KOKORO_BYTES, message: null };
+  }
+}
+
+// A cloud engine that can't be set up (its settings unreadable) is left out: Kokoro is still offered.
 async function engines(): Promise<VoiceEngine[]> {
-  return [...cloudEngines(await ttsSettings(), speechDeps), kokoroSpeech];
+  let cloud: VoiceEngine[] = [];
+  try {
+    cloud = cloudEngines(await ttsSettings(), speechDeps);
+  } catch (error) {
+    console.warn("narration: the speech services' settings couldn't be read", error);
+    logError("voice settings", error);
+  }
+  return [...cloud, kokoroSpeech];
 }
 
 const narrations = new NarrationRunner<media.MediaItem>({
@@ -133,19 +153,36 @@ const voiceSettingsBody = object(
 get("/voices", async (request) => {
   const asked = languageQuery(request, "language");
   const offered = await engines();
-  const ready = await Promise.all(offered.map((engine) => engine.ready()));
-  const listed = await Promise.all(
-    offered.map(async (engine, i) => ({
-      id: engine.id,
-      label: engine.label,
-      service: engine.service,
-      local: engine.local,
-      ready: ready[i],
-      takes_style: engine.takesStyle,
-      voices: (await engine.voices()).map((voice) => ({ id: voice.id, name: voice.name, detail: voice.detail, language: voice.language })),
-    })),
+  // An engine that fails to list its Voices is left out, with its error logged, so that the tab still
+  // opens with the others (a cloud service that is down must not hide Kokoro).
+  const answers = await Promise.all(
+    offered.map(async (engine) => {
+      try {
+        const ready = await engine.ready();
+        const voices = await engine.voices();
+        return { engine, ready, voices };
+      } catch (error) {
+        console.warn(`narration: the ${engine.id} engine couldn't list its Voices`, error);
+        logError(`voices of ${engine.id}`, error);
+        return null;
+      }
+    }),
   );
-  return { engines: listed, default: defaultEngine(offered, ready, asked), kokoro: kokoroModel.state() };
+  const kept = answers.filter((answer): answer is NonNullable<typeof answer> => answer !== null);
+  const listed = kept.map(({ engine, ready, voices }) => ({
+    id: engine.id,
+    label: engine.label,
+    service: engine.service,
+    local: engine.local,
+    ready,
+    takes_style: engine.takesStyle,
+    voices: voices.map((voice) => ({ id: voice.id, name: voice.name, detail: voice.detail, language: voice.language })),
+  }));
+  return {
+    engines: listed,
+    default: defaultEngine(kept.map(({ engine }) => engine), kept.map(({ ready }) => ready), asked),
+    kokoro: kokoroState(),
+  };
 });
 
 // Start downloading Kokoro's model (about 132 MB) in the background, taken up from what an earlier

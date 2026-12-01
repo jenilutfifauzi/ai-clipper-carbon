@@ -1,7 +1,7 @@
 import { Pause, Play, SkipForward } from "lucide-react-native";
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Image, StyleSheet, View, type ImageStyle, type LayoutChangeEvent, type ViewStyle } from "react-native";
-import Svg, { Defs, FeGaussianBlur, Filter, G, Path, Rect, Text as SvgText, TSpan } from "react-native-svg";
+import Svg, { Defs, FeGaussianBlur, Filter, G, Path, Rect, Text as SvgText } from "react-native-svg";
 
 import {
   CUE_MAX_SCALE,
@@ -43,7 +43,8 @@ import { picturesAt } from "@/shared/pages/job/editor/smartGuides";
 import { behindId, stagePictures } from "@/shared/pages/job/editor/stagePictures";
 import type { StageItem } from "@/shared/pages/job/editor/StageEdit";
 import { drawnShadow, highlightShape, hookBorder } from "@/shared/pages/job/editor/styleShape";
-import { trackedWidth, trackedX, wordSpan } from "@/shared/pages/job/editor/tracking";
+import { trackedWidth, wordSpan } from "@/shared/pages/job/editor/tracking";
+import { placeParts } from "./runLayout";
 import { useApiSource } from "@/ui/ApiImage";
 import { Button, T } from "@/ui/components";
 import { RADIUS, useTokens } from "@/ui/theme";
@@ -724,6 +725,58 @@ function CaptionLines({ cue, active, plan, font }: { cue: Cue; active: number; p
   );
 }
 
+/**
+ * A line of text in parts that differ in colour (the spoken Word, an emphasised run), centred on `centreX`.
+ * Each part is its own <SvgText> placed from the measured widths of what comes before it, as the web's
+ * canvas measures (trackedWidth, wordSpan): react-native-svg on Android lays several <TSpan>s of one
+ * text out wrongly (words on top of each other, gaps between), while a part drawn alone is set right.
+ * A part's leading and trailing spaces only move the next one: SVG would collapse them.
+ */
+function Runs({
+  parts,
+  centreX,
+  baseline,
+  family,
+  fontSize,
+  tracking,
+  fill,
+  stroke,
+  strokeWidth,
+  transform,
+}: {
+  parts: { text: string; fill?: string }[];
+  centreX: number;
+  baseline: number;
+  family: string | undefined;
+  fontSize: number;
+  tracking: number;
+  fill: string;
+  stroke?: string;
+  strokeWidth?: number;
+  transform?: string;
+}) {
+  useMeasured();
+  const placed = placeParts(parts, centreX, (text) => textWidth(family ?? null, fontSize, text), tracking);
+  const drawn = placed.map(({ index, text, x }) => (
+    <SvgText
+      key={index}
+      x={x}
+      y={baseline}
+      textAnchor="start"
+      fontFamily={family}
+      fontSize={fontSize}
+      letterSpacing={tracking || undefined}
+      fill={parts[index].fill ?? fill}
+      stroke={stroke}
+      strokeWidth={strokeWidth}
+      strokeLinejoin="round"
+    >
+      {text}
+    </SvgText>
+  ));
+  return <G transform={transform}>{drawn}</G>;
+}
+
 function CaptionLine({ cue, row, active, plan, font }: { cue: Cue; row: number; active: number; plan: RenderPlan; font: FontInfo }) {
   const style = plan.caption_style;
   const { area, size } = cue;
@@ -732,31 +785,22 @@ function CaptionLine({ cue, row, active, plan, font }: { cue: Cue; row: number; 
   const fontSize = cssFontSize(font, size);
   const family = familyOf(font) ?? undefined;
   const words = cue.lines[row].map((word) => word.text);
-  const tspans = (colours: boolean) =>
-    words.map((text, i) => (
-      <TSpan key={i} fill={colours && i === active && style.highlight === "colour" ? style.active_colour : undefined}>
-        {i < words.length - 1 ? `${text} ` : text}
-      </TSpan>
-    ));
-  const common = { x: trackedX(centreX, style.tracking), y: baseline, textAnchor: "middle" as const, fontFamily: family, fontSize, letterSpacing: style.tracking || undefined };
+  const parts = (colours: boolean) =>
+    words.map((text, i) => ({
+      text: i < words.length - 1 ? `${text} ` : text,
+      fill: colours && i === active && style.highlight === "colour" ? style.active_colour : undefined,
+    }));
+  const common = { parts: [] as { text: string; fill?: string }[], centreX, baseline, family, fontSize, tracking: style.tracking };
   const shadow = style.shadow.colour;
   return (
     <G>
       {style.highlight === "box" && active >= 0 ? <HighlightBox words={words} active={active} centreX={centreX} baseline={baseline} size={size} font={font} style={style} /> : null}
       <Shadow shadow={style.shadow}>
-        <SvgText {...common} fill={shadow} stroke={style.outline > 0 ? shadow : undefined} strokeWidth={2 * style.outline} strokeLinejoin="round">
-          {tspans(false)}
-        </SvgText>
+        <Runs {...common} parts={parts(false)} fill={shadow} stroke={style.outline > 0 ? shadow : undefined} strokeWidth={2 * style.outline} />
       </Shadow>
       {/* The outline under the letters (the web's paint-order: stroke), then the letters over it. */}
-      {style.outline > 0 ? (
-        <SvgText {...common} fill={style.outline_colour} stroke={style.outline_colour} strokeWidth={2 * style.outline} strokeLinejoin="round">
-          {tspans(false)}
-        </SvgText>
-      ) : null}
-      <SvgText {...common} fill={style.colour}>
-        {tspans(true)}
-      </SvgText>
+      {style.outline > 0 ? <Runs {...common} parts={parts(false)} fill={style.outline_colour} stroke={style.outline_colour} strokeWidth={2 * style.outline} /> : null}
+      <Runs {...common} parts={parts(true)} fill={style.colour} />
     </G>
   );
 }
@@ -841,25 +885,18 @@ function Hook({ plan, hook, font, playback, moving, still = false }: { plan: Ren
     const [x, baseline] = hook.anchors[i];
     const grown = grownAbout(looks[first + i][1], x, baseline - hook.size * 0.35);
     return (
-      <SvgText
-        x={trackedX(x, style.tracking)}
-        y={baseline}
-        textAnchor="middle"
-        fontFamily={family}
+      <Runs
+        parts={runs(hook.lines[i], hook.emphasis[i]).map(([part, emphasised]) => ({ text: part, fill: emphasised ? emphasis : undefined }))}
+        centreX={x}
+        baseline={baseline}
+        family={family}
         fontSize={cssFontSize(font, hook.size)}
-        letterSpacing={style.tracking || undefined}
+        tracking={style.tracking}
         fill={fill}
         stroke={stroke}
         strokeWidth={stroke ? 2 * style.outline : undefined}
-        strokeLinejoin="round"
         transform={grown}
-      >
-        {runs(hook.lines[i], hook.emphasis[i]).map(([part, emphasised], j) => (
-          <TSpan key={j} fill={emphasised ? emphasis : undefined}>
-            {part}
-          </TSpan>
-        ))}
-      </SvgText>
+      />
     );
   };
   const strips = hook.boxes.length > 1;

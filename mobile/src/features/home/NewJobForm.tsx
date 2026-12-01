@@ -8,7 +8,7 @@ import { formatBytes } from "@/shared/format";
 import { LANGUAGES } from "@/shared/languages";
 import { chosenName, templateChoices, templateOption, type TemplateChoice } from "@/shared/pages/home/templateChoice";
 import { Button, ErrorNote, Field, Label, Panel, ProgressBar, Segmented, Select, Switch, T, useReducedMotion } from "@/ui/components";
-import { useTokens } from "@/ui/theme";
+import { useTokens, hitSlopFor } from "@/ui/theme";
 import { FileDrop } from "./FileDrop";
 
 type Origin = "url" | "upload";
@@ -334,7 +334,7 @@ function LanguageField({ value, onChange, invalid }: { value: string; onChange: 
       {suggestions.length > 0 ? (
         <View style={{ borderRadius: 10, borderWidth: 1, borderColor: t.border, backgroundColor: t.surfaceRaised, overflow: "hidden" }}>
           {suggestions.map(([code, name]) => (
-            <Pressable
+            <Pressable hitSlop={hitSlopFor(40)}
               key={code}
               onPress={() => onChange(code)}
               style={({ pressed }) => ({ minHeight: 40, paddingHorizontal: 12, justifyContent: "center", backgroundColor: pressed ? t.fill : "transparent" })}
