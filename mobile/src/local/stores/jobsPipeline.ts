@@ -21,6 +21,7 @@ import { makePreview } from "../render/preview";
 import { pathOf } from "./renderIo";
 import { ffmpegRunner } from "../native/ffmpeg";
 import { ytDlp } from "../native/ytdlpProvide";
+import { FreshenAborted, ytDlpFreshener } from "./ytdlpFresh";
 import { followJob } from "../native/work";
 import {
   captionTrack,
@@ -75,9 +76,10 @@ const paced = new PacedLlm();
 // Whether the Worker is running a Job (settings can't change meanwhile, as on the server).
 export const workerBusy = (): boolean => current !== null;
 
-// Whether yt-dlp is downloading for a Job (yt-dlp can't be updated meanwhile).
+// Whether yt-dlp is downloading for a Job, or still updating after a Stop (yt-dlp can't be updated meanwhile).
 let downloading = false;
-export const ytDlpBusy = (): boolean => downloading;
+const freshener = ytDlpFreshener(ytDlp, (message, error) => console.warn(`local backend: ${message}`, error));
+export const ytDlpBusy = (): boolean => downloading || freshener.updating();
 
 export function submit(jobId: string): void {
   if (!queue.includes(jobId)) queue.push(jobId);
@@ -270,7 +272,14 @@ async function fetchYoutube(job: StoredJob): Promise<StoredJob> {
   downloading = true;
   let result;
   try {
-    await freshenYtDlp(job);
+    try {
+      await freshener.freshen(controller.signal, () =>
+        jobs.update(job.id, { message: "Updating yt-dlp before its first download on this phone." }),
+      );
+    } catch (error) {
+      if (error instanceof FreshenAborted) throw new JobStopped();
+      throw error;
+    }
     result = await ytDlp.run(
       job.url,
       ytDlpArgs({ dest: dir, language: job.options.language, cookies: cookies && pathOf(cookies) }),
@@ -607,16 +616,3 @@ async function openProject(job: StoredJob): Promise<StoredJob> {
   return jobs.get(job.id);
 }
 
-// The yt-dlp the app ships goes stale as YouTube changes (the bundled one finds only 360p): before
-// the first download on this phone, update it once, as the owner would with "Perbarui yt-dlp". A
-// failed update is no reason to stop: the download then tries with the yt-dlp there is.
-async function freshenYtDlp(job: StoredJob): Promise<void> {
-  try {
-    const { updated } = await ytDlp.version();
-    if (updated) return;
-    jobs.update(job.id, { message: "Updating yt-dlp before its first download on this phone." });
-    await ytDlp.update("stable");
-  } catch (error) {
-    console.warn(`local backend: Job ${job.id}: couldn't update yt-dlp`, error);
-  }
-}
