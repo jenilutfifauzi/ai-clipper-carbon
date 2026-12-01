@@ -4,6 +4,7 @@
 // as a file, or throws an `HttpError` as a FastAPI route raises HTTPException.
 
 import type { NativeFile } from "@/shared/api";
+import { logError } from "@/ui/playbackLog";
 
 export const LOCAL_ORIGIN = "local://ai-clipper";
 export const LOCAL_API = `${LOCAL_ORIGIN}/api`;
@@ -135,6 +136,7 @@ export async function dispatch(
     if (error instanceof HttpError) return { status: error.status, body: { detail: error.detail } };
     if ((error as { name?: string } | null)?.name === "AbortError") throw error;
     console.error("local backend", method, url, error);
+    logError(`${method} ${url}`, error);
     return { status: 500, body: { detail: error instanceof Error ? error.message : String(error) } };
   }
 }

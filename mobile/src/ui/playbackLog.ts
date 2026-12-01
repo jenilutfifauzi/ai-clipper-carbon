@@ -61,3 +61,20 @@ export function startLagMonitor(intervalMs = 250, thresholdMs = 700): void {
     if (late >= thresholdMs) logEvent("js-lag", `${Math.round(late)} ms late`, now);
   }, intervalMs);
 }
+
+/** An error caught somewhere, with where and its stack: what a message alone ("next of undefined") doesn't say. */
+export function logError(label: string, error: unknown): void {
+  const stack = error instanceof Error ? error.stack || `${error.name}: ${error.message}` : String(error);
+  logEvent("ERROR", `${label}: ${stack}`);
+}
+
+/** Logs the errors nobody caught (React Native's global handler), then lets the app handle them as before. */
+export function captureErrors(): void {
+  const utils = (globalThis as { ErrorUtils?: { getGlobalHandler?: () => unknown; setGlobalHandler?: (handler: unknown) => void } }).ErrorUtils;
+  if (!utils?.setGlobalHandler) return;
+  const previous = utils.getGlobalHandler?.() as ((error: unknown, fatal?: boolean) => void) | undefined;
+  utils.setGlobalHandler((error: unknown, fatal?: boolean) => {
+    logError(fatal ? "uncaught (fatal)" : "uncaught", error);
+    previous?.(error, fatal);
+  });
+}
