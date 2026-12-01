@@ -1,12 +1,14 @@
 import * as DocumentPicker from "expo-document-picker";
 import { router } from "expo-router";
-import { AlertTriangle, Check, Clapperboard, KeyRound, Link2, RefreshCw, Trash2, Upload } from "lucide-react-native";
+import { AlertTriangle, Check, Clapperboard, FileText, KeyRound, Link2, RefreshCw, Trash2, Upload } from "lucide-react-native";
 import { useEffect, useState } from "react";
-import { Pressable, View } from "react-native";
+import { Platform, Pressable, View } from "react-native";
 
 import { usesServer } from "@/lib/config";
 import { api, type AppSettings, type SettingsProvider, type VoiceSettingsUpdate, type YtDlpInfo } from "@/shared/api";
 import { Button, Field, glass, Label, Select, T } from "@/ui/components";
+import { saveText } from "@/ui/files";
+import { clearLog, formatLog, logSize } from "@/ui/playbackLog";
 import { Page } from "@/ui/Shell";
 import { RADIUS, useTokens, hitSlopFor } from "@/ui/theme";
 
@@ -180,6 +182,23 @@ export default function SettingsScreen() {
       setError(reason instanceof Error ? reason.message : "yt-dlp gagal diperbarui.");
     } finally {
       setUpdatingYtDlp(false);
+    }
+  }
+
+  // The playback log (ui/playbackLog.ts), as a text file for the share sheet, with the phone's make and Android.
+  async function sharePlaybackLog() {
+    setError(null);
+    setNotice(null);
+    try {
+      const constants = Platform.constants as { Brand?: string; Model?: string; Release?: string } & Record<string, unknown>;
+      const header = [
+        "AI Clipper playback log",
+        `Phone: ${constants.Brand ?? "?"} ${constants.Model ?? "?"}, Android ${constants.Release ?? Platform.Version}`,
+        `Shared: ${new Date().toISOString()}`,
+      ];
+      await saveText(formatLog(header), `playback-log-${Date.now()}.txt`, "text/plain");
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Log gagal dibagikan.");
     }
   }
 
@@ -522,6 +541,35 @@ export default function SettingsScreen() {
         <Button onPress={() => router.push("/local-render")} leading={Clapperboard} style={{ alignSelf: "flex-start" }}>
           Buka Local Render
         </Button>
+      </View>
+
+      <View style={section}>
+        <View>
+          <T weight="600" role="header">
+            Log pemutaran
+          </T>
+          <T size="sm" tone="muted" style={{ marginTop: 4 }}>
+            Jika video membeku, buka log ini segera sesudahnya dan bagikan ke pengembang. Isinya hanya peristiwa pemutar, jeda aplikasi, dan proses berat yang sedang berjalan, tanpa isi video.
+          </T>
+        </View>
+        <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
+          <Button onPress={() => void sharePlaybackLog()} leading={FileText}>
+            Bagikan log
+          </Button>
+          <Button
+            variant="secondary"
+            onPress={() => {
+              clearLog();
+              setNotice("Log pemutaran dikosongkan.");
+            }}
+            leading={Trash2}
+          >
+            Kosongkan
+          </Button>
+        </View>
+        <T size="xs" tone="muted">
+          {logSize()} catatan tersimpan (600 terakhir).
+        </T>
       </View>
 
       {error ? (

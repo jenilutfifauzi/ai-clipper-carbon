@@ -25,6 +25,7 @@ import {
 } from "@/lib/localOverlayPlan";
 import { renderErrorMessage } from "@/lib/renderErrors";
 import { colors, TOUCH_TARGET } from "@/lib/theme";
+import { watchPlayer } from "@/ui/watchPlayer";
 
 type LocalVideo = {
   uri: string;
@@ -42,6 +43,7 @@ function VideoPreview({ uri, ref }: { uri: string; ref: Ref<PreviewHandle> }) {
   const player = useVideoPlayer(uri, (videoPlayer) => {
     videoPlayer.loop = true;
   });
+  useEffect(() => watchPlayer(player, "local-preview"), [player]);
   useImperativeHandle(
     ref,
     () => ({

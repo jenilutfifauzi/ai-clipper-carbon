@@ -10,6 +10,8 @@
 
 import { PermissionsAndroid, Platform } from "react-native";
 
+import { trackWork } from "../../ui/playbackLog";
+
 import WorkService from "../../../modules/work-service";
 import { readJson, dataFile, writeJson } from "../storage";
 import { jobChanges, jobs } from "../stores/jobs";
@@ -49,7 +51,15 @@ WorkService?.addListener("onTimeout", () => tracker.serviceStopped());
 
 // Begin a piece of long work called `title` ("Rendering"), known in logs by `id`.
 export function beginWork(id: string, title: string, fraction: number | null = null, text: string | null = null): WorkHandle {
-  return tracker.begin(id, title, fraction, text);
+  const work = tracker.begin(id, title, fraction, text);
+  const done = trackWork(`${id}: ${title}`);
+  return {
+    ...work,
+    end() {
+      done();
+      work.end();
+    },
+  };
 }
 
 // Run `body` as a Work.

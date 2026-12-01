@@ -15,7 +15,10 @@ import { clerkPublishableKey } from "@/lib/config";
 import { setClerkTokenProvider } from "@/shared/api";
 import { T } from "@/ui/components";
 import { SignedOutWelcome } from "@/ui/Welcome";
+import { startLagMonitor } from "@/ui/playbackLog";
 import { ThemeProvider, useTheme, useTokens } from "@/ui/theme";
+
+startLagMonitor();
 
 export { ErrorBoundary } from "expo-router";
 

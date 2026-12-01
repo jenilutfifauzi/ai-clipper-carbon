@@ -7,6 +7,7 @@ import { View } from "react-native";
 import { useMediaSource } from "@/features/editor/nativeMedia";
 import { Button } from "@/ui/components";
 import { RADIUS } from "@/ui/theme";
+import { watchPlayer } from "@/ui/watchPlayer";
 
 // How much of the ending "Play ending" plays.
 const ENDING_SECS = 3;
@@ -28,6 +29,7 @@ function Player({ source, start, end }: { source: VideoSource; start: number; en
   const player = useVideoPlayer(source, (created) => {
     created.currentTime = start;
   });
+  useEffect(() => watchPlayer(player, "source-preview"), [player]);
   const range = useRef({ start, end });
   range.current = { start, end };
   const last = useRef<{ start: number; end: number } | null>(null);
