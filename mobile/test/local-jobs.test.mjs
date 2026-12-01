@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
   checkedUpdate,
@@ -6,15 +7,18 @@ import {
   InvalidRequest,
   manualCandidate,
   projectCandidate,
+  addManual,
   reviewUpdate,
+  rewindow,
+  segmentOf,
   StaleRevision,
-  TranscriptNeeded,
 } from "../src/local/stores/candidates.ts";
+import { SELECTION, snap } from "../src/local/stores/selection.ts";
 import { changed, checkedOptions, InvalidFields, listed, masterName, newJob, queryBool, roomMessage } from "../src/local/stores/jobsModel.ts";
 import { changedParts, editOf, recorded } from "../src/local/stores/revisions.ts";
 
 // A Project's range checks: never snapped, no longest clip (api._episode).
-const PROJECT = { words: 0, duration: 100, maxSecs: Infinity, aspect: "9:16", source: [1920, 1080], sizes: {}, snap: false };
+const PROJECT = { duration: 100, maxSecs: Infinity, aspect: "9:16", source: [1920, 1080], sizes: {}, snap: null };
 const VIDEO = "a".repeat(32);
 
 const update = (candidate, body, episode = PROJECT) => reviewUpdate([candidate], candidate.id, checkedUpdate(body), episode)[1];
@@ -84,9 +88,42 @@ test("a range outside the Source is refused as the backend words it", () => {
   );
 });
 
-test("a range of a transcribed Job needs its Words snapped, which the phone can't do yet", () => {
-  const episode = { ...PROJECT, words: 10, snap: true, maxSecs: 90 };
-  assert.throws(() => update(manualCandidate("c1", 0, 100), { start: 10, end: 20 }, episode), TranscriptNeeded);
+// The backend's snapping of review edits to Words (test/fixtures/make_review_fixture.py).
+const review = JSON.parse(readFileSync(new URL("./fixtures/review.json", import.meta.url), "utf8"));
+const reviewWords = review.transcript.words.map(([text, start, end]) => ({ text, start, end }));
+const reviewTranscript = { language: "id", source: "whisper", words: reviewWords, segments: [] };
+const TRANSCRIBED = {
+  ...PROJECT,
+  duration: review.duration,
+  maxSecs: 90,
+  snap: (start, end) => snap(reviewTranscript, review.duration, SELECTION, start, end),
+};
+
+test("a range snaps to the Words it covers, as the backend snaps it", () => {
+  for (const [start, end, snapped] of review.snaps) assert.deepEqual(snap(reviewTranscript, review.duration, SELECTION, start, end), snapped);
+});
+
+test("Keyframes of a span cut short are the backend's", () => {
+  for (const [keys, start, end, after] of review.rewindows) assert.deepEqual(rewindow(keys, start, end), after, `${start}..${end}`);
+});
+
+test("a transcribed Job's review edits snap to Words, its Segments' Keyframes kept on their moments", () => {
+  for (const { name, body, candidate, error } of review.updates) {
+    // The editors send whole Segments; pydantic fills in what the fixture's leave out.
+    const whole = (segment) => {
+      const keys = Object.fromEntries(Object.entries(segment.keys ?? {}).map(([prop, list]) => [prop, list.map((key) => ({ ease: [0, 0, 1, 1], ...key }))]));
+      return segmentOf({ ...segment, keys });
+    };
+    const sent = body.segments ? { ...body, segments: body.segments.map(whole) } : body;
+    const edit = () => update(review.candidate, sent, TRANSCRIBED);
+    if (error) {
+      assert.throws(edit, (thrown) => thrown instanceof InvalidEdit && thrown.message === error, name);
+      continue;
+    }
+    assert.deepEqual(edit(), candidate, name);
+  }
+  const [, added] = addManual([review.candidate], 7.3, 11, TRANSCRIBED, "m1");
+  assert.deepEqual([added.start, added.end], review.added);
 });
 
 test("a change of aspect moves what the Candidate owns onto the new Canvas", () => {

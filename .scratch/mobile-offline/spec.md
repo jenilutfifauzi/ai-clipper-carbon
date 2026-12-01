@@ -46,6 +46,17 @@ so the 30k ported UI lines stay as they are. `NativeEventSource` streams become 
    default) downloaded once as its own step. Media Words too.
 3. **Choose Candidates with Gemini.** The backend's selection and planner prompts (`prompts.py`,
    `fewshot.py`, `selection.py`) sent from the phone to the Gemini API with the key from Pengaturan.
+   Done (2026-12-01): Selection ported to `mobile/src/local/stores/selection.ts` (Windows, Score
+   batches, shortlist, Detail pass, snapping, overlap/diversity/duration fitting, Candidates),
+   `prompts.ts` (the templates byte for byte, checked against the backend's own prompts by
+   `test/fixtures/make_selection_fixture.py`) and `llm.ts` (Gemini's generateContent with the
+   response schema, or an OpenAI-compatible API in JSON mode; the backend's error sorting, retries,
+   request pacing and quota waits in `waiting_quota`). Score answers are kept in scores.json so a
+   Retry resumes; selection.json is saved; review work is kept on a re-run. No few-shot examples
+   (no Reference Set or YouTube captions on the phone; the backend without a Reference Set has none
+   either), audio-signal mode off, and the Template still not applied (the Job is told). The owner's
+   range edits and manual Candidates snap to Words as on the server (`selection.snap`, review's
+   `_snapped_keys`/`rewindow`, checked by `test/fixtures/make_review_fixture.py`).
 4. **Render on the phone.** Extend the Media3 module from Local Render to the backend's render plan:
    9:16 reframing, captions and their styles, Hook titles, logos, text layers, music and mixing,
    transitions; then grades and effects as GL shader effects.

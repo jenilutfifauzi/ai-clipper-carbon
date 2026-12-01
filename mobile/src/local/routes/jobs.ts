@@ -5,7 +5,7 @@
 
 import { File, Paths } from "expo-file-system";
 
-import type { Candidate, CandidateChange, NativeFile } from "@/shared/api";
+import type { Candidate, CandidateChange, NativeFile, Transcript } from "@/shared/api";
 
 import { stream } from "../events";
 import { del, get, HttpError, LOCAL_ORIGIN, LocalFile, patch, post, type Request } from "../http";
@@ -23,10 +23,9 @@ import {
   sourceSegments,
   StaleRevision,
   timeLength,
-  TranscriptNeeded,
   type Episode,
 } from "../stores/candidates";
-import { editorNotices, jobChanges, jobs, mediaItems, mediaSizes, savedTemplates } from "../stores/jobs";
+import { editorNotices, jobChanges, jobs, mediaItems, mediaSizes, savedProfile, savedTemplates } from "../stores/jobs";
 import { copyPicked, takeStill } from "../stores/jobsMedia";
 import {
   checkedOptions,
@@ -49,6 +48,7 @@ import {
 } from "../stores/jobsModel";
 import { hasMediaWords, mediaLanguage, resume, resumeInterrupted, retry, stop, submit, transcribeMedia } from "../stores/jobsPipeline";
 import * as media from "../stores/media";
+import { SELECTION, snap } from "../stores/selection";
 import { mediaWords } from "../stores/mediaWords";
 import { savedWhisperModel } from "../stores/settings";
 import { changedParts, editOf, type Edit } from "../stores/revisions";
@@ -145,7 +145,7 @@ post(
       errors.push(...error.errors);
     }
     if (errors.length) throw invalid(errors);
-    return jobs.create(url!, withTemplate(options!)).then((created) => {
+    return jobs.create(url!, withTemplate(options!), { profile: savedProfile() }).then((created) => {
       submit(created.id);
       return created;
     });
@@ -177,7 +177,7 @@ post(
     const picked = file as NativeFile;
     checkRoom(picked.size ?? 0);
     const stored = masterName(picked.name);
-    const created = await jobs.create("", options, { project }, async (dir) => {
+    const created = await jobs.create("", options, { project, profile: savedProfile() }, async (dir) => {
       try {
         const size = await copyPicked(picked.uri, new File(dir, stored), picked.size ?? 0, request.onProgress, request.signal);
         return { upload: { name: picked.name, size, file: stored } };
@@ -332,17 +332,17 @@ get("/jobs/{job_id}/clips", ({ params }) => {
 // ---- Candidates and their Revisions ----
 
 // What a Job's edits are checked against (api._episode); `sizes` when a change of aspect needs them.
-function episodeOf(found: StoredJob, words: number, sizes: Record<string, [number, number]>): Episode {
+function episodeOf(found: StoredJob, transcript: Transcript, sizes: Record<string, [number, number]>): Episode {
   const metadata = found.source!.metadata;
   const project = found.project !== null;
   return {
-    words,
     duration: metadata.duration,
     maxSecs: project ? Infinity : found.options.max_secs,
     aspect: found.options.aspect,
     source: [metadata.width, metadata.height],
     sizes,
-    snap: !project,
+    // A Project's ranges aren't snapped to Words (it has none) nor held to a longest clip.
+    snap: project ? null : (start, end) => snap(transcript, metadata.duration, SELECTION, start, end),
   };
 }
 
@@ -354,7 +354,7 @@ function review<R>(jobId: string, change: (candidates: Candidate[], episode: Epi
       (found, candidates) => {
         const transcript = jobs.loadTranscript(found.id);
         if (found.source === null || transcript === null) throw new Error(`Job ${found.id} has no Source or Transcript`);
-        return change(candidates, episodeOf(found, transcript.words.length, sizes));
+        return change(candidates, episodeOf(found, transcript, sizes));
       },
       { expect: EDITABLE, edit },
     );
@@ -363,7 +363,6 @@ function review<R>(jobId: string, change: (candidates: Candidate[], episode: Epi
     if (error instanceof CandidateNotFound) throw new HttpError(404, `Job ${jobId} has no Candidate ${error.id}`);
     if (error instanceof JobConflict) throw new HttpError(409, `${error.message}: Candidates can be changed while it is in review`);
     if (error instanceof InvalidEdit) throw new HttpError(422, error.message);
-    if (error instanceof TranscriptNeeded) throw new HttpError(501, error.message);
     if (error instanceof StaleRevision) {
       const message = `${error.message}: it changed since this edit was made; merge the edit into it and save again`;
       throw new HttpError(409, { message, candidate: error.candidate });

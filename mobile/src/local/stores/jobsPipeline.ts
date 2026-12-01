@@ -1,21 +1,26 @@
 // The Worker and the Pipeline (backend/app/worker.py, app/pipeline.py) for what the phone can run
 // yet, one Job at a time, in the order they were queued: an uploaded master file's downloading stage
 // (it is read, as UploadVideoSource does), its transcribing stage (Whisper on the phone, whisper.ts),
-// and a Project's opening (`_open_project`); and, for a Job in review, its videos' Media Words
-// (rendering.py's Renders, which has nothing else to render on the phone yet). A Job from a YouTube
-// link stays queued, and an upload stops in error at its analyzing stage, its Transcript kept for a
-// Retry to carry on from: both need what later slices bring (.scratch/mobile-offline/spec.md).
+// its analyzing stage (Selection, selection.ts, with the LLM called from the phone, llm.ts), and a
+// Project's opening (`_open_project`); and, for a Job in review, its videos' Media Words (rendering.py's
+// Renders, which has nothing else to render on the phone yet). A Job from a YouTube link stays queued:
+// it needs what a later slice brings (.scratch/mobile-offline/spec.md). A Job that finds the LLM's
+// quota used up, or the LLM busy, waits in `waiting_quota` and is queued again when its wait is over.
 
-import type { Candidate, JobWarning, Source, Transcript, Word } from "@/shared/api";
+import * as Crypto from "expo-crypto";
+
+import type { Candidate, JobStatus, JobWarning, Source, Transcript, Word } from "@/shared/api";
 
 import { newHexId } from "../storage";
-import { projectCandidate } from "./candidates";
+import { projectCandidate, pyRound } from "./candidates";
 import { jobs, mediaItems, savedTemplates } from "./jobs";
 import { probeVideo } from "./jobsMedia";
 import { DEFAULT_TEMPLATE, JobConflict, RUNNING, STOPPABLE, type StoredJob } from "./jobsModel";
+import { llmChoice, llmFor, llmName, Overloaded, PacedLlm, QuotaExceeded, requestInterval, sleep, type ScoreResponse } from "./llm";
 import * as media from "./media";
 import { MediaWordsFailed, mediaWords } from "./mediaWords";
-import { savedWhisperModel } from "./settings";
+import { keepReviewed, keptScores, quotaWait, reviewedCount, select, SELECTION } from "./selection";
+import { llmSettings, savedWhisperModel } from "./settings";
 import {
   chunkProgress,
   DECODING_MESSAGE,
@@ -28,8 +33,6 @@ import {
 import { transcriber, TranscriptionStopped, type Decoded } from "./whisper";
 
 export const URL_JOBS_UNAVAILABLE = "Making clips from a YouTube link isn't available on the phone yet: the Job waits here until it is.";
-export const ANALYSIS_UNAVAILABLE =
-  "Choosing Candidates with Gemini isn't available on the phone yet. The Transcript is kept: Retry carries on from it once it is.";
 // The statuses in which a Job's videos' Media Words can be queued (rendering.RENDERABLE).
 const RENDERABLE: ReadonlySet<string> = new Set(["review", "rendering"]);
 
@@ -39,6 +42,12 @@ const queue: string[] = [];
 let current: string | null = null;
 // The Jobs the owner has asked to stop, until they are run again.
 const stops = new Set<string>();
+// What cuts the running Job's LLM request or wait short when it is asked to stop.
+const aborts = new Map<string, AbortController>();
+// The Jobs waiting for the LLM, each with the timer that queues it again (Worker._wake_later).
+const wakes = new Map<string, ReturnType<typeof setTimeout>>();
+// The LLM's requests, paced across Jobs (Pipeline.llm).
+const paced = new PacedLlm();
 
 // Whether the Worker is running a Job (settings can't change meanwhile, as on the server).
 export const workerBusy = (): boolean => current !== null;
@@ -68,8 +77,25 @@ async function drain(): Promise<void> {
 // whose videos' Media Words were queued (Worker._take_back).
 export function resumeInterrupted(): void {
   for (const job of [...jobs.all()].reverse()) {
-    if (job.status === "queued" || job.status === "rendering" || RUNNING.has(job.status)) submit(job.id);
+    if (job.status === "waiting_quota") wakeLater(job);
+    else if (job.status === "queued" || job.status === "rendering" || RUNNING.has(job.status)) submit(job.id);
   }
+}
+
+// Queue the Job again once its wait for the LLM is over.
+function wakeLater(job: StoredJob): void {
+  clearTimeout(wakes.get(job.id));
+  const delay = Math.max(0, Date.parse(job.quota!.retry_at) - Date.now());
+  const wake = () => {
+    wakes.delete(job.id);
+    try {
+      jobs.update(job.id, { status: "queued", stage: null, progress: null, message: null }, new Set(["waiting_quota"]));
+    } catch {
+      return; // deleted or stopped meanwhile
+    }
+    submit(job.id);
+  };
+  wakes.set(job.id, setTimeout(wake, delay));
 }
 
 // Queue a Job in error again; it resumes from the stage it failed in.
@@ -94,13 +120,16 @@ export function stop(jobId: string): StoredJob {
   if (!STOPPABLE.has(job.status)) throw new JobConflict(`Job ${jobId} is ${job.status}`);
   stops.add(jobId);
   if (job.status === "queued" || job.status === "waiting_quota") {
+    clearTimeout(wakes.get(jobId));
+    wakes.delete(jobId);
     const index = queue.indexOf(jobId);
     if (index !== -1 && current !== jobId) queue.splice(index, 1);
     return jobs.update(jobId, { status: "stopped", progress: null, message: null, quota: null }, new Set(["queued", "waiting_quota"]));
   }
   const stopping = jobs.update(jobId, { message: "Stopping…" }, RUNNING);
-  // A transcription is stopped at once, Whisper's memory freed (Pipeline.stop).
+  // A transcription is stopped at once, Whisper's memory freed (Pipeline.stop); so is an LLM request.
   if (current === jobId && job.status === "transcribing") transcriber.stop();
+  aborts.get(jobId)?.abort();
   return stopping;
 }
 
@@ -148,6 +177,10 @@ async function run(jobId: string): Promise<void> {
     } catch (error) {
       if (stops.has(jobId) || error instanceof JobStopped || error instanceof TranscriptionStopped) {
         stopped(jobId);
+        return;
+      }
+      if (error instanceof QuotaExceeded || error instanceof Overloaded) {
+        await waitForLlm(jobId, error);
         return;
       }
       const message = (error instanceof Error && error.message) || String(error);
@@ -235,10 +268,81 @@ async function transcribe(job: StoredJob): Promise<StoredJob> {
   return job;
 }
 
-// Choosing Candidates (Pipeline._analyze) needs Gemini, which a later slice brings: the Job stops in
-// error here, its Transcript kept, and a Retry runs this stage again.
-async function analyze(): Promise<StoredJob> {
-  throw new Error(ANALYSIS_UNAVAILABLE);
+// Put the Job in `waiting_quota` until the LLM can be asked again, or in error once it has waited too
+// long (Pipeline._wait_for_gemini).
+async function waitForLlm(jobId: string, error: QuotaExceeded | Overloaded): Promise<void> {
+  const job = jobs.get(jobId);
+  const name = llmName(await llmSettings());
+  const wait = quotaWait(job.quota, Object.keys(jobs.loadScores(jobId)).length, error, name, new Date());
+  if ("error" in wait) {
+    jobs.update(jobId, { status: "error", error: wait.error, message: null, quota: null });
+    return;
+  }
+  console.warn(`local backend: Job ${jobId}: ${wait.message}`);
+  wakeLater(jobs.update(jobId, { status: "waiting_quota", quota: wait.quota, message: wait.message }));
+}
+
+// Selection on the Job's Transcript (Pipeline._analyze), with the LLM chosen in Pengaturan. The Score
+// pass's answers are kept as they come in, so that a run resumed after a quota wait or an error doesn't
+// send the batches it already has again. There are no few-shot examples: they are made from the
+// Reference Set's YouTube captions (fewshot.py), which the phone has neither of, and the backend too
+// runs without them, saying nothing, when it has no Reference Set.
+async function analyze(job: StoredJob): Promise<StoredJob> {
+  const transcript = jobs.loadTranscript(job.id)!;
+  const settings = await llmSettings();
+  const choice = llmChoice(settings);
+  const controller = new AbortController();
+  aborts.set(job.id, controller);
+  try {
+    const progress = (message: string, percent?: number) => {
+      checkStop(job.id);
+      jobs.update(job.id, percent === undefined ? { message } : { message, progress: pyRound(percent, 1) });
+    };
+    const llm = paced.wrap(llmFor(settings, fetch, controller.signal), requestInterval(settings), controller.signal);
+    const keeper = { load: () => jobs.loadScores(job.id), save: (answers: Record<string, ScoreResponse>) => jobs.saveScores(job.id, answers) };
+    const sha256 = (text: string) => Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, text);
+    const selection = await select(keptScores(llm, keeper, choice, sha256, () => checkStop(job.id)), SELECTION, transcript, {
+      duration: job.source!.metadata.duration,
+      minSecs: job.options.min_secs,
+      maxSecs: job.options.max_secs,
+      profile: job.profile,
+      brief: job.options.brief,
+      progress,
+      sleep: (secs) => sleep(secs, controller.signal),
+      newId: () => newHexId(8),
+    });
+    // Its Candidates take the Job's Canvas Aspect (docs/adr/0022).
+    const fresh = selection.candidates.map((candidate) => ({ ...candidate, aspect: job.options.aspect }));
+    jobs.saveSelection(job.id, { ...selection, llm: choice, candidates: fresh });
+    job = withoutTemplate(job, "analyzing");
+    // A Job analyzed again keeps the owner's review work.
+    const kept = jobs.changeCandidates(job.id, (_, previous) => [keepReviewed(previous, fresh, transcript), reviewedCount(previous)]);
+    jobs.discardScores(job.id);
+    console.info(
+      `local backend: Job ${job.id}: ${fresh.length} Candidates from ${selection.windows.length} Windows ` +
+        `(prompt ${selection.prompt_version}, ${choice.provider} ${choice.model}); kept ${kept} reviewed ones`,
+    );
+    return jobs.update(job.id, { prompt_version: selection.prompt_version });
+  } finally {
+    aborts.delete(job.id);
+  }
+}
+
+// The Job's Template for its new Candidates (templates.for_new_candidates), which the phone can't apply
+// yet: DEFAULT_TEMPLATE is resolved and kept for the Job's later Candidates, and the Job is told, at
+// `stage`, that they are made without it.
+function withoutTemplate(job: StoredJob, stage: JobStatus): StoredJob {
+  const templates = savedTemplates();
+  if (job.options.template === DEFAULT_TEMPLATE) {
+    job = jobs.update(job.id, { options: { ...job.options, template: templates.default } });
+  }
+  const template = job.options.template;
+  if (template === null) return job;
+  const notice = templates.ids.includes(template)
+    ? `Template ${template} can't be applied on the phone yet: new Candidates are made without it.`
+    : `Template ${template} was deleted: new Candidates are made without it.`;
+  const told: JobWarning = { stage, message: notice };
+  return jobs.update(job.id, { warnings: [...job.warnings, told] });
 }
 
 function checkStop(jobId: string): void {
@@ -353,18 +457,7 @@ async function openProject(job: StoredJob): Promise<StoredJob> {
   const fresh: Candidate[] = [
     projectCandidate(newHexId(8), job.source!.metadata.duration, job.options.aspect, media.map((id) => ({ id, duration: lengths.get(id)! }))),
   ];
-  const templates = savedTemplates();
-  if (job.options.template === DEFAULT_TEMPLATE) {
-    job = jobs.update(job.id, { options: { ...job.options, template: templates.default } });
-  }
-  const template = job.options.template;
-  if (template !== null) {
-    const notice = templates.ids.includes(template)
-      ? `Template ${template} can't be applied on the phone yet: new Candidates are made without it.`
-      : `Template ${template} was deleted: new Candidates are made without it.`;
-    const told: JobWarning = { stage: "transcribing", message: notice };
-    job = jobs.update(job.id, { warnings: [...job.warnings, told] });
-  }
+  job = withoutTemplate(job, "transcribing");
   // One left by an earlier run (stopped or failed before the Transcript was written) is kept.
   jobs.changeCandidates(job.id, (_, previous) => [previous.length ? previous : fresh, null]);
   jobs.saveTranscript(job.id, transcript);

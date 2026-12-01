@@ -1,18 +1,19 @@
 // A Job's Candidates and the owner's review edits of them: a port of what the local backend needs of
 // backend/app/candidates.py (a manual Candidate, Segment time, on_canvas), app/review.py (update,
-// add_manual, ranked) and app/rescale.py. Pure, with no runtime imports, so that the unit tests
-// (test/local-jobs.test.mjs) run it under node.
+// add_manual, ranked, the Segments' Keyframes kept on their moments when their ranges snap to Words)
+// and app/rescale.py. Pure, with no runtime imports but the shared Keyframe sampling, so that the unit
+// tests (test/local-jobs.test.mjs) run it under node. Ranges snap to Words by the Episode's `snap`,
+// selection.ts's `snap` over the Job's Transcript.
 //
 // What the phone leaves out, and why:
-// - Snapping ranges to Words: a Job on the phone has no Words yet (nothing is transcribed), so only a
-//   Project's ranges, which are never snapped, are edited. A Job whose Transcript has Words is refused
-//   with TranscriptNeeded (501) rather than saved unsnapped.
 // - Pydantic's deep validation of every item: `checkedUpdate` checks what CandidateUpdate declares
 //   at its top level (fields, enums, ranges, list sizes); the editors build the items themselves.
 // - The checks against other stores (Style Presets, Logos, Looks, the Media Library's items): the
 //   API's, made before review.update runs; the Media Library's picture sizes are taken when given.
 
-import type { Aspect, Candidate, CandidateChange, Layout } from "@/shared/api";
+import type { Aspect, Candidate, CandidateChange, Keyframe, Layout } from "@/shared/api";
+
+import { LINEAR, valueAt } from "../../shared/pages/job/editor/keyframes.ts";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Item = Record<string, any>;
@@ -194,13 +195,6 @@ export class StaleRevision extends Error {
   }
 }
 
-// A range to snap to Words, which the phone can't yet do.
-export class TranscriptNeeded extends Error {
-  constructor() {
-    super("Snapping a range to its Words isn't available on the phone yet");
-  }
-}
-
 // Python's float format `:g`, as the backend's messages print times.
 export function g(value: number): string {
   return String(Number(value.toPrecision(6)));
@@ -241,6 +235,50 @@ export function sourceAt(time: SegmentTime, offset: number): number {
   return time.reverse ? time.end - offset * time.speed : time.start + offset * time.speed;
 }
 
+// How many seconds into it on the Timeline it shows `source`, a time in its range (its start, for a held one).
+export function offsetAt(time: SegmentTime, source: number): number {
+  if (time.hold !== null) return 0;
+  return time.reverse ? (time.end - source) / time.speed : (source - time.start) / time.speed;
+}
+
+// ---- Keyframes of a span cut short (backend/app/keyframes.py's rewindow) ----
+
+// How far outside a kept window a Keyframe can be and still be in it, for times rounded on the way.
+const WINDOW_REACH = 1e-6;
+// The closest two Keyframes of a property may be: a frame at 30 fps (candidates.KEY_GAP_SECS).
+const KEY_GAP_SECS = 1 / 30;
+
+// `keys` (sorted, in seconds from their item's start) for the item once it plays only from `start` to
+// `end` of itself as it was (`start` below 0 when it starts earlier): each kept one moved `start`
+// earlier, each outside removed. When some were removed before `start`, one is added at 0 with the
+// value there; when some were removed after `end`, one at the new end with the value there and the
+// Ease of the first one removed; neither closer than a frame to a kept one. A span cut short keeps its
+// whole Ease rather than the part it plays.
+export function rewindow(keys: readonly Keyframe[], start: number, end: number): Keyframe[] {
+  const kept = keys.filter((key) => start - WINDOW_REACH <= key.at && key.at <= end + WINDOW_REACH);
+  if (Math.abs(start) <= WINDOW_REACH && kept.length === keys.length) return [...keys];
+  if (keys.some((key) => key.at < start - WINDOW_REACH) && !(kept.length && kept[0].at - start < KEY_GAP_SECS)) {
+    kept.unshift({ at: start, value: valueAt(keys, start, 0), ease: [...LINEAR] });
+  }
+  const after = keys.find((key) => key.at > end + WINDOW_REACH);
+  if (after && !(kept.length && end - kept[kept.length - 1].at < KEY_GAP_SECS)) {
+    kept.push({ at: end, value: valueAt(keys, end, 0), ease: after.ease });
+  }
+  const length = end - start;
+  return kept.map((key) => ({ ...key, at: pyRound(Math.min(Math.max(key.at - start, 0), length), 6), value: pyRound(key.value, 6) }));
+}
+
+// The Segment's Keyframes once its range is snapped to `start`..`end`: re-anchored to where its left
+// edge now shows, so that each stays on its moment of the Source (review._snapped_keys).
+function snappedKeys(segment: Item, start: number, end: number): Item {
+  const keys: Record<string, Keyframe[]> = segment.keys ?? {};
+  if (!Object.keys(keys).length) return keys;
+  const was = segmentTime(segment);
+  const now: SegmentTime = { start, end, speed: was.speed, reverse: was.reverse, hold: null };
+  const first = offsetAt(was, sourceAt(now, 0));
+  return Object.fromEntries(Object.entries(keys).map(([prop, list]) => [prop, rewindow(list, first, first + timeLength(now))]));
+}
+
 function overlayTime(offset: number, secs: number, speed = 1): SegmentTime {
   return { start: offset, end: offset + secs * speed, speed, reverse: false, hold: null };
 }
@@ -271,17 +309,18 @@ export const duration = (candidate: Candidate): number => timelineLength(mainTra
 
 // ---- The Episode an edit is checked against (review.Episode) ----
 
+// A range snapped to the Job's Words (selection.snap), or null when it covers none.
+export type Snap = (start: number, end: number) => [number, number] | null;
+
 export interface Episode {
-  // How many Words the Job's Transcript has.
-  words: number;
   duration: number;
   maxSecs: number;
   aspect: Aspect;
   source: [number, number] | null;
   // The Media Library's pictures' sizes, by id, which a change of aspect rescales by.
   sizes: Record<string, [number, number]>;
-  // Whether ranges of the Source snap to its Words: not in a Project.
-  snap: boolean;
+  // How ranges of the Source snap to its Words; null in a Project, whose ranges are kept as given.
+  snap: Snap | null;
 }
 
 // `start`..`end` as a usable clip; InvalidEdit when it isn't one.
@@ -289,11 +328,7 @@ export function bounds(episode: Episode, start: number, end: number, keepStart =
   if (!(0 <= start && start < end && end <= episode.duration)) {
     throw new InvalidEdit(`The range ${g(start)}–${g(end)} s must lie within the Source (0–${g(episode.duration)} s), start before end`);
   }
-  let snapped: [number, number] | null = [start, end];
-  if (episode.snap) {
-    if (episode.words > 0) throw new TranscriptNeeded();
-    snapped = null;
-  }
+  const snapped: [number, number] | null = episode.snap ? episode.snap(start, end) : [start, end];
   if (snapped === null && !(keepStart || keepEnd)) throw new InvalidEdit(`No Words between ${g(start)} s and ${g(end)} s`);
   const kept: [number, number] = snapped ?? [start, end];
   const range: [number, number] = [keepStart ? start : kept[0], keepEnd ? end : kept[1]];
@@ -335,8 +370,7 @@ function episodeSegments(episode: Episode, segments: Item[]): Item[] {
       const right = touchingFrame(segments, i + 1, last);
       const [keepStart, keepEnd] = segment.reverse ? [right, left] : [left, right];
       const [start, end] = bounds(episode, segment.start, segment.end, keepStart, keepEnd);
-      // Unsnapped (a Project's), its range and so its Keyframes stay as they are.
-      return { ...segment, start, end };
+      return { ...segment, start, end, keys: snappedKeys(segment, start, end) };
     }
     if (timeLength(segmentTime(segment)) < MIN_MEDIA_SECS) throw new InvalidEdit(`A video's Segment lasts ${g(MIN_MEDIA_SECS)} s at least`);
     return segment;

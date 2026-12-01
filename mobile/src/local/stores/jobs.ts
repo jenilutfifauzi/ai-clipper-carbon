@@ -8,8 +8,12 @@ import { Directory, File } from "expo-file-system";
 
 import type { Candidate, Clip, JobOptions, Transcript } from "@/shared/api";
 
+import type { ScoreResponse } from "./llm";
+import type { ChannelProfile } from "./prompts";
+import type { Selection } from "./selection";
+
 import { Topic } from "../events";
-import { dataDir, dataFile, ensureDir, newHexId, nowIso, readJson, readNamed, removeDir, writeJson } from "../storage";
+import { dataDir, dataFile, ensureDir, newHexId, nowIso, readJson, readNamed, removeDir, removeFile, writeJson } from "../storage";
 import { changed, JOB_ID, JobConflict, JobNotFound, newJob, RUNNING, type StoredJob } from "./jobsModel";
 import { NO_EDIT, recorded, type Edit, type HistoryEntry } from "./revisions";
 
@@ -17,6 +21,9 @@ export const STATE_FILE = "job.json";
 export const TRANSCRIPT_FILE = "transcript.json";
 export const CANDIDATES_FILE = "candidates.json";
 export const CLIPS_FILE = "clips.json";
+export const SELECTION_FILE = "selection.json";
+// The Score pass's answers so far, while the analyzing stage runs (selection.ts keptScores).
+export const SCORES_FILE = "scores.json";
 export const REVISIONS_DIR = "revisions";
 
 // Told the Job's id and its new state each time the store saves it, or null once it is deleted.
@@ -116,6 +123,23 @@ class JobStore {
     return this.file(jobId, TRANSCRIPT_FILE).exists;
   }
 
+  saveSelection(jobId: string, selection: Selection): void {
+    writeJson(this.file(jobId, SELECTION_FILE), selection);
+  }
+
+  // The kept Score answers; none before the first.
+  loadScores(jobId: string): Record<string, ScoreResponse> {
+    return readJson<Record<string, ScoreResponse>>(this.file(jobId, SCORES_FILE)) ?? {};
+  }
+
+  saveScores(jobId: string, scores: Record<string, ScoreResponse>): void {
+    writeJson(this.file(jobId, SCORES_FILE), scores);
+  }
+
+  discardScores(jobId: string): void {
+    removeFile(this.file(jobId, SCORES_FILE));
+  }
+
   loadCandidates(jobId: string): Candidate[] | null {
     return readJson<Candidate[]>(this.file(jobId, CANDIDATES_FILE)) ?? null;
   }
@@ -201,4 +225,9 @@ export function mediaSizes(): Record<string, [number, number]> {
 export function savedTemplates(): { default: string | null; ids: string[] } {
   const saved = readJson<{ templates?: { id: string }[]; default?: string | null }>(dataFile("templates.json"));
   return { default: saved?.default ?? null, ids: (saved?.templates ?? []).map((template) => template.id) };
+}
+
+// The Channel Profile (DATA/profile.json), which each new Job keeps a snapshot of.
+export function savedProfile(): ChannelProfile {
+  return { niche: "", audience: "", clip_style: "", avoid: "", ...readJson<Partial<ChannelProfile>>(dataFile("profile.json")) };
 }
