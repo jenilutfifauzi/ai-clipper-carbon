@@ -473,7 +473,6 @@ export function Sheet({ title, onClose, fill = false, children }: { title: strin
             borderTopLeftRadius: RADIUS.panel,
             borderTopRightRadius: RADIUS.panel,
             paddingBottom: keyboard ? 0 : insets.bottom,
-            elevation: 12,
             ...(fill ? { height: height + (keyboard ? 0 : insets.bottom) } : { maxHeight: height + (keyboard ? 0 : insets.bottom) }),
             opacity: rise,
             transform: [{ translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [48, 0] }) }],

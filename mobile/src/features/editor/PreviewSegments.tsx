@@ -178,7 +178,7 @@ export function CopiedSourceSegment({
     <View pointerEvents="none" style={[StyleSheet.absoluteFill, { overflow: "hidden", opacity: inside ? 1 : 0 }]}>
       <Graded grade={segment.grade} style={{ backgroundColor: "#000" }}>
         {Array.from({ length: slots }, (_, slot) => (
-          <PanelView key={slot} media={videos[slot]} plan={plan} {...slotView(scene, slot)} playback={playback} scale={scale} />
+          <PanelView key={slot} media={videos[slot]} plan={plan} {...slotView(scene, slot)} until={scene?.end} playback={playback} scale={scale} />
         ))}
       </Graded>
       {copy && !copy.url ? <CopyNote text={copyProgress(range, copy, "Segment")} place={{ bottom: "8%" }} /> : null}

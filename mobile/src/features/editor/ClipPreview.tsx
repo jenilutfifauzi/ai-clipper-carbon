@@ -67,6 +67,7 @@ import { PreviewTransitions } from "./PreviewTransitions";
 import { StageHandles, useStageEdit, type StageEdit } from "./StageEdit";
 import { StageScale, VideoSurface } from "./stageContext";
 import { boxStyle, FILL, pictureView } from "./stageStyle";
+import { stillPoint } from "./stillCrop";
 import { touchProps, unturned } from "./touch";
 import { layerStyle, LookStore } from "./transitionStyle";
 
@@ -224,7 +225,7 @@ export function ClipPreview({
   const incoming = useMemo(() => new LookStore(), []);
 
   const deckPanel = (each: NativeMedia | undefined, deck: number, slot: number) => (
-    <PanelView key={`${deck}:${slot}`} media={each} plan={drawn} {...slotView(scene, slot)} playback={playback} hidden={deck !== shownDeck} scale={scale} />
+    <PanelView key={`${deck}:${slot}`} media={each} plan={drawn} {...slotView(scene, slot)} until={scene?.end} playback={playback} hidden={deck !== shownDeck} scale={scale} />
   );
 
   const stageFrame = (
@@ -628,7 +629,8 @@ function WatermarkText({ plan, event, font }: { plan: RenderPlan; event: Waterma
 
 /**
  * One panel slot: its video, always mounted (so that it keeps playing across Scenes), shown in the
- * current Scene's panel for the slot (hidden when the Scene has none), cropped at the path's point;
+ * current Scene's panel for the slot (hidden when the Scene has none), cropped where its path rests (stillCrop.ts: a phone
+ * doesn't follow the face, as the render does);
  * or, in a Manual Scene (`slotView`), its picture placed as PicturePanel places one, or its
  * Background's colour or image. A `hidden` one (its deck parked) is still drawn, transparent, so that
  * its frame is ready. A keyed Manual picture moves with the playback. Blur's background panel is
@@ -644,6 +646,7 @@ export function PanelView({
   playback,
   hidden = false,
   scale,
+  until,
 }: {
   media: NativeMedia | undefined;
   plan: RenderPlan | null;
@@ -656,13 +659,9 @@ export function PanelView({
   muted?: boolean;
   hidden?: boolean;
   scale: number;
+  // Its Scene's end: until when the last point of its panel's path lasts (stillCrop.ts).
+  until?: number;
 }) {
-  const pointIndex = useShown(playback, (time) => {
-    if (!panel) return 0;
-    let index = 0;
-    while (index + 1 < panel.path.length && panel.path[index + 1].at <= time) index += 1;
-    return index;
-  });
   const moving = plan && picture && isKeyed(picture) ? picture : null;
   useMovingTick(moving ? playback : undefined);
   const imageSource = useApiSource(image ? mediaItemUrl(image) : null);
@@ -677,7 +676,7 @@ export function PanelView({
     layer = { ...FILL, overflow: "hidden", opacity: view.opacity, borderRadius: view.radius };
     video = view.inner;
   } else {
-    const point = panel?.path[Math.min(pointIndex, panel.path.length - 1)];
+    const point = panel ? stillPoint(panel, until) : undefined;
     if (!plan || !panel || !point) {
       const filled = !!colour || !!image;
       box = { ...FILL, ...(filled ? { backgroundColor: colour ?? undefined } : {}), ...parked };

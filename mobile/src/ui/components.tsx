@@ -130,6 +130,7 @@ export function glass(t: Tokens): ViewStyle {
   };
 }
 
+// No `elevation`: Android's shadow shows through a see-through fill, as a box behind what is drawn over it.
 export function raised(t: Tokens): ViewStyle {
   return {
     backgroundColor: t.surfaceRaised,
@@ -139,7 +140,6 @@ export function raised(t: Tokens): ViewStyle {
     shadowOpacity: 0.25,
     shadowRadius: 4,
     shadowOffset: { width: 0, height: 2 },
-    elevation: 1,
   };
 }
 
@@ -203,7 +203,7 @@ export function Button({
           styles.button,
           SIZES[size],
           background,
-          variant === "primary" && { shadowColor: t.accentEnd, shadowOpacity: 0.5, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 4 },
+          variant === "primary" && { shadowColor: t.accentEnd, shadowOpacity: 0.5, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: disabled ? 0 : 4 },
           pressed && variant === "ghost" && { backgroundColor: t.fill },
           pressed && variant !== "ghost" && variant !== "primary" && { opacity: 0.9 },
         ]}

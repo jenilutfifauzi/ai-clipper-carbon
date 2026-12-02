@@ -69,7 +69,6 @@ export function ChoicePopup({
         shadowOpacity: 0.3,
         shadowRadius: 12,
         shadowOffset: { width: 0, height: 6 },
-        elevation: 6,
         opacity: rise,
         transform: [{ translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [6, 0] }) }],
       }}

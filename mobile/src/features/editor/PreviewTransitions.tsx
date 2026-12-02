@@ -138,10 +138,10 @@ function Ghost({
             <CopiedSourceSegment plan={plan} index={index} end={segment.end} playback={playback} src={src} jobId={jobId} fade={transition} />
           ) : (
             <Graded grade={segment.grade} style={{ backgroundColor: "#000" }}>
-              <PanelView media={videos[0]} plan={plan} {...slotView(scene, 0)} playback={ghost} scale={scale} />
+              <PanelView media={videos[0]} plan={plan} {...slotView(scene, 0)} until={scene?.end} playback={ghost} scale={scale} />
               {scene?.layout === "manual" && !coversFrame(scene.picture, plan) ? <BehindOverlays plan={plan} playback={playback} /> : null}
               {videos.slice(1).map((each, slot) => (
-                <PanelView key={slot} media={each} plan={plan} {...slotView(scene, slot + 1)} playback={ghost} scale={scale} />
+                <PanelView key={slot} media={each} plan={plan} {...slotView(scene, slot + 1)} until={scene?.end} playback={ghost} scale={scale} />
               ))}
             </Graded>
           )}
