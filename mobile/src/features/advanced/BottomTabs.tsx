@@ -6,6 +6,7 @@ import type { MediaItem } from "@/shared/api";
 import { layout, type BottomTab } from "@/shared/pages/job/advanced/workspaceLayout";
 import { raised, T } from "@/ui/components";
 import { useTokens, hitSlopFor } from "@/ui/theme";
+import { useStored } from "@/ui/stored";
 import { KeyingContext, type Keying } from "./KeyCluster";
 import { KeyframesPane } from "./KeyframesPane";
 
@@ -60,7 +61,7 @@ export function activeBottomTab(stored: BottomTab): BottomTab {
 
 /** The open bottom tab (clamped to a registered one), and what opens another. */
 export function useBottomTab(): [BottomTab, (tab: BottomTab) => void] {
-  const ws = layout.use();
+  const ws = useStored(layout);
   return [activeBottomTab(ws.bottomTab), layout.setBottomTab];
 }
 

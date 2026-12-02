@@ -33,6 +33,7 @@ import { speedLabel } from "@/shared/pages/job/advanced/speed";
 import { Button, Field, ProgressBar, raised, Skeleton, Spin, T } from "@/ui/components";
 import { Hint, SelectField, Slider } from "@/ui/fields";
 import { useTokens } from "@/ui/theme";
+import { useStored } from "@/ui/stored";
 import { blobFile } from "./nativeBlob";
 
 let samples = 0;
@@ -107,7 +108,7 @@ export function NarratePanel({ flow, language, atEnd, title }: { flow: NarrateFl
   }, [source, language]);
   const state = useSyncExternalStore(flow.subscribe, () => flow.state, () => flow.state);
   const draft = useSyncExternalStore(flow.subscribe, () => flow.draft, () => flow.draft);
-  const remembered = rememberedVoice.use();
+  const remembered = useStored(rememberedVoice);
   const [voiceSamples] = useState(() => new VoiceSamples({ fetch: api.voiceSample, play: playSound }));
   const sample = useSyncExternalStore(voiceSamples.subscribe, () => voiceSamples.state, () => voiceSamples.state);
   useEffect(() => voiceSamples.stop, [voiceSamples]);

@@ -10,6 +10,7 @@ import { rememberedFollow } from "@/shared/pages/job/advanced/agent/follow";
 import { matchingThreads, type AgentThreads } from "@/shared/pages/job/advanced/agent/threads";
 import { Button, ConfirmDialog, Field, glass, Sheet, T } from "@/ui/components";
 import { RADIUS, TAP, useTokens, hitSlopFor } from "@/ui/theme";
+import { useStored } from "@/ui/stored";
 import { ActionSheet } from "./menu";
 
 /** The chat as text: each turn's prompt after "You:", then the Agent's text after "Agent:". */
@@ -30,7 +31,7 @@ export function transcriptText(turns: AgentTurnView[]): string {
  */
 export function ChatHeader({ turns, threads }: { turns: AgentTurnView[]; threads?: AgentThreads }) {
   const t = useTokens();
-  const follow = rememberedFollow.use();
+  const follow = useStored(rememberedFollow);
   const [more, setMore] = useState(false);
   const [renaming, setRenaming] = useState(false);
   const [deleting, setDeleting] = useState(false);

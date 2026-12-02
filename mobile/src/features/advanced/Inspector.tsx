@@ -40,6 +40,7 @@ import type { StyleControls } from "@/shared/pages/job/editor/useStyleDraft";
 import { Button, raised, T } from "@/ui/components";
 import { Hint } from "@/ui/fields";
 import { useTokens } from "@/ui/theme";
+import { useStored } from "@/ui/stored";
 import { CaptionStylePanel } from "@/features/editor/CaptionStylePanel";
 import { PresetBar } from "@/features/editor/PresetBar";
 import { StyleFieldsSkeleton } from "@/features/editor/StyleFields";
@@ -92,7 +93,7 @@ export function Inspector({
 }) {
   const [tab, setTab] = useState<InspectorTab>("properties");
   const marked = pickedTemplate(fields.edits, fields.pick);
-  const { foldedGroups } = layout.use();
+  const { foldedGroups } = useStored(layout);
   const inline = useMemo(() => ({ folded: foldedGroups, onFold: layout.setGroupFolded }), [foldedGroups]);
   const properties = (
     <InspectorLayout.Provider value={inline}>
