@@ -23,7 +23,7 @@ async function cachedFrame(url: string, name: string): Promise<NativeFile> {
   const target = new File(Paths.cache, name);
   if (target.exists) target.delete();
   let file = target;
-  if (!/^https?:/i.test(source.uri)) new File(source.uri).copy(target);
+  if (!/^https?:/i.test(source.uri)) await new File(source.uri).copy(target);
   else file = await File.downloadFileAsync(source.uri, target, { headers: source.headers, idempotent: true });
   return { uri: file.uri, name, type: "image/png", size: file.size ?? 0 };
 }

@@ -16,7 +16,9 @@ async function fetchToCache(url: string, name: string): Promise<File> {
   const target = new File(Paths.cache, name);
   if (target.exists) target.delete();
   if (!/^https?:/i.test(source.uri)) {
-    new File(source.uri).copy(target);
+    // `copy` answers when the file is copied: unawaited, the copy was still being written (a clip
+    // of some size wasn't there yet) when it was saved to the gallery.
+    await new File(source.uri).copy(target);
     return target;
   }
   return File.downloadFileAsync(source.uri, target, { headers: source.headers, idempotent: true });
@@ -24,8 +26,17 @@ async function fetchToCache(url: string, name: string): Promise<File> {
 
 // Download `url` as `name`. Answers what was done, for the notice.
 export async function download(url: string, name: string): Promise<string> {
+  const video = /\.(mp4|mov|m4v)$/i.test(name);
+  if (video && Gallery.supported) {
+    // A file the local backend keeps goes to the gallery from where it is, with no copy in between.
+    const source = await mediaSource(url);
+    if (!/^https?:/i.test(source.uri)) {
+      await Gallery.saveVideoAsync(source.uri, name);
+      return `Saved ${name} to the gallery`;
+    }
+  }
   const file = await fetchToCache(url, name);
-  if (/\.(mp4|mov|m4v)$/i.test(name)) {
+  if (video) {
     // Android 10 and later: the app's own module, which needs no permission and says why it failed.
     if (Gallery.supported) {
       await Gallery.saveVideoAsync(file.uri, name);
