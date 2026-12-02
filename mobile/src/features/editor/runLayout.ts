@@ -35,3 +35,21 @@ export function placeParts(parts: Part[], centreX: number, width: (text: string)
   });
   return placed;
 }
+
+/** A Face's advance widths (render/fonts.ts' FontMetrics): what cssWidth reads. */
+export interface Advances {
+  advances: Map<number, number>;
+  units: number;
+  em: number;
+}
+
+/**
+ * How wide `text` is set in a Face of `metrics` at CSS font size `size` (a browser's and react-native-svg's,
+ * whose em is the size), trailing spaces counted, as the export's planner measures it (FontMetrics.width
+ * at libass's size, whose `units` are the size): a character the Face hasn't got counts libass's size.
+ */
+export function cssWidth(metrics: Advances, text: string, size: number): number {
+  let sum = 0;
+  for (const char of text) sum += metrics.advances.get(char.codePointAt(0)!) ?? metrics.units;
+  return (sum / metrics.em) * size;
+}

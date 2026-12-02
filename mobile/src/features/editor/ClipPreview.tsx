@@ -53,7 +53,7 @@ import { coversFrame } from "./covers";
 import { DeckTransport, LoopButton, RateMenu } from "./DeckTransport";
 import { Graded } from "./GradeLook";
 import { InlineText } from "./InlineText";
-import { MeasureHost, textWidth, useMeasured } from "./measure";
+import { MeasureHost, useMeasured, widthOf } from "./measure";
 import { useMediaSource, useNativeMedia, type NativeMedia } from "./nativeMedia";
 import { useMovingTick } from "./PicturePanel";
 import { PreviewAdjusted } from "./PreviewAdjustments";
@@ -517,7 +517,8 @@ function captionGrab(cue: Cue, font: FontInfo, style: CaptionStyle): Box {
   const family = familyOf(font);
   const size = cssFontSize(font, cue.size);
   const lines = cue.lines.map((line) => line.map((word) => word.text).join(" "));
-  const letters = Math.max(...lines.map((line) => trackedWidth(line, (text) => textWidth(family, size, text), style.tracking)));
+  const measure = widthOf(font, family, size);
+  const letters = Math.max(...lines.map((line) => trackedWidth(line, measure, style.tracking)));
   const width = Math.min(letters + 2 * style.outline + 2 * CAPTION_GRAB_PAD, cue.area.width);
   const height = cue.lines.length * cue.size + 2 * CAPTION_GRAB_PAD;
   const { x, y } = { x: cue.area.x + cue.area.width / 2, y: cue.area.y + cue.area.height / 2 };
@@ -727,15 +728,17 @@ function CaptionLines({ cue, active, plan, font }: { cue: Cue; active: number; p
 
 /**
  * A line of text in parts that differ in colour (the spoken Word, an emphasised run), centred on `centreX`.
- * Each part is its own <SvgText> placed from the measured widths of what comes before it, as the web's
- * canvas measures (trackedWidth, wordSpan): react-native-svg on Android lays several <TSpan>s of one
- * text out wrongly (words on top of each other, gaps between), while a part drawn alone is set right.
+ * Each part is its own <SvgText> placed from the widths of what comes before it, as the web's canvas
+ * measures (trackedWidth, wordSpan), from the Face's advance widths as the export's planner does
+ * (widthOf): react-native-svg on Android lays several <TSpan>s of one text out wrongly (words on top
+ * of each other, gaps between), while a part drawn alone is set right.
  * A part's leading and trailing spaces only move the next one: SVG would collapse them.
  */
 function Runs({
   parts,
   centreX,
   baseline,
+  font,
   family,
   fontSize,
   tracking,
@@ -747,6 +750,7 @@ function Runs({
   parts: { text: string; fill?: string }[];
   centreX: number;
   baseline: number;
+  font: FontInfo;
   family: string | undefined;
   fontSize: number;
   tracking: number;
@@ -756,7 +760,7 @@ function Runs({
   transform?: string;
 }) {
   useMeasured();
-  const placed = placeParts(parts, centreX, (text) => textWidth(family ?? null, fontSize, text), tracking);
+  const placed = placeParts(parts, centreX, widthOf(font, family ?? null, fontSize), tracking);
   const drawn = placed.map(({ index, text, x }) => (
     <SvgText
       key={index}
@@ -790,7 +794,7 @@ function CaptionLine({ cue, row, active, plan, font }: { cue: Cue; row: number; 
       text: i < words.length - 1 ? `${text} ` : text,
       fill: colours && i === active && style.highlight === "colour" ? style.active_colour : undefined,
     }));
-  const common = { parts: [] as { text: string; fill?: string }[], centreX, baseline, family, fontSize, tracking: style.tracking };
+  const common = { parts: [] as { text: string; fill?: string }[], centreX, baseline, font, family, fontSize, tracking: style.tracking };
   const shadow = style.shadow.colour;
   return (
     <G>
@@ -828,7 +832,7 @@ function Shadow({ shadow, children }: { shadow: DropShadow; children: ReactNode 
 function HighlightBox({ words, active, centreX, baseline, size, font, style }: { words: string[]; active: number; centreX: number; baseline: number; size: number; font: FontInfo; style: CaptionStyle }) {
   const family = familyOf(font);
   const fontSize = cssFontSize(font, size);
-  const { before, word, line } = wordSpan(words, active, (text) => textWidth(family, fontSize, text), style.tracking);
+  const { before, word, line } = wordSpan(words, active, widthOf(font, family, fontSize), style.tracking);
   const { padX, padY, radius } = highlightShape(style, size);
   const cap = (font.cap_height / font.units) * size;
   const height = cap + 2 * padY;
@@ -889,6 +893,7 @@ function Hook({ plan, hook, font, playback, moving, still = false }: { plan: Ren
         parts={runs(hook.lines[i], hook.emphasis[i]).map(([part, emphasised]) => ({ text: part, fill: emphasised ? emphasis : undefined }))}
         centreX={x}
         baseline={baseline}
+        font={font}
         family={family}
         fontSize={cssFontSize(font, hook.size)}
         tracking={style.tracking}
