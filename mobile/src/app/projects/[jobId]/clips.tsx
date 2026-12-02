@@ -58,7 +58,7 @@ function ProjectClips({ jobId }: { jobId: string }) {
   }
 
   const back = (
-    <Link href="/projects" asChild>
+    <Link href="/projects" dismissTo asChild>
       <Pressable accessibilityRole="link" style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start" }}>
         <ArrowLeft size={16} color={t.muted} />
         <T tone="muted">All Projects</T>

@@ -44,9 +44,13 @@ export function ThemeToggle() {
 
 function NavLink({ href, label, icon: Icon, compact }: { href: "/projects" | "/settings"; label: string; icon: typeof Clapperboard; compact: boolean }) {
   const t = useTokens();
-  const current = usePathname().startsWith(href);
+  const pathname = usePathname();
+  const current = pathname.startsWith(href);
+  // From Home it opens over it, so that back comes Home; from any other page it takes that page's
+  // place (or is gone back to, where it is under it), so that the destinations never pile up.
+  const fromHome = pathname === "/";
   return (
-    <Link href={href} asChild>
+    <Link href={href} push={fromHome} dismissTo={!fromHome} asChild>
       <Pressable hitSlop={hitSlopFor(40)}
         accessibilityRole="link"
         accessibilityLabel={label}
@@ -82,7 +86,8 @@ export function Header() {
   const compact = width < 430;
   return (
     <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 16, paddingHorizontal: 16, paddingTop: 20 }}>
-      <Link href="/" asChild>
+      {/* Back to Home where it is under this page, never a second Home over it. */}
+      <Link href="/" dismissTo asChild>
         <Pressable accessibilityRole="link" accessibilityLabel="AI Clipper, home">
           <Logo />
         </Pressable>

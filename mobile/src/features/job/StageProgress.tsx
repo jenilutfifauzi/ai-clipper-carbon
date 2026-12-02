@@ -95,7 +95,7 @@ export function StageProgress({ progress, reached, uploaded = false }: { progres
 export function BackLink() {
   const t = useTokens();
   return (
-    <Link href="/" asChild>
+    <Link href="/" dismissTo asChild>
       <Pressable accessibilityRole="link" style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", marginLeft: -4, paddingHorizontal: 4 }}>
         <ArrowLeft size={16} color={t.muted} />
         <T size="sm" tone="muted">

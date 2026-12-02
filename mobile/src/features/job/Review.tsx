@@ -257,7 +257,7 @@ export function Review({
           This Job was deleted
         </T>
         <T tone="muted">It was deleted elsewhere, so there is nothing left to edit.</T>
-        <Pressable accessibilityRole="link" onPress={() => router.replace("/")} style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start" }}>
+        <Pressable accessibilityRole="link" onPress={() => router.dismissTo("/")} style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start" }}>
           <ArrowLeft size={16} color={t.accentText} />
           <T tone="accent">All Jobs</T>
         </Pressable>

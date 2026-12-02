@@ -7,7 +7,8 @@ import { AuthView } from "@clerk/expo/native-components";
 import { tokenCache } from "@clerk/expo/token-cache";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { useLayoutEffect, useState } from "react";
+import * as SystemUI from "expo-system-ui";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Modal, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
@@ -30,7 +31,13 @@ const NativeAuthView = AuthView as unknown as React.ComponentType<{ onDismiss?: 
 function Screens() {
   const t = useTokens();
   return (
-    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg }, animation: "slide_from_right" }}>
+    // A page opened from another comes in as Android's own apps do ("default": a tenth of the width
+    // and a fade), not pushed across the whole screen like a slide.
+    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg }, animation: "default" }}>
+      {/* The header's destinations stand side by side, none inside another: they fade, and go nowhere. */}
+      <Stack.Screen name="index" options={{ animation: "fade" }} />
+      <Stack.Screen name="projects/index" options={{ animation: "fade" }} />
+      <Stack.Screen name="settings" options={{ animation: "fade" }} />
       {/* The Advanced Edit is full screen, outside the shell (main.tsx). */}
       <Stack.Screen name="jobs/[jobId]/candidates/[candidateId]/advanced" options={{ animation: "fade" }} />
     </Stack>
@@ -69,6 +76,11 @@ function ClerkRoot() {
 
 function Themed() {
   const { theme } = useTheme();
+  const t = useTokens();
+  // What shows behind the pages while one gives way to another, and before the first is drawn.
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(t.bg).catch(() => {});
+  }, [t.bg]);
   return (
     <>
       <StatusBar style={theme === "dark" ? "light" : "dark"} />

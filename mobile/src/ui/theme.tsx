@@ -1,5 +1,5 @@
 import * as SecureStore from "expo-secure-store";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import { useColorScheme } from "react-native";
 
 // The web's design tokens (frontend/src/styles/tokens.css): black, white and Apple's systemOrange,
@@ -75,18 +75,23 @@ type ThemeState = { theme: Theme; tokens: Tokens; toggle: () => void };
 const KEY = "ai-clipper-theme";
 const ThemeContext = createContext<ThemeState>({ theme: "dark", tokens: DARK, toggle: () => {} });
 
+// The theme chosen, as stored; null when none is (or the store can't be read): the system's.
+function savedTheme(): Theme | null {
+  try {
+    const value = SecureStore.getItem(KEY);
+    return value === "light" || value === "dark" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
 // With nothing stored the app follows the system; a choice is stored only when it differs from the
 // system's at that moment, so toggling back to match the system returns to following it (theme.ts).
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const system: Theme = useColorScheme() === "light" ? "light" : "dark";
-  const [chosen, setChosen] = useState<Theme | null>(null);
-
-  useEffect(() => {
-    SecureStore.getItemAsync(KEY).then(
-      (value) => (value === "light" || value === "dark") && setChosen(value),
-      () => {},
-    );
-  }, []);
+  // Read at once, so that the first frame is in the theme chosen: read later, the app opened in the
+  // system's theme and then changed to the chosen one.
+  const [chosen, setChosen] = useState<Theme | null>(savedTheme);
 
   const theme = chosen ?? system;
   const toggle = useCallback(() => {
