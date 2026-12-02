@@ -1,39 +1,63 @@
-// Where each part of a line set in several colours starts, for ClipPreview's Runs: from the measured
-// width of what comes before it, as the web's canvas measures (trackedWidth, wordSpan), so that the
-// parts follow one another with exactly one space between words whatever react-native-svg would do.
-// A part's leading and trailing spaces only move the next one (SVG collapses them when drawn).
-// Written with no runtime imports, so that the unit tests run it.
+// Where the parts of a line that have a colour of their own lie along it, for ClipPreview's Runs. The
+// line is drawn whole, as one text, so that the phone's own text engine spaces its words (words set
+// one by one from widths worked out here came out on top of each other, or apart); a part's colour is
+// the same line drawn again in that colour and cut to the part's span. A span reaches to the middle
+// of the space on each side, so that a width a little off moves only where the colour ends, inside a
+// space, where it isn't seen. Written with no runtime imports, so that the unit tests run it.
 
 export interface Part {
   text: string;
   fill?: string;
 }
 
-export interface Placed {
+export interface Span {
   index: number;
-  // What is drawn: the part's text without its edge spaces.
-  text: string;
-  // Where its first letter starts.
-  x: number;
+  // From where to where along the line the part's colour shows.
+  x0: number;
+  x1: number;
 }
 
-/** `width(text)`: how wide `text` is set, trailing spaces counted; `tracking` is added after each letter. */
-export function placeParts(parts: Part[], centreX: number, width: (text: string) => number, tracking: number): Placed[] {
-  const whole = parts.map((part) => part.text).join("");
-  const letters = [...whole].length;
-  const total = letters ? width(whole) + tracking * (letters - 1) : 0;
+// How far past the line's ends a span at an end reaches: past any outline or shadow.
+const EDGE = 10000;
+
+/** The line the parts make, as it is drawn: without the spaces at its ends. */
+export const lineOf = (parts: Part[]): string => parts.map((part) => part.text).join("").trim();
+
+/**
+ * The spans of the parts of `parts` that have a `fill`, in a line centred on `centreX`.
+ * `width(text)`: how wide `text` is set, trailing spaces counted; `tracking` is added after each letter.
+ */
+export function colourSpans(parts: Part[], centreX: number, width: (text: string) => number, tracking: number): Span[] {
+  const joined = parts.map((part) => part.text).join("");
+  const lead = joined.length - joined.trimStart().length;
+  const line = joined.trim();
+  const letters = [...line].length;
+  if (!letters) return [];
+  const total = width(line) + tracking * (letters - 1);
   const left = centreX - total / 2;
-  const advance = (text: string) => (text ? width(text) + tracking * [...text].length : 0);
-  const placed: Placed[] = [];
-  let before = "";
+  // Where the character at `at` of the line starts.
+  const x = (at: number) => {
+    const before = line.slice(0, at);
+    return left + (before ? width(before) + tracking * [...before].length : 0);
+  };
+  const spans: Span[] = [];
+  let at = -lead;
   parts.forEach((part, index) => {
-    const lead = /^\s*/.exec(part.text)![0];
-    const x = left + advance(before + lead);
-    before += part.text;
-    const text = part.text.trim();
-    if (text) placed.push({ index, text, x });
+    const from = at + (part.text.length - part.text.trimStart().length);
+    const to = from + part.text.trim().length;
+    at += part.text.length;
+    if (!part.fill || to <= from) return;
+    let before = from;
+    while (before > 0 && line[before - 1] === " ") before -= 1;
+    let after = to;
+    while (after < line.length && line[after] === " ") after += 1;
+    spans.push({
+      index,
+      x0: before === 0 ? left - EDGE : (x(before) + x(from)) / 2,
+      x1: after === line.length ? left + total + EDGE : (x(to) + x(after)) / 2,
+    });
   });
-  return placed;
+  return spans;
 }
 
 /** A Face's advance widths (render/fonts.ts' FontMetrics): what cssWidth reads. */

@@ -1,7 +1,7 @@
 import { Pause, Play, SkipForward } from "lucide-react-native";
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Image, StyleSheet, View, type ImageStyle, type LayoutChangeEvent, type ViewStyle } from "react-native";
-import Svg, { Defs, FeGaussianBlur, Filter, G, Path, Rect, Text as SvgText } from "react-native-svg";
+import Svg, { ClipPath, Defs, FeGaussianBlur, Filter, G, Path, Rect, Text as SvgText } from "react-native-svg";
 
 import {
   CUE_MAX_SCALE,
@@ -24,6 +24,7 @@ import {
   type RenderPlan,
   type WatermarkEvent,
 } from "@/shared/api";
+import { hasMetrics } from "@/local/render/fonts";
 import { cssFontSize } from "@/shared/fonts";
 import { formatPrecise } from "@/shared/format";
 import { useLooks } from "@/shared/looks";
@@ -43,10 +44,11 @@ import { picturesAt } from "@/shared/pages/job/editor/smartGuides";
 import { behindId, stagePictures } from "@/shared/pages/job/editor/stagePictures";
 import type { StageItem } from "@/shared/pages/job/editor/StageEdit";
 import { drawnShadow, highlightShape, hookBorder } from "@/shared/pages/job/editor/styleShape";
-import { trackedWidth, wordSpan } from "@/shared/pages/job/editor/tracking";
-import { placeParts } from "./runLayout";
+import { trackedWidth, trackedX, wordSpan } from "@/shared/pages/job/editor/tracking";
+import { colourSpans, lineOf } from "./runLayout";
 import { useApiSource } from "@/ui/ApiImage";
 import { Button, T } from "@/ui/components";
+import { logEvent } from "@/ui/playbackLog";
 import { RADIUS, useTokens } from "@/ui/theme";
 import { familyIn, useClipFonts, useLoadedFaces, type LoadedFaces } from "./clipFonts";
 import { coversFrame } from "./covers";
@@ -732,13 +734,16 @@ function CaptionLines({ cue, active, plan, font }: { cue: Cue; active: number; p
   );
 }
 
+// The lines whose measures were written to the playback log, so that each is written once.
+const loggedLines = new Set<string>();
+
 /**
  * A line of text in parts that differ in colour (the spoken Word, an emphasised run), centred on `centreX`.
- * Each part is its own <SvgText> placed from the widths of what comes before it, as the web's canvas
- * measures (trackedWidth, wordSpan), from the Face's advance widths as the export's planner does
- * (widthOf): react-native-svg on Android lays several <TSpan>s of one text out wrongly (words on top
- * of each other, gaps between), while a part drawn alone is set right.
- * A part's leading and trailing spaces only move the next one: SVG would collapse them.
+ * The line is one <SvgText>, so that the phone's text engine spaces its words: its parts set one by one
+ * from widths worked out here came out on top of each other, and several <TSpan>s of one text are laid
+ * out wrongly by react-native-svg on Android. A part with a colour of its own is the same line drawn
+ * again in that colour, cut to the part's span (colourSpans), and the line in its own colour is cut to
+ * what is left, so that no colour shows around another's letters.
  */
 function Runs({
   parts,
@@ -766,25 +771,56 @@ function Runs({
   transform?: string;
 }) {
   const measured = useMeasured();
-  const placed = placeParts(parts, centreX, widthOf(measured, font, family ?? null, fontSize), tracking);
-  const drawn = placed.map(({ index, text, x }) => (
-    <SvgText
-      key={index}
-      x={x}
-      y={baseline}
-      textAnchor="start"
-      fontFamily={family}
-      fontSize={fontSize}
-      letterSpacing={tracking || undefined}
-      fill={parts[index].fill ?? fill}
-      stroke={stroke}
-      strokeWidth={strokeWidth}
-      strokeLinejoin="round"
-    >
-      {text}
-    </SvgText>
-  ));
-  return <G transform={transform}>{drawn}</G>;
+  const id = `run${useId().replace(/[^\w-]/g, "")}`;
+  const line = lineOf(parts);
+  const width = widthOf(measured, font, family ?? null, fontSize);
+  const coloured = parts.map((part) => (part.fill && part.fill !== fill ? part : { text: part.text }));
+  const spans = colourSpans(coloured, centreX, width, tracking);
+  const lineWidth = trackedWidth(line, width, tracking);
+  useEffect(() => {
+    const key = `${font.id}|${family ?? ""}|${fontSize.toFixed(1)}|${line}`;
+    if (!line || loggedLines.has(key) || loggedLines.size > 200) return;
+    loggedLines.add(key);
+    logEvent("text", `${font.id} ${family ? "loaded" : "not loaded"}, ${hasMetrics(font.id) ? "measured from its file" : "no measures"}, size ${fontSize.toFixed(1)}, ${Math.round(lineWidth)} wide: ${line.slice(0, 40)}`);
+  }, [font.id, family, fontSize, line, lineWidth]);
+  if (!line) return null;
+  const text = { x: trackedX(centreX, tracking), y: baseline, textAnchor: "middle" as const, fontFamily: family, fontSize, letterSpacing: tracking || undefined, stroke, strokeWidth, strokeLinejoin: "round" as const };
+  // Tall enough for any letter of the line, its outline and its growing.
+  const band = { y: baseline - 3 * fontSize, height: 5 * fontSize };
+  // What is left of the line between the spans: the line's own colour.
+  const rest: [number, number][] = [];
+  let from = centreX - lineWidth / 2 - 10000;
+  for (const span of spans) {
+    if (span.x0 > from) rest.push([from, span.x0]);
+    from = Math.max(from, span.x1);
+  }
+  rest.push([from, centreX + lineWidth / 2 + 10000]);
+  return (
+    <G transform={transform}>
+      {spans.length ? (
+        <Defs>
+          <ClipPath id={`${id}rest`}>
+            {rest.map(([x0, x1], i) => (
+              <Rect key={i} x={x0} y={band.y} width={Math.max(0, x1 - x0)} height={band.height} />
+            ))}
+          </ClipPath>
+          {spans.map((span) => (
+            <ClipPath key={span.index} id={`${id}p${span.index}`}>
+              <Rect x={span.x0} y={band.y} width={Math.max(0, span.x1 - span.x0)} height={band.height} />
+            </ClipPath>
+          ))}
+        </Defs>
+      ) : null}
+      <SvgText {...text} fill={fill} clipPath={spans.length ? `url(#${id}rest)` : undefined}>
+        {line}
+      </SvgText>
+      {spans.map((span) => (
+        <SvgText key={span.index} {...text} fill={parts[span.index].fill} clipPath={`url(#${id}p${span.index})`}>
+          {line}
+        </SvgText>
+      ))}
+    </G>
+  );
 }
 
 function CaptionLine({ cue, row, active, plan, font }: { cue: Cue; row: number; active: number; plan: RenderPlan; font: FontInfo }) {

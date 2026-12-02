@@ -1,44 +1,61 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { cssWidth, placeParts } from "../src/features/editor/runLayout.ts";
+import { colourSpans, cssWidth, lineOf } from "../src/features/editor/runLayout.ts";
 import { fontMetricsWidth } from "../src/local/render/fonts.ts";
 
 // A font where every character is 10 wide, spaces too (trailing ones counted, as RN's Text measures).
 const width = (text) => [...text].length * 10;
 
-test("a line of one part is centred on x", () => {
-  const [only] = placeParts([{ text: "BISA GASI" }], 500, width, 0);
-  assert.equal(only.text, "BISA GASI");
-  assert.equal(only.x, 500 - 45);
+test("the line is the parts joined, without the spaces at its ends", () => {
+  assert.equal(lineOf([{ text: "BISA " }, { text: "GASI " }, { text: "DOK? " }]), "BISA GASI DOK?");
+  assert.equal(lineOf([{ text: " " }]), "");
 });
 
-test("the parts follow one another with one space between the words", () => {
-  // "BISA GASI " + "DOK?": the second part starts where 10 letters have been set.
-  const placed = placeParts([{ text: "BISA " }, { text: "GASI " }, { text: "DOK?", fill: "#f90" }], 500, width, 0);
-  assert.deepEqual(placed.map((p) => p.text), ["BISA", "GASI", "DOK?"]);
-  const left = 500 - 140 / 2;
-  assert.deepEqual(placed.map((p) => p.x), [left, left + 50, left + 100]);
-  // No part starts before the previous one has ended (4 letters, then a space).
-  assert.ok(placed[1].x >= placed[0].x + 40 && placed[2].x >= placed[1].x + 40);
+test("a part without a colour of its own has no span", () => {
+  assert.deepEqual(colourSpans([{ text: "BISA " }, { text: "GASI" }], 500, width, 0), []);
 });
 
-test("a part's own leading space moves it, and is not drawn", () => {
-  const placed = placeParts([{ text: "Saraf otak" }, { text: " kejepit", fill: "#ff0" }], 0, width, 0);
-  assert.equal(placed[1].text, "kejepit");
-  assert.equal(placed[1].x - placed[0].x, 11 * 10);
+test("a coloured word's span reaches to the middle of the space on each side", () => {
+  // "AB CD EF": 80 wide, from 460 to 540; CD is 490 to 510, a space of 10 on each side.
+  const [span] = colourSpans([{ text: "AB " }, { text: "CD ", fill: "#f90" }, { text: "EF" }], 500, width, 0);
+  assert.equal(span.index, 1);
+  assert.equal(span.x0, 485);
+  assert.equal(span.x1, 515);
 });
 
-test("tracking is added after each letter before a part, and between the letters of the line", () => {
-  const placed = placeParts([{ text: "ab " }, { text: "cd" }], 100, width, 2);
-  const total = 5 * 10 + 2 * 4; // five letters, four gaps
-  assert.equal(placed[0].x, 100 - total / 2);
-  assert.equal(placed[1].x, placed[0].x + 3 * 10 + 2 * 3);
+test("a span at an end of the line reaches well past it, for the outline", () => {
+  const [first] = colourSpans([{ text: "AB ", fill: "#f90" }, { text: "CD" }], 500, width, 0);
+  assert.ok(first.x0 < 475 - 1000);
+  assert.equal(first.x1, 500);
+  const [last] = colourSpans([{ text: "AB " }, { text: "CD", fill: "#f90" }], 500, width, 0);
+  assert.equal(last.x0, 500);
+  assert.ok(last.x1 > 525 + 1000);
 });
 
-test("an empty or all-space part draws nothing, and nothing at all gives nothing", () => {
-  assert.deepEqual(placeParts([{ text: " " }], 0, width, 0), []);
-  assert.deepEqual(placeParts([], 0, width, 0), []);
+test("a part's own leading space is outside its span's letters", () => {
+  // "Saraf kejepit": the second part starts with the space.
+  const [span] = colourSpans([{ text: "Saraf" }, { text: " kejepit", fill: "#ff0" }], 0, width, 0);
+  // 13 letters, 130 wide, from -65; the space is 50 to 60 along it.
+  assert.equal(span.x0, -65 + 55);
+});
+
+test("a span cut inside a word ends where its letters do", () => {
+  const [span] = colourSpans([{ text: "AB" }, { text: "CD", fill: "#f90" }, { text: "EF" }], 30, width, 0);
+  assert.equal(span.x0, 20);
+  assert.equal(span.x1, 40);
+});
+
+test("tracking is added after each letter before a span", () => {
+  // "ab cd" with 2 after each letter but the last: 50 + 8 = 58 wide, from 71.
+  const [span] = colourSpans([{ text: "ab " }, { text: "cd", fill: "#f90" }], 100, width, 2);
+  // "ab" ends at 71 + 24 = 95, "cd" starts at 71 + 36 = 107.
+  assert.equal(span.x0, 101);
+});
+
+test("an empty or all-space line has no spans", () => {
+  assert.deepEqual(colourSpans([{ text: " ", fill: "#f90" }], 0, width, 0), []);
+  assert.deepEqual(colourSpans([], 0, width, 0), []);
 });
 
 test("a Face's text is as wide at a CSS size as the planner measures it at libass's", () => {
