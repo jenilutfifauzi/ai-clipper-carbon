@@ -3,12 +3,12 @@ import { TextInput, type TextInputInstance } from "react-native";
 
 import { HOOK_MAX, KICKER_MAX } from "@/features/job/HookEditor";
 import type { Box, FontInfo, PreviewPlan } from "@/shared/api";
-import { cssFontSize, fontFamily } from "@/shared/fonts";
+import { cssFontSize } from "@/shared/fonts";
 import { cueWords } from "@/shared/pages/job/editor/cues";
 import type { Editing, Retype } from "@/shared/pages/job/editor/InlineText";
 import { layerStagePicture } from "@/shared/pages/job/editor/layerStage";
 import { cueWordsOf, retypedLine } from "@/shared/pages/job/editor/wordEdits";
-import { fontLoaded } from "./clipFonts";
+import { familyIn, useLoadedFaces } from "./clipFonts";
 
 export type { Editing, Retype } from "@/shared/pages/job/editor/InlineText";
 
@@ -132,6 +132,7 @@ function fieldFor(preview: PreviewPlan, fontById: Map<string, FontInfo>, editing
 
 function TextField({ area, rotation, initial, font, size, uppercase, maxLength, label, multiline, save, scale, onClose }: Field & { scale: number; onClose: () => void }) {
   const [text, setText] = useState(initial);
+  const faces = useLoadedFaces();
   const over = useRef(false);
   const input = useRef<TextInputInstance>(null);
   useEffect(() => {
@@ -172,7 +173,7 @@ function TextField({ area, rotation, initial, font, size, uppercase, maxLength, 
         minWidth: Math.max(width, 120),
         maxWidth: "96%",
         fontSize,
-        fontFamily: font && fontLoaded(font.id) ? fontFamily(font.id) : undefined,
+        fontFamily: familyIn(faces, font) ?? undefined,
         textTransform: uppercase ? "uppercase" : undefined,
         textAlign: "center",
         color: "#ffffff",

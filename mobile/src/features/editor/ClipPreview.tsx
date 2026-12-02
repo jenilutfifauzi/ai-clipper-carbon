@@ -24,7 +24,7 @@ import {
   type RenderPlan,
   type WatermarkEvent,
 } from "@/shared/api";
-import { cssFontSize, fontFamily } from "@/shared/fonts";
+import { cssFontSize } from "@/shared/fonts";
 import { formatPrecise } from "@/shared/format";
 import { useLooks } from "@/shared/looks";
 import { hookEnds, hookLook } from "@/shared/pages/job/editor/animation";
@@ -48,12 +48,12 @@ import { placeParts } from "./runLayout";
 import { useApiSource } from "@/ui/ApiImage";
 import { Button, T } from "@/ui/components";
 import { RADIUS, useTokens } from "@/ui/theme";
-import { fontLoaded, useClipFonts } from "./clipFonts";
+import { familyIn, useClipFonts, useLoadedFaces, type LoadedFaces } from "./clipFonts";
 import { coversFrame } from "./covers";
 import { DeckTransport, LoopButton, RateMenu } from "./DeckTransport";
 import { Graded } from "./GradeLook";
 import { InlineText } from "./InlineText";
-import { MeasureHost, useMeasured, widthOf } from "./measure";
+import { MeasureHost, useMeasured, widthOf, type Measured } from "./measure";
 import { useMediaSource, useNativeMedia, type NativeMedia } from "./nativeMedia";
 import { useMovingTick } from "./PicturePanel";
 import { PreviewAdjusted } from "./PreviewAdjustments";
@@ -167,8 +167,8 @@ export function ClipPreview({
   const sceneIndex = useShown(playback, (time, p) => (plan ? sceneAt(plan, time, p.shownSegmentIndex) : 0));
   const fontById = useMemo(() => new Map((fonts ?? []).map((font) => [font.id, font])), [fonts]);
   const textFonts = plan ? [plan.caption_style.font, plan.hook_style.font, plan.watermark_style.font, ...plan.texts.map((event) => event.layer.style.font)] : [];
-  useClipFonts(fonts, textFonts);
-  useMeasured();
+  const faces = useClipFonts(fonts, textFonts);
+  const measured = useMeasured();
   const watermark = useWatermarkDrag(plan, scale, onWatermarkMove);
   const [editing, setEditing] = useState<Editing | null>(null);
   const retype = controls?.retype;
@@ -178,7 +178,7 @@ export function ClipPreview({
         setEditing(next);
       }
     : undefined;
-  const items = plan && fonts && controls ? stageItems(plan, fontById, controls, startEditing, () => playback.time) : [];
+  const items = plan && fonts && controls ? stageItems(plan, fontById, controls, startEditing, () => playback.time, faces, measured) : [];
   const behind = plan && !blank && controls?.pictureAt ? controls.pictureAt(segmentOfScene(plan, sceneIndex), sceneIndex) : null;
   const keyedAt = useKeyedTime(plan, playback);
   // Whether the Segment's picture under the playhead shows at `point`. A phone draws no cut (Background
@@ -445,7 +445,15 @@ const CAPTION_GRAB_PAD = 12;
 const captionCentres = ({ y, height }: Box): [number, number] => [y + CAPTION_HEIGHT / 2, y + height - CAPTION_HEIGHT / 2];
 
 /** What of the plan `controls` can move on the stage, in the order they are drawn (the web's stageItems). */
-function stageItems(plan: RenderPlan, fontById: Map<string, FontInfo>, controls: StageControls, edit: ((editing: Editing) => void) | undefined, now: () => number): StageItem[] {
+function stageItems(
+  plan: RenderPlan,
+  fontById: Map<string, FontInfo>,
+  controls: StageControls,
+  edit: ((editing: Editing) => void) | undefined,
+  now: () => number,
+  faces: LoadedFaces,
+  measured: Measured,
+): StageItem[] {
   const items: StageItem[] = [];
   const middle = (area: Box) => ({ x: Math.round(area.x + area.width / 2), y: Math.round(area.y + area.height / 2) });
   const captionFont = fontById.get(plan.caption_style.font);
@@ -459,7 +467,7 @@ function stageItems(plan: RenderPlan, fontById: Map<string, FontInfo>, controls:
       items.push({
         id: ids[index],
         label: `Caption: ${cue.plain.join(" ")}`,
-        shows: plan.captions.flatMap((other, i) => (ids[i] === ids[index] ? [{ start: other.start, end: other.end, area: captionGrab(other, captionFont, style) }] : [])),
+        shows: plan.captions.flatMap((other, i) => (ids[i] === ids[index] ? [{ start: other.start, end: other.end, area: captionGrab(other, captionFont, style, faces, measured) }] : [])),
         size: { now: set, min: Math.min(set, style.size * CUE_MIN_SCALE), max: Math.max(set, style.size * CUE_MAX_SCALE) },
         centreY: captionCentres(plan.safe_area),
         onPlace: (area, size, group) => cues.onPlace(cue.key, { ...middle(area), size }, group),
@@ -476,7 +484,7 @@ function stageItems(plan: RenderPlan, fontById: Map<string, FontInfo>, controls:
     items.push({
       id: "captions",
       label: "Captions (every line moves together)",
-      shows: plan.captions.map((cue) => ({ start: cue.start, end: cue.end, area: captionGrab(cue, captionFont, style) })),
+      shows: plan.captions.map((cue) => ({ start: cue.start, end: cue.end, area: captionGrab(cue, captionFont, style, faces, measured) })),
       size: { now: style.size, ...CAPTION_SIZES },
       centreY: captionCentres(plan.safe_area),
       onPlace: (area, size, group) => controls.onPlace("captions", { ...middle(area), size }, group),
@@ -509,15 +517,12 @@ function stageItems(plan: RenderPlan, fontById: Map<string, FontInfo>, controls:
   return items;
 }
 
-// The family text set in `font` is measured and drawn in: none until its file is loaded (the fallback).
-const familyOf = (font: FontInfo | undefined) => (font && fontLoaded(font.id) ? fontFamily(font.id) : null);
-
 // What can be grabbed of a Cue: its lines' letters (and outline and tracking) as set, padded, around its middle.
-function captionGrab(cue: Cue, font: FontInfo, style: CaptionStyle): Box {
-  const family = familyOf(font);
+function captionGrab(cue: Cue, font: FontInfo, style: CaptionStyle, faces: LoadedFaces, measured: Measured): Box {
+  const family = familyIn(faces, font);
   const size = cssFontSize(font, cue.size);
   const lines = cue.lines.map((line) => line.map((word) => word.text).join(" "));
-  const measure = widthOf(font, family, size);
+  const measure = widthOf(measured, font, family, size);
   const letters = Math.max(...lines.map((line) => trackedWidth(line, measure, style.tracking)));
   const width = Math.min(letters + 2 * style.outline + 2 * CAPTION_GRAB_PAD, cue.area.width);
   const height = cue.lines.length * cue.size + 2 * CAPTION_GRAB_PAD;
@@ -596,12 +601,13 @@ function WatermarkLogo({ event, scale }: { event: WatermarkEvent; scale: number 
 
 /** The Watermark's text, centred in its area, with an outline of a twentieth of its size (as the renderer). */
 function WatermarkText({ plan, event, font }: { plan: RenderPlan; event: WatermarkEvent; font: FontInfo | undefined }) {
+  const faces = useLoadedFaces();
   if (!font) return null;
   const style = plan.watermark_style;
   const { area } = event;
   const baseline = area.y + area.height / 2 - event.size / 2 + (font.ascent / font.units) * event.size;
   const outline = style.outline ? Math.max(1, Math.round(style.size / 20)) : 0;
-  const common = { x: area.x + area.width / 2, y: baseline, textAnchor: "middle" as const, fontFamily: familyOf(font) ?? undefined, fontSize: cssFontSize(font, event.size) };
+  const common = { x: area.x + area.width / 2, y: baseline, textAnchor: "middle" as const, fontFamily: familyIn(faces, font) ?? undefined, fontSize: cssFontSize(font, event.size) };
   return (
     <G opacity={event.opacity}>
       {outline ? (
@@ -759,8 +765,8 @@ function Runs({
   strokeWidth?: number;
   transform?: string;
 }) {
-  useMeasured();
-  const placed = placeParts(parts, centreX, widthOf(font, family ?? null, fontSize), tracking);
+  const measured = useMeasured();
+  const placed = placeParts(parts, centreX, widthOf(measured, font, family ?? null, fontSize), tracking);
   const drawn = placed.map(({ index, text, x }) => (
     <SvgText
       key={index}
@@ -787,7 +793,7 @@ function CaptionLine({ cue, row, active, plan, font }: { cue: Cue; row: number; 
   const centreX = area.x + area.width / 2;
   const baseline = cueLineMiddle(cue, row) - size / 2 + (font.ascent / font.units) * size;
   const fontSize = cssFontSize(font, size);
-  const family = familyOf(font) ?? undefined;
+  const family = familyIn(useLoadedFaces(), font) ?? undefined;
   const words = cue.lines[row].map((word) => word.text);
   const parts = (colours: boolean) =>
     words.map((text, i) => ({
@@ -830,9 +836,10 @@ function Shadow({ shadow, children }: { shadow: DropShadow; children: ReactNode 
 
 /** The box of the active colour behind the spoken Word, as the renderer draws it (_highlight_box). */
 function HighlightBox({ words, active, centreX, baseline, size, font, style }: { words: string[]; active: number; centreX: number; baseline: number; size: number; font: FontInfo; style: CaptionStyle }) {
-  const family = familyOf(font);
+  const family = familyIn(useLoadedFaces(), font);
+  const measured = useMeasured();
   const fontSize = cssFontSize(font, size);
-  const { before, word, line } = wordSpan(words, active, widthOf(font, family, fontSize), style.tracking);
+  const { before, word, line } = wordSpan(words, active, widthOf(measured, font, family, fontSize), style.tracking);
   const { padX, padY, radius } = highlightShape(style, size);
   const cap = (font.cap_height / font.units) * size;
   const height = cap + 2 * padY;
@@ -873,9 +880,10 @@ function Hook({ plan, hook, font, playback, moving, still = false }: { plan: Ren
     if (looks.every((look) => look === null)) return null;
     return looks.map((look) => (look ?? [0, 1, 0]).map((value) => value.toFixed(3)).join(" ")).join("|");
   });
+  const faces = useLoadedFaces();
   if (!key || !font) return null;
   const looks = key.split("|").map((look) => look.split(" ").map(Number));
-  const family = familyOf(font) ?? undefined;
+  const family = familyIn(faces, font) ?? undefined;
   const moved = (rank: number, children: ReactNode, k?: number) => {
     const [opacity, , below] = looks[rank];
     return (
