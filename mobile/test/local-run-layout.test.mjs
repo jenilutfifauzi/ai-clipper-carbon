@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { colourSpans, cssWidth, lineOf } from "../src/features/editor/runLayout.ts";
+import { colourSpans, cssWidth, letterXs, lineOf } from "../src/features/editor/runLayout.ts";
 import { fontMetricsWidth } from "../src/local/render/fonts.ts";
 
 // A font where every character is 10 wide, spaces too (trailing ones counted, as RN's Text measures).
@@ -66,4 +66,14 @@ test("a Face's text is as wide at a CSS size as the planner measures it at libas
   // A character the Face hasn't got counts libass's size, as the planner counts it.
   assert.equal(cssWidth(metrics, "é", 40), fontMetricsWidth(metrics, "é", 50));
   assert.equal(cssWidth(metrics, "", 40), 0);
+});
+
+test("each letter starts where the widths before it and the tracking put it", () => {
+  assert.deepEqual(letterXs("AB C", 100, width, 0), [100, 110, 120, 130]);
+  assert.deepEqual(letterXs("ABC", 100, width, -2), [100, 108, 116]);
+  assert.deepEqual(letterXs("", 100, width, 0), []);
+});
+
+test("a character of two UTF-16 units has one x for each, as an SVG text's x list counts them", () => {
+  assert.deepEqual(letterXs("A😀B", 0, width, 0), [0, 10, 10, 20]);
 });

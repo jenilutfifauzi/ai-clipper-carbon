@@ -24,7 +24,7 @@ import {
   type RenderPlan,
   type WatermarkEvent,
 } from "@/shared/api";
-import { hasMetrics } from "@/local/render/fonts";
+import { fontMetrics, hasMetrics } from "@/local/render/fonts";
 import { cssFontSize } from "@/shared/fonts";
 import { formatPrecise } from "@/shared/format";
 import { useLooks } from "@/shared/looks";
@@ -45,7 +45,7 @@ import { behindId, stagePictures } from "@/shared/pages/job/editor/stagePictures
 import type { StageItem } from "@/shared/pages/job/editor/StageEdit";
 import { drawnShadow, highlightShape, hookBorder } from "@/shared/pages/job/editor/styleShape";
 import { trackedWidth, trackedX, wordSpan } from "@/shared/pages/job/editor/tracking";
-import { colourSpans, lineOf } from "./runLayout";
+import { colourSpans, cssWidth, letterXs, lineOf } from "./runLayout";
 import { useApiSource } from "@/ui/ApiImage";
 import { Button, T } from "@/ui/components";
 import { logEvent } from "@/ui/playbackLog";
@@ -609,7 +609,9 @@ function WatermarkText({ plan, event, font }: { plan: RenderPlan; event: Waterma
   const { area } = event;
   const baseline = area.y + area.height / 2 - event.size / 2 + (font.ascent / font.units) * event.size;
   const outline = style.outline ? Math.max(1, Math.round(style.size / 20)) : 0;
-  const common = { x: area.x + area.width / 2, y: baseline, textAnchor: "middle" as const, fontFamily: familyIn(faces, font) ?? undefined, fontSize: cssFontSize(font, event.size) };
+  const family = familyIn(faces, font) ?? undefined;
+  const fontSize = cssFontSize(font, event.size);
+  const common = { ...centred(font, family, event.text, area.x + area.width / 2, fontSize), y: baseline, fontFamily: family, fontSize };
   return (
     <G opacity={event.opacity}>
       {outline ? (
@@ -738,12 +740,26 @@ function CaptionLines({ cue, active, plan, font }: { cue: Cue; active: number; p
 const loggedLines = new Set<string>();
 
 /**
+ * What sets `text` centred on `centreX` in an <SvgText>. When the Face's own widths are known, each
+ * letter is put where they say, as the export's planner places it: a phone's text engine may space
+ * letters its own way (Xiaomi's sets them closer than the Face says, and starts the line where a line
+ * of the Face's width would), and the line then came out narrower than its box, off its centre, with
+ * its colours ending inside words. Without them, the line is anchored in its middle and the phone
+ * spaces it.
+ */
+function centred(font: FontInfo, family: string | undefined, text: string, centreX: number, fontSize: number, tracking = 0) {
+  if (!family || !hasMetrics(font.id)) return { x: trackedX(centreX, tracking), textAnchor: "middle" as const, letterSpacing: tracking || undefined };
+  const metrics = fontMetrics(font.id);
+  const width = (part: string) => cssWidth(metrics, part, fontSize);
+  return { x: letterXs(text, centreX - trackedWidth(text, width, tracking) / 2, width, tracking), textAnchor: "start" as const };
+}
+
+/**
  * A line of text in parts that differ in colour (the spoken Word, an emphasised run), centred on `centreX`.
- * The line is one <SvgText>, so that the phone's text engine spaces its words: its parts set one by one
- * from widths worked out here came out on top of each other, and several <TSpan>s of one text are laid
- * out wrongly by react-native-svg on Android. A part with a colour of its own is the same line drawn
- * again in that colour, cut to the part's span (colourSpans), and the line in its own colour is cut to
- * what is left, so that no colour shows around another's letters.
+ * With the Face's widths known, each part is a text of its own whose letters are put where the Face
+ * says (letterXs), so that the parts can't come out on top of each other however the phone spaces
+ * text. Without them the line is one text, spaced by the phone, and a part with a colour of its own
+ * is the same line drawn again in that colour over it, cut to the part's span (colourSpans).
  */
 function Runs({
   parts,
@@ -773,37 +789,50 @@ function Runs({
   const measured = useMeasured();
   const id = `run${useId().replace(/[^\w-]/g, "")}`;
   const line = lineOf(parts);
+  const placed = !!family && hasMetrics(font.id);
   const width = widthOf(measured, font, family ?? null, fontSize);
-  const coloured = parts.map((part) => (part.fill && part.fill !== fill ? part : { text: part.text }));
-  const spans = colourSpans(coloured, centreX, width, tracking);
   const lineWidth = trackedWidth(line, width, tracking);
   useEffect(() => {
     const key = `${font.id}|${family ?? ""}|${fontSize.toFixed(1)}|${line}`;
     if (!line || loggedLines.has(key) || loggedLines.size > 200) return;
     loggedLines.add(key);
-    logEvent("text", `${font.id} ${family ? "loaded" : "not loaded"}, ${hasMetrics(font.id) ? "measured from its file" : "no measures"}, size ${fontSize.toFixed(1)}, ${Math.round(lineWidth)} wide: ${line.slice(0, 40)}`);
-  }, [font.id, family, fontSize, line, lineWidth]);
+    logEvent("text", `${font.id} ${family ? "loaded" : "not loaded"}, ${placed ? "letters placed from its file" : "spaced by the phone"}, size ${fontSize.toFixed(1)}, ${Math.round(lineWidth)} wide: ${line.slice(0, 40)}`);
+  }, [font.id, family, fontSize, line, lineWidth, placed]);
   if (!line) return null;
-  const text = { x: trackedX(centreX, tracking), y: baseline, textAnchor: "middle" as const, fontFamily: family, fontSize, letterSpacing: tracking || undefined, stroke, strokeWidth, strokeLinejoin: "round" as const };
+  const text = { y: baseline, fontFamily: family, fontSize, stroke, strokeWidth, strokeLinejoin: "round" as const };
+  if (placed) {
+    const joined = parts.map((part) => part.text).join("");
+    const lead = joined.length - joined.trimStart().length;
+    const xs = letterXs(line, centreX - lineWidth / 2, width, tracking);
+    let at = -lead;
+    return (
+      <G transform={transform}>
+        {parts.map((part, index) => {
+          const from = Math.max(at, 0);
+          at += part.text.length;
+          const shown = line.slice(from, Math.max(at, 0)).trimEnd();
+          return shown ? (
+            <SvgText key={index} {...text} x={xs.slice(from, from + shown.length)} textAnchor="start" fill={part.fill ?? fill}>
+              {shown}
+            </SvgText>
+          ) : null;
+        })}
+      </G>
+    );
+  }
+  const spans = colourSpans(
+    parts.map((part) => (part.fill && part.fill !== fill ? part : { text: part.text })),
+    centreX,
+    width,
+    tracking,
+  );
+  const anchored = { ...text, x: trackedX(centreX, tracking), textAnchor: "middle" as const, letterSpacing: tracking || undefined };
   // Tall enough for any letter of the line, its outline and its growing.
   const band = { y: baseline - 3 * fontSize, height: 5 * fontSize };
-  // What is left of the line between the spans: the line's own colour.
-  const rest: [number, number][] = [];
-  let from = centreX - lineWidth / 2 - 10000;
-  for (const span of spans) {
-    if (span.x0 > from) rest.push([from, span.x0]);
-    from = Math.max(from, span.x1);
-  }
-  rest.push([from, centreX + lineWidth / 2 + 10000]);
   return (
     <G transform={transform}>
       {spans.length ? (
         <Defs>
-          <ClipPath id={`${id}rest`}>
-            {rest.map(([x0, x1], i) => (
-              <Rect key={i} x={x0} y={band.y} width={Math.max(0, x1 - x0)} height={band.height} />
-            ))}
-          </ClipPath>
           {spans.map((span) => (
             <ClipPath key={span.index} id={`${id}p${span.index}`}>
               <Rect x={span.x0} y={band.y} width={Math.max(0, span.x1 - span.x0)} height={band.height} />
@@ -811,11 +840,11 @@ function Runs({
           ))}
         </Defs>
       ) : null}
-      <SvgText {...text} fill={fill} clipPath={spans.length ? `url(#${id}rest)` : undefined}>
+      <SvgText {...anchored} fill={fill}>
         {line}
       </SvgText>
       {spans.map((span) => (
-        <SvgText key={span.index} {...text} fill={parts[span.index].fill} clipPath={`url(#${id}p${span.index})`}>
+        <SvgText key={span.index} {...anchored} fill={parts[span.index].fill} clipPath={`url(#${id}p${span.index})`}>
           {line}
         </SvgText>
       ))}
@@ -999,7 +1028,7 @@ function Hook({ plan, hook, font, playback, moving, still = false }: { plan: Ren
             0,
             <G transform={grownAbout(looks[0][1], kicker.box.x + kicker.box.width / 2, kicker.box.y + kicker.box.height / 2)}>
               <Rect x={kicker.box.x} y={kicker.box.y} width={kicker.box.width} height={kicker.box.height} rx={Math.floor(kicker.box.height / 2)} fill={style.kicker_box_colour} />
-              <SvgText x={kicker.anchor[0]} y={kicker.anchor[1]} textAnchor="middle" fontFamily={family} fontSize={cssFontSize(font, kicker.size)} fill={style.kicker_colour}>
+              <SvgText {...centred(font, family, kicker.text, kicker.anchor[0], cssFontSize(font, kicker.size))} y={kicker.anchor[1]} fontFamily={family} fontSize={cssFontSize(font, kicker.size)} fill={style.kicker_colour}>
                 {kicker.text}
               </SvgText>
             </G>,

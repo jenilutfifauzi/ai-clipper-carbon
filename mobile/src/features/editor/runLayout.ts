@@ -60,6 +60,21 @@ export function colourSpans(parts: Part[], centreX: number, width: (text: string
   return spans;
 }
 
+/**
+ * Where each character of `text` starts when its first starts at `left`: one x per UTF-16 unit, as an
+ * SVG text's `x` list counts them (both halves of a pair at the pair's). `width(text)`: how wide `text`
+ * is set, spaces counted; `tracking` is added after each character.
+ */
+export function letterXs(text: string, left: number, width: (text: string) => number, tracking: number): number[] {
+  const xs: number[] = [];
+  let x = left;
+  for (const char of text) {
+    for (let unit = 0; unit < char.length; unit++) xs.push(Math.round(x * 100) / 100);
+    x += width(char) + tracking;
+  }
+  return xs;
+}
+
 /** A Face's advance widths (render/fonts.ts' FontMetrics): what cssWidth reads. */
 export interface Advances {
   advances: Map<number, number>;
