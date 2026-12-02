@@ -34,10 +34,8 @@ function Screens() {
     // A page opened from another comes in as Android's own apps do ("default": a tenth of the width
     // and a fade), not pushed across the whole screen like a slide.
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg }, animation: "default" }}>
-      {/* The header's destinations stand side by side, none inside another: they fade, and go nowhere. */}
-      <Stack.Screen name="index" options={{ animation: "fade" }} />
-      <Stack.Screen name="projects/index" options={{ animation: "fade" }} />
-      <Stack.Screen name="settings" options={{ animation: "fade" }} />
+      {/* Home, Projects and Pengaturan, under the bottom bar. */}
+      <Stack.Screen name="(tabs)" />
       {/* The Advanced Edit is full screen, outside the shell (main.tsx). */}
       <Stack.Screen name="jobs/[jobId]/candidates/[candidateId]/advanced" options={{ animation: "fade" }} />
     </Stack>

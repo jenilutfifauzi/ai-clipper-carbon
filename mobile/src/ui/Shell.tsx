@@ -1,16 +1,16 @@
 import { UserButton } from "@clerk/expo/native-components";
 import { LinearGradient } from "expo-linear-gradient";
-import { Link, usePathname } from "expo-router";
-import { Clapperboard, Moon, Scissors, Settings2, Sun } from "lucide-react-native";
+import { Link } from "expo-router";
+import { Moon, Scissors, Sun } from "lucide-react-native";
 import { createContext, useCallback, useContext, useRef, type ComponentRef, type ReactNode, type RefObject } from "react";
-import { KeyboardAvoidingView, Pressable, RefreshControl, ScrollView, View, useWindowDimensions } from "react-native";
+import { KeyboardAvoidingView, Pressable, RefreshControl, ScrollView, View } from "react-native";
 import { useReducedMotion } from "./components";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { clerkPublishableKey } from "@/lib/config";
 
 import { Blobs, Button, T } from "./components";
-import { useTheme, useTokens, hitSlopFor } from "./theme";
+import { useTheme, useTokens } from "./theme";
 
 const NativeUserButton = UserButton as unknown as React.ComponentType;
 
@@ -42,48 +42,10 @@ export function ThemeToggle() {
   );
 }
 
-function NavLink({ href, label, icon: Icon, compact }: { href: "/projects" | "/settings"; label: string; icon: typeof Clapperboard; compact: boolean }) {
-  const t = useTokens();
-  const pathname = usePathname();
-  const current = pathname.startsWith(href);
-  // From Home it opens over it, so that back comes Home; from any other page it takes that page's
-  // place (or is gone back to, where it is under it), so that the destinations never pile up.
-  const fromHome = pathname === "/";
-  return (
-    <Link href={href} push={fromHome} dismissTo={!fromHome} asChild>
-      <Pressable hitSlop={hitSlopFor(40)}
-        accessibilityRole="link"
-        accessibilityLabel={label}
-        accessibilityState={{ selected: current }}
-        style={({ pressed }) => ({
-          minHeight: 40,
-          minWidth: 40,
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 8,
-          paddingHorizontal: compact ? 8 : 12,
-          borderRadius: 14,
-          backgroundColor: pressed || current ? t.fill : "transparent",
-        })}
-      >
-        <Icon size={17} color={current ? t.text : t.muted} />
-        {compact ? null : (
-          <T size="sm" weight="500" tone={current ? "text" : "muted"}>
-            {label}
-          </T>
-        )}
-      </Pressable>
-    </Link>
-  );
-}
-
-// The header every page has (App.tsx): the logo, Projects, Pengaturan, the theme toggle and the
-// account (only signed in to a server: the local backend has none). On a narrow phone the two links
-// show their icons only.
+// The header every page has (App.tsx): the logo, the theme toggle and the account (only signed in
+// to a server: the local backend has none). Projects and Pengaturan, in the web's header, are in the
+// bottom bar here.
 export function Header() {
-  const { width } = useWindowDimensions();
-  const compact = width < 430;
   return (
     <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 16, paddingHorizontal: 16, paddingTop: 20 }}>
       {/* Back to Home where it is under this page, never a second Home over it. */}
@@ -93,8 +55,6 @@ export function Header() {
         </Pressable>
       </Link>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-        <NavLink href="/projects" label="Projects" icon={Clapperboard} compact={compact} />
-        <NavLink href="/settings" label="Pengaturan" icon={Settings2} compact={compact} />
         <ThemeToggle />
         {clerkPublishableKey ? (
           <View style={{ width: 32, height: 32 }}>
