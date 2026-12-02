@@ -5,6 +5,8 @@ import * as Sharing from "expo-sharing";
 
 import { mediaSource } from "@/shared/api";
 
+import Gallery from "../../modules/gallery";
+
 // What the web's downloads do, on a phone: a file the server serves is fetched with the owner's
 // token into the app's cache (one the local backend keeps is copied there), then a video is saved to the gallery and any other file is handed to
 // Android's share sheet (where "Save to Files" and the apps are).
@@ -24,6 +26,11 @@ async function fetchToCache(url: string, name: string): Promise<File> {
 export async function download(url: string, name: string): Promise<string> {
   const file = await fetchToCache(url, name);
   if (/\.(mp4|mov|m4v)$/i.test(name)) {
+    // Android 10 and later: the app's own module, which needs no permission and says why it failed.
+    if (Gallery.supported) {
+      await Gallery.saveVideoAsync(file.uri, name);
+      return `Saved ${name} to the gallery`;
+    }
     const permission = await MediaLibrary.requestPermissionsAsync(true, ["video"]);
     if (permission.granted) {
       await MediaLibrary.saveToLibraryAsync(file.uri);
