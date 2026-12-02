@@ -17,7 +17,9 @@ import com.arthenica.ffmpegkit.StatisticsCallback
 import expo.modules.kotlin.Promise
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
+import java.io.InputStream
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** What ffmpeg answers when it is cancelled (FFmpegKit's ReturnCode.CANCEL). */
@@ -35,31 +37,53 @@ private const val LOG_WAIT_MS = 5_000
  */
 private const val SESSION_HISTORY = 64
 
-/** An ffmpeg run asked for by JS, known by the id JS gave it. */
-private class Run(val promise: Promise) {
+/**
+ * An ffmpeg run asked for by JS, known by the id JS gave it: an FFmpegKit session, or, on a 32-bit
+ * phone (`subprocess`), a process of the bundled ffmpeg.
+ */
+private class Run(val promise: Promise, val subprocess: Boolean) {
   val settled = AtomicBoolean(false)
   @Volatile var session: FFmpegSession? = null
+  @Volatile var process: Process? = null
   @Volatile var cancelRequested = false
 }
 
 /**
  * The phone's ffmpeg and ffprobe (src/local/native/ffmpeg.ts): the argument lists the backend runs
- * as subprocesses, run in-process by FFmpegKit. A run's statistics come as `onStatistics` events
- * with the run's id; `cancel` stops it, and it then resolves with code 255.
+ * as subprocesses, run in-process by FFmpegKit, or, on a 32-bit phone, which FFmpegKit isn't built
+ * for, as subprocesses of the bundled ffmpeg (BundledFfmpeg). A run's statistics come as
+ * `onStatistics` events with the run's id; `cancel` stops it, and it then resolves with code 255.
  */
 class FfmpegRunnerModule : Module() {
   private val runs = ConcurrentHashMap<String, Run>()
 
-  // FFmpegKit loads its native libraries when FFmpegKitConfig is first touched: null when they
-  // loaded, else why not (an ABI the library isn't built for, such as armeabi-v7a).
+  /** The threads that wait for the bundled ffmpeg's processes. */
+  private val workers = Executors.newCachedThreadPool()
+
+  /** A 32-bit phone's ffmpeg; null on the others, which run FFmpegKit. */
+  private val bundled: BundledFfmpeg? by lazy { appContext.reactContext?.let { BundledFfmpeg.find(it) } }
+  @Volatile private var bundledVersion = ""
+
+  // Null when ffmpeg can be run, else why not. The bundled ffmpeg is unpacked and started once.
+  // FFmpegKit loads its native libraries when FFmpegKitConfig is first touched, and doesn't on an
+  // ABI it isn't built for.
   private val unavailable: String? by lazy {
-    try {
+    val own = bundled
+    if (own != null) {
+      try {
+        bundledVersion = own.version()
+        null
+      } catch (error: Throwable) {
+        "ffmpeg couldn't be started on this phone (${Build.SUPPORTED_ABIS.joinToString()}): " +
+          (error.message ?: error.javaClass.simpleName)
+      }
+    } else try {
       FFmpegKitConfig.setSessionHistorySize(SESSION_HISTORY)
       FFmpegKitConfig.getFFmpegVersion()
       null
     } catch (error: Throwable) {
-      // A phone whose Android is 32-bit (some Samsung A-series, on a 64-bit chip): said plainly,
-      // without FFmpegKit's list of the phone's properties.
+      // A phone whose Android is 32-bit (some Samsung A-series, on a 64-bit chip) and whose APK came
+      // without the bundled ffmpeg: said plainly, without FFmpegKit's list of the phone's properties.
       if (Build.SUPPORTED_64_BIT_ABIS.isEmpty()) {
         "ffmpeg can't run on this phone: its Android is 32-bit (${Build.SUPPORTED_ABIS.joinToString()}), and the app's " +
           "ffmpeg is built for 64-bit phones only. Videos can't be downloaded from YouTube, edited or rendered here"
@@ -79,9 +103,12 @@ class FfmpegRunnerModule : Module() {
       if (why != null) {
         promise.reject("E_FFMPEG_UNAVAILABLE", why, null)
       } else {
-        val run = Run(promise)
+        val own = bundled
+        val run = Run(promise, own != null)
         if (runs.putIfAbsent(runId, run) != null) {
           promise.reject("E_FFMPEG_RUN_ID", "An ffmpeg run with the id $runId is already running.", null)
+        } else if (own != null) {
+          workers.execute { runProcess(own, runId, run, arguments) }
         } else {
           start(runId, run, arguments)
         }
@@ -97,7 +124,8 @@ class FfmpegRunnerModule : Module() {
       if (why != null) {
         promise.reject("E_FFMPEG_UNAVAILABLE", why, null)
       } else {
-        probe(arguments, promise)
+        val own = bundled
+        if (own != null) workers.execute { probeProcess(own, arguments, promise) } else probe(arguments, promise)
       }
     }
 
@@ -111,7 +139,12 @@ class FfmpegRunnerModule : Module() {
         promise.reject("E_FFMPEG_CONTEXT", "The Android app context is unavailable.", null)
       } else {
         try {
-          FFmpegKitConfig.setFontDirectoryList(context, directories.map(::stripScheme), null)
+          val own = bundled
+          if (own != null) {
+            own.setFontDirectories(directories.map(::stripScheme))
+          } else {
+            FFmpegKitConfig.setFontDirectoryList(context, directories.map(::stripScheme), null)
+          }
           promise.resolve(null)
         } catch (error: Throwable) {
           promise.reject("E_FFMPEG_FONTS", error.localizedMessage ?: error.javaClass.simpleName, error)
@@ -119,11 +152,22 @@ class FfmpegRunnerModule : Module() {
       }
     }
 
-    // FFmpegKit's version and the ABI it loaded, or why it isn't there.
+    // ffmpeg's version and the ABI it runs as, or why it isn't there.
     AsyncFunction("infoAsync") { promise: Promise ->
       val why = unavailable
       if (why != null) {
         promise.resolve(mapOf("available" to false, "reason" to why, "abis" to Build.SUPPORTED_ABIS.toList()))
+      } else if (bundled != null) {
+        promise.resolve(
+          mapOf(
+            "available" to true,
+            "ffmpegVersion" to bundledVersion,
+            "kitVersion" to "youtubedl-android (subprocess)",
+            "buildDate" to "",
+            "abi" to (Build.SUPPORTED_ABIS.firstOrNull() ?: ""),
+            "abis" to Build.SUPPORTED_ABIS.toList(),
+          ),
+        )
       } else {
         promise.resolve(
           mapOf(
@@ -140,6 +184,86 @@ class FfmpegRunnerModule : Module() {
 
     OnDestroy {
       for (runId in runs.keys.toList()) cancelRun(runId)
+      workers.shutdown()
+    }
+  }
+
+  /** A run of the bundled ffmpeg, from its start to its end, on a thread of `workers`. */
+  private fun runProcess(own: BundledFfmpeg, runId: String, run: Run, arguments: List<String>) {
+    try {
+      if (run.cancelRequested) {
+        settle(runId, run, CANCELLED, "Cancelled before it started")
+        return
+      }
+      val process = own.startFfmpeg(arguments)
+      run.process = process
+      // A cancel that came while the process was being started.
+      if (run.cancelRequested) BundledFfmpeg.stop(process)
+      var log = ""
+      val reader = Thread { log = logTail(process.errorStream) }
+      reader.start()
+      readProgress(runId, process.inputStream)
+      val code = process.waitFor()
+      reader.join()
+      settle(runId, run, if (run.cancelRequested && code != 0) CANCELLED else code, tail(log))
+    } catch (error: Throwable) {
+      runs.remove(runId, run)
+      if (run.settled.compareAndSet(false, true)) {
+        run.promise.reject("E_FFMPEG_FAILED", error.localizedMessage ?: error.javaClass.simpleName, error)
+      }
+    }
+  }
+
+  /**
+   * What `-progress pipe:1` prints, until ffmpeg closes it: blocks of `key=value` lines, each ended
+   * by a `progress=` line, sent on as the statistics FFmpegKit gives.
+   */
+  private fun readProgress(runId: String, stream: InputStream) {
+    var seconds = 0.0
+    var speed = 0.0
+    try {
+      stream.bufferedReader().use { reader ->
+        while (true) {
+          val line = reader.readLine() ?: break
+          val at = line.indexOf('=')
+          if (at < 0) continue
+          val value = line.substring(at + 1).trim()
+          when (line.substring(0, at).trim()) {
+            "out_time_us" -> value.toDoubleOrNull()?.let { seconds = it / 1_000_000.0 }
+            "speed" -> speed = value.removeSuffix("x").trim().toDoubleOrNull() ?: 0.0
+            "progress" -> sendEvent("onStatistics", mapOf("runId" to runId, "seconds" to seconds, "speed" to speed))
+          }
+        }
+      }
+    } catch (_: Throwable) {
+      // The process ended or was killed: its exit code tells.
+    }
+  }
+
+  /** The end of what a process prints on `stream`, read until it closes it. */
+  private fun logTail(stream: InputStream): String {
+    val text = StringBuilder()
+    try {
+      stream.bufferedReader().use { reader ->
+        val buffer = CharArray(8192)
+        while (true) {
+          val count = reader.read(buffer)
+          if (count < 0) break
+          text.append(buffer, 0, count)
+          if (text.length > LOG_TAIL_CHARS * 4) text.delete(0, text.length - LOG_TAIL_CHARS * 2)
+        }
+      }
+    } catch (_: Throwable) {
+    }
+    return text.toString()
+  }
+
+  private fun probeProcess(own: BundledFfmpeg, arguments: List<String>, promise: Promise) {
+    try {
+      val ended = own.probe(arguments)
+      promise.resolve(mapOf("code" to ended.code, "output" to ended.output, "log" to ended.log))
+    } catch (error: Throwable) {
+      promise.reject("E_FFPROBE_FAILED", error.localizedMessage ?: error.javaClass.simpleName, error)
     }
   }
 
@@ -172,6 +296,10 @@ class FfmpegRunnerModule : Module() {
   private fun cancelRun(runId: String) {
     val run = runs[runId] ?: return
     run.cancelRequested = true
+    if (run.subprocess) {
+      run.process?.let { BundledFfmpeg.stop(it) } // `runProcess` sees the request once it is started
+      return
+    }
     val session = run.session ?: return // `start` sees the request once the session is made
     // A session still waiting for a thread never runs once its task is cancelled, and never calls
     // back: it is settled here.

@@ -16,10 +16,13 @@ dependencies {
   // for arm64-v8a, armeabi-v7a, x86 and x86_64. The executables are run from nativeLibraryDir, so
   // the app extracts its native libraries (plugins/withExtractedNativeLibs.js).
   //
-  // Its `ffmpeg` module (a Termux ffmpeg, 35.6 MB per ABI) isn't used: its files don't collide with
-  // FFmpegKit's (libffmpeg.so, libffprobe.so, libffmpeg.zip.so against libavcodec.so, …), but yt-dlp
-  // only needs ffmpeg to merge the video and audio formats, which the app does with FFmpegKit after
-  // the download (src/local/stores/youtube.ts), with the arguments yt-dlp's merger uses.
+  // Its `ffmpeg` module (a Termux ffmpeg, 30 to 39 MB per ABI) is in the APK for armeabi-v7a only, as
+  // the 32-bit phones' ffmpeg (modules/ffmpeg-runner): its files don't collide with FFmpegKit's
+  // (libffmpeg.so, libffprobe.so, libffmpeg.zip.so against libavcodec.so, …). On the other ABIs yt-dlp
+  // has no ffmpeg, which it only needs to merge the video and audio formats: the app does that with
+  // FFmpegKit after the download (src/local/stores/youtube.ts), with the arguments yt-dlp's merger
+  // uses. On armeabi-v7a yt-dlp finds libffmpeg.so where youtubedl-android points it and may merge
+  // the formats itself; the app keeps the source.mp4 it then finds.
   implementation 'io.github.junkfood02.youtubedl-android:library:0.18.1'
 }
 

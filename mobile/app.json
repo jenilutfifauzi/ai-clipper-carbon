@@ -64,6 +64,7 @@
       "expo-asset",
       "./plugins/withoutGoogleTelemetry",
       "./plugins/withExtractedNativeLibs",
+      "./plugins/withFfmpegFor32Bit",
       "./plugins/withR8DontWarn",
       "./plugins/withoutMinify",
       "./plugins/withGradleHeap"

@@ -12,6 +12,15 @@ dependencies {
   // com.arthenica.ffmpegkit API. From Maven Central, with its one dependency
   // (com.arthenica:smart-exception-java). Native libraries for arm64-v8a and x86_64 only.
   implementation 'dev.ffmpegkit-maintained:ffmpeg-kit-full-gpl:8.1.9'
+
+  // The ffmpeg of a 32-bit phone (BundledFfmpeg.kt): youtubedl-android's, Termux's FFmpeg 7.1.1 with
+  // libass, freetype, fontconfig, fribidi, harfbuzz, x264, x265 and zimg (GPL-3.0), built for
+  // armeabi-v7a as well. libffmpeg.so and libffprobe.so are executables, run from nativeLibraryDir;
+  // libffmpeg.zip.so holds their shared libraries, unpacked by FFmpeg.init. They also link libraries
+  // of the Python that `library` (the same version as modules/yt-dlp's) unpacks. About 30 MB, kept
+  // in the APK for armeabi-v7a only (plugins/withFfmpegFor32Bit.js).
+  implementation 'io.github.junkfood02.youtubedl-android:library:0.18.1'
+  implementation 'io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1'
 }
 
 android {

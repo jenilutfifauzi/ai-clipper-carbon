@@ -14,6 +14,10 @@
 // progress hook and a `before_dl` post-processor read on the server comes here as lines yt-dlp
 // prints: the chosen formats (`--print before_dl:…`) and each progress report
 // (`--progress-template`), read by `DownloadProgress` as the backend's reads its hook.
+//
+// A 32-bit phone is the exception: its APK carries youtubedl-android's ffmpeg (FFmpegKit isn't built
+// for it; modules/ffmpeg-runner), which yt-dlp then finds and merges with itself, deleting the
+// formats' files. The app keeps the source.mp4 it finds (jobsPipeline.ts's finishVideo).
 
 import type { Segment, Transcript, Word } from "@/shared/api";
 
@@ -261,7 +265,7 @@ export function downloadError(stderr: string, code: number): string {
 // Not when the phone's ffmpeg can't run (ffmpeg-runner's and native/ffmpeg.ts's errors): a newer yt-dlp doesn't help that.
 export const withHint = (error: string): string => {
   const said = error.replace(/[. ]+$/, "");
-  return /^ffmpeg (can't run|couldn't be loaded|isn't available) /.test(said) ? `${said}.` : `${said}. ${DOWNLOAD_HINT}`;
+  return /^ffmpeg (can't run|couldn't be loaded|couldn't be started|isn't available) /.test(said) ? `${said}.` : `${said}. ${DOWNLOAD_HINT}`;
 };
 
 // ---- transcript.py's parse_json3 ----

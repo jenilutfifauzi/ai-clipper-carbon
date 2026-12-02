@@ -125,6 +125,7 @@ test("a failed download says yt-dlp's error, then the hint", () => {
   assert.equal(withHint("ERROR: Video unavailable. . "), `ERROR: Video unavailable. ${DOWNLOAD_HINT}`);
   // ffmpeg that can't run on the phone isn't something a newer yt-dlp fixes.
   assert.equal(withHint("ffmpeg can't run on this phone: its Android is 32-bit (armeabi-v7a)"), "ffmpeg can't run on this phone: its Android is 32-bit (armeabi-v7a).");
+  assert.equal(withHint("ffmpeg couldn't be started on this phone (armeabi-v7a): no such file"), "ffmpeg couldn't be started on this phone (armeabi-v7a): no such file.");
   assert.equal(withHint("ffmpeg couldn't be loaded on this phone (arm64-v8a): boom."), "ffmpeg couldn't be loaded on this phone (arm64-v8a): boom.");
   assert.equal(DOWNLOAD_HINT.replace("update yt-dlp in Pengaturan", "run `make update-ytdlp`"), fixture.download_hint);
 });
