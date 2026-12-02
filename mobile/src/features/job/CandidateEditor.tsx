@@ -551,8 +551,8 @@ function Tabs({ value, onChange }: { value: Tab; onChange: (tab: Tab) => void })
   const reduced = useReducedMotion();
   const [frames, setFrames] = useState<Record<string, { x: number; width: number }>>({});
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
-  const left = useRef(new Animated.Value(4)).current;
-  const width = useRef(new Animated.Value(0)).current;
+  const left = useState(() => new Animated.Value(4))[0];
+  const width = useState(() => new Animated.Value(0))[0];
   const frame = frames[value];
   useEffect(() => {
     if (!frame) return;

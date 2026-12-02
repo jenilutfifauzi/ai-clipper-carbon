@@ -178,7 +178,7 @@ function Fold({
   const [height, setHeight] = useState(0);
   const folds = height > FOLDED;
   const folded = folds && !expanded;
-  const shown = useRef(new Animated.Value(FOLDED)).current;
+  const shown = useState(() => new Animated.Value(FOLDED))[0];
   const first = useRef(true);
 
   useEffect(() => {

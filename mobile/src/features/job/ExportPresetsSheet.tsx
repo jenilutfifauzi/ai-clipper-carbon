@@ -1,11 +1,11 @@
 import { ChevronRight, X } from "lucide-react-native";
 import { useEffect, useState, type ReactNode } from "react";
-import { Modal, Pressable, ScrollView, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 
 import { api, type Codec, type ExportPresetList, type ExportSettings } from "@/shared/api";
 import { CODECS, QUALITIES } from "@/shared/pages/job/exportPresets";
-import { Button, ConfirmDialog, ErrorNote, Field, glass, Label, Segmented, Select, T } from "@/ui/components";
-import { RADIUS, useTokens, hitSlopFor } from "@/ui/theme";
+import { Button, ConfirmDialog, ErrorNote, Field, Label, Popup, Segmented, Select, T } from "@/ui/components";
+import { useTokens, hitSlopFor } from "@/ui/theme";
 
 const CODEC_NOTES: Record<Codec, string> = { h264: "plays everywhere", hevc: "half the size", av1: "smallest, slower" };
 const RESOLUTIONS = [720, 1080, 1440, 2160] as const;
@@ -110,17 +110,14 @@ export function ExportPresetsSheet({
   const locked = selected.builtin || busy;
 
   return (
-    <Modal
-      visible={open}
-      transparent
-      animationType="fade"
-      statusBarTranslucent
-      onRequestClose={() => {
+    <Popup
+      open={open}
+      kind="dialog"
+      onClose={() => {
         if (!busy) onClose();
       }}
+      style={{ maxWidth: 832, maxHeight: "90%" }}
     >
-      <View style={{ flex: 1, backgroundColor: t.scrim, alignItems: "center", justifyContent: "center", padding: 16 }}>
-        <View accessibilityViewIsModal style={[glass(t), { backgroundColor: t.dialog, width: "100%", maxWidth: 832, maxHeight: "90%", borderRadius: RADIUS.panel }]}>
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, paddingHorizontal: 24, paddingTop: 20, paddingBottom: 12 }}>
             <T size="lg" weight="600" role="header">
               Export Presets
@@ -296,8 +293,6 @@ export function ExportPresetsSheet({
               ) : null}
             </View>
           </ScrollView>
-        </View>
-      </View>
       <ConfirmDialog
         open={deleting}
         title={`Delete the Export Preset “${selected.name}”?`}
@@ -310,7 +305,7 @@ export function ExportPresetsSheet({
       >
         {`${selected.id === list.default ? "“Shorts / TikTok / Reels” becomes the default. " : ""}Its Clips stay as they are, and render again with the default.`}
       </ConfirmDialog>
-    </Modal>
+    </Popup>
   );
 }
 

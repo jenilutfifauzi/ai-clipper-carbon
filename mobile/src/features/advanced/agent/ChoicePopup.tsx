@@ -31,7 +31,7 @@ export function ChoicePopup({
   const count = ui.options.length;
 
   // Rising into place (choice-in: 6 px and a fade, 200 ms on the drawer's curve).
-  const rise = useRef(new Animated.Value(reduced ? 1 : 0)).current;
+  const rise = useState(() => new Animated.Value(reduced ? 1 : 0))[0];
   useEffect(() => {
     Animated.timing(rise, { toValue: 1, duration: 200, easing: Easing.bezier(0.32, 0.72, 0, 1), useNativeDriver: true }).start();
   }, [rise]);

@@ -3,7 +3,7 @@
 // each is drawn as React Native Text and Views, with the web's compact chat styles.
 import { marked, type Token, type Tokens } from "marked";
 import { Square, SquareCheck } from "lucide-react-native";
-import { useEffect, useMemo, useRef, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Animated, Easing, Linking, ScrollView, Text, View, type TextStyle } from "react-native";
 
 import { TYPE, useReducedMotion } from "@/ui/components";
@@ -208,7 +208,7 @@ function inlineToken(token: Tokens.Generic, context: Context, key: number): Reac
 
 // A block arriving while the text streams fades in (200 ms ease-out); one drawn already stays.
 function FadeIn({ animate, children }: { animate: boolean; children: ReactNode }) {
-  const opacity = useRef(new Animated.Value(animate ? 0 : 1)).current;
+  const opacity = useState(() => new Animated.Value(animate ? 0 : 1))[0];
   useEffect(() => {
     if (!animate) return;
     Animated.timing(opacity, { toValue: 1, duration: 200, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();

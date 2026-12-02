@@ -728,7 +728,7 @@ export function Hint({ children, more, label = "More about this" }: { children: 
 // A chevron that turns a quarter while `open` (group-open:rotate-90, 150 ms ease-out).
 export function TurningChevron({ open, size, color }: { open: boolean; size: number; color: string }) {
   const reduced = useReducedMotion();
-  const turn = useRef(new Animated.Value(open ? 1 : 0)).current;
+  const turn = useState(() => new Animated.Value(open ? 1 : 0))[0];
   useEffect(() => {
     if (reduced) turn.setValue(open ? 1 : 0);
     else Animated.timing(turn, { toValue: open ? 1 : 0, duration: 150, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();

@@ -2,14 +2,14 @@
 import * as Clipboard from "expo-clipboard";
 import { Check, ChevronDown, Ellipsis, LocateFixed, Plus } from "lucide-react-native";
 import { useEffect, useState } from "react";
-import { Modal, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
 
 import { formatRelative } from "@/shared/format";
 import type { AgentTurnView } from "@/shared/pages/job/advanced/agent/agentStream";
 import { rememberedFollow } from "@/shared/pages/job/advanced/agent/follow";
 import { matchingThreads, type AgentThreads } from "@/shared/pages/job/advanced/agent/threads";
-import { Button, ConfirmDialog, Field, glass, Sheet, T } from "@/ui/components";
-import { RADIUS, TAP, useTokens, hitSlopFor } from "@/ui/theme";
+import { Button, ConfirmDialog, Field, Popup, Sheet, T } from "@/ui/components";
+import { TAP, useTokens, hitSlopFor } from "@/ui/theme";
 import { useStored } from "@/ui/stored";
 import { ActionSheet } from "./menu";
 
@@ -107,15 +107,12 @@ export function ChatHeader({ turns, threads }: { turns: AgentTurnView[]; threads
 
 /** "Rename the chat": the web's prompt(), as a dialog with the title to edit. */
 function RenameDialog({ open, title, onClose, onRename }: { open: boolean; title: string; onClose: () => void; onRename: (title: string) => void }) {
-  const t = useTokens();
   const [value, setValue] = useState(title);
   useEffect(() => {
     if (open) setValue(title);
   }, [open, title]);
   return (
-    <Modal visible={open} transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
-      <View style={{ flex: 1, backgroundColor: t.scrim, alignItems: "center", justifyContent: "center", padding: 16 }}>
-        <View style={[glass(t), { backgroundColor: t.dialog, borderRadius: RADIUS.panel, padding: 24, gap: 16, width: "100%", maxWidth: 448 }]}>
+    <Popup open={open} kind="dialog" onClose={onClose} style={{ padding: 24, gap: 16, maxWidth: 448 }}>
           <T size="lg" weight="600" role="header">
             Rename the chat
           </T>
@@ -126,9 +123,7 @@ function RenameDialog({ open, title, onClose, onRename }: { open: boolean; title
               OK
             </Button>
           </View>
-        </View>
-      </View>
-    </Modal>
+    </Popup>
   );
 }
 

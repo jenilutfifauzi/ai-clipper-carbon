@@ -1,5 +1,5 @@
 // Ported from frontend/src/pages/job/advanced/agent/AgentCursor.tsx (keep in step with the web).
-import { useContext, useEffect, useRef } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { Animated, Easing, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
@@ -39,7 +39,7 @@ export function AgentCursor({ pps, left = 0, rowTop }: { pps: number; left?: num
   if (target) top.current = rowTop?.(target) ?? top.current;
 
   // It glides to its place (180 ms ease-out), or jumps with reduced motion.
-  const position = useRef(new Animated.ValueXY({ x, y: top.current })).current;
+  const position = useState(() => new Animated.ValueXY({ x, y: top.current }))[0];
   useEffect(() => {
     const to = { x, y: top.current };
     if (reduced) position.setValue(to);
@@ -47,8 +47,8 @@ export function AgentCursor({ pps, left = 0, rowTop }: { pps: number; left?: num
   }, [x, target, status, reduced, position]);
 
   // agent-float (2.4 s, 1 px across and 3 px up and back) and agent-tap (1.2 s, a tilt of 8°).
-  const float = useRef(new Animated.Value(0)).current;
-  const tap = useRef(new Animated.Value(0)).current;
+  const float = useState(() => new Animated.Value(0))[0];
+  const tap = useState(() => new Animated.Value(0))[0];
   const idle = !store || status === "idle";
   useEffect(() => {
     if (idle || reduced) return;

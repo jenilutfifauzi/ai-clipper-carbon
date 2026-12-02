@@ -1,15 +1,15 @@
 // Ported from frontend/src/pages/job/advanced/SaveTemplateDialog.tsx (keep in step with the web).
 import { X } from "lucide-react-native";
 import { useEffect, useRef, useState } from "react";
-import { KeyboardAvoidingView, Modal, ScrollView, View } from "react-native";
+import { ScrollView, View } from "react-native";
 
 import { api, type AnchorKind, type CandidateChange, type CapturedTemplate, type SavedTemplate, type TemplateInfo } from "@/shared/api";
 import { formatPrecise } from "@/shared/format";
 import { anchorOverrides, layerRows, rowKey, saveAsTemplate, type LayerRow } from "@/shared/pages/job/advanced/templating";
 import { changeTemplates, useTemplates } from "@/shared/templates";
-import { Button, ErrorNote, Field, glass, T } from "@/ui/components";
+import { Button, ErrorNote, Field, Popup, T } from "@/ui/components";
 import { Hint, SegmentedField, SelectField } from "@/ui/fields";
-import { RADIUS, useTokens } from "@/ui/theme";
+import { useTokens } from "@/ui/theme";
 
 // "Save over": none, a new Template.
 const NEW = "";
@@ -89,15 +89,16 @@ export function SaveTemplateDialog({
   }
 
   return (
-    <Modal visible={open} transparent animationType="fade" statusBarTranslucent onRequestClose={() => {
+    <Popup
+      open={open}
+      kind="dialog"
+      avoidKeyboard
+      label="Save as Template"
+      onClose={() => {
         if (!busy) onClose();
-      }}>
-      <KeyboardAvoidingView behavior="height" style={{ flex: 1, backgroundColor: t.scrim, alignItems: "center", justifyContent: "center", padding: 16 }}>
-        <View
-          accessibilityViewIsModal
-          accessibilityLabel="Save as Template"
-          style={[glass(t), { backgroundColor: t.dialog, borderRadius: RADIUS.panel, width: "100%", maxWidth: 576, maxHeight: "90%", overflow: "hidden" }]}
-        >
+      }}
+      style={{ maxWidth: 576, maxHeight: "90%", overflow: "hidden" }}
+    >
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, paddingHorizontal: 24, paddingTop: 20, paddingBottom: 12 }}>
             <T size="lg" weight="600" role="header">
               Save as Template
@@ -127,9 +128,7 @@ export function SaveTemplateDialog({
               onSave={() => void save()}
             />
           ) : null}
-        </View>
-      </KeyboardAvoidingView>
-    </Modal>
+    </Popup>
   );
 }
 

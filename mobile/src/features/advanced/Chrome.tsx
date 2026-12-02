@@ -446,7 +446,7 @@ export function Sheet({ title, onClose, fill = false, children }: { title: strin
   const reduced = useReducedMotion();
   const { height: screen } = useWindowDimensions();
   const keyboard = useKeyboardHeight();
-  const rise = useRef(new Animated.Value(reduced ? 1 : 0)).current;
+  const rise = useState(() => new Animated.Value(reduced ? 1 : 0))[0];
   useEffect(() => {
     Animated.timing(rise, { toValue: 1, duration: reduced ? 0 : SHEET_IN_MS, easing: EASE_OUT, useNativeDriver: true }).start();
   }, [rise, reduced]);

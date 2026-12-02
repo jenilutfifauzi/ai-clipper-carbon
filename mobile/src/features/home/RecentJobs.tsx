@@ -1,6 +1,6 @@
 import { router, useFocusEffect } from "expo-router";
 import { ChevronRight, Download, Film, Trash2 } from "lucide-react-native";
-import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 
 import { api, type Job } from "@/shared/api";
@@ -15,6 +15,22 @@ import { RADIUS, useTokens } from "@/ui/theme";
 const REFRESH_MS = 4000;
 // How many Jobs are fetched at a time: the next page as the end of the list comes into reach.
 const PAGE = 20;
+// How many rows a list shows at once as it opens, and how many more each moment after: a page of
+// rows mounted in one go held up the screen's way in.
+const FIRST_ROWS = 6;
+const MORE_ROWS = 7;
+const MORE_ROWS_MS = 60;
+
+// `list` with the Jobs that haven't changed since `old` as the objects they were, so that their rows
+// aren't drawn again at each refresh.
+function settled(old: Job[] | null, list: Job[]): Job[] {
+  if (!old) return list;
+  const before = new Map(old.map((job) => [job.id, job]));
+  return list.map((job) => {
+    const was = before.get(job.id);
+    return was && JSON.stringify(was) === JSON.stringify(job) ? was : job;
+  });
+}
 
 // What the page holding the list can ask of it: fetch it again (pull to refresh), and the next page
 // as the end of the page comes into reach.
@@ -52,13 +68,15 @@ export const RecentJobs = forwardRef<RecentJobsHandle, { project?: boolean }>(fu
           // A full answer may leave out older Jobs listed meanwhile (by a next page): keep those.
           setJobs((old) => {
             const last = list.at(-1);
-            if (!old || !last || list.length < limit) return list;
-            return [...list, ...old.filter((job) => job.created_at < last.created_at)];
+            const fresh = settled(old, list);
+            if (!old || !last || list.length < limit) return fresh;
+            return [...fresh, ...old.filter((job) => job.created_at < last.created_at)];
           });
           if (list.length < limit) setHasMore(false);
           setLoadError(null);
+          // Under another page the list rests: coming back fetches it again.
           if (list.some((job) => ACTIVE.has(job.status))) {
-            timer = setTimeout(() => setVersion((n) => n + 1), REFRESH_MS);
+            timer = setTimeout(() => focused.current && setVersion((n) => n + 1), REFRESH_MS);
           }
         },
         (reason: Error) => !cancelled && setLoadError(reason.message),
@@ -75,12 +93,31 @@ export const RecentJobs = forwardRef<RecentJobsHandle, { project?: boolean }>(fu
 
   // Back on the page (from a Job), its list is fetched again: a status may have changed.
   const first = useRef(true);
+  const focused = useRef(true);
   useFocusEffect(
     useCallback(() => {
+      focused.current = true;
       if (first.current) first.current = false;
       else setVersion((n) => n + 1);
+      return () => {
+        focused.current = false;
+      };
     }, []),
   );
+
+  // The rows come a few at a time.
+  const [mounted, setMounted] = useState(FIRST_ROWS);
+  const count = jobs?.length ?? 0;
+  useEffect(() => {
+    if (mounted >= count) return;
+    const timer = setTimeout(() => setMounted((n) => n + MORE_ROWS), MORE_ROWS_MS);
+    return () => clearTimeout(timer);
+  }, [mounted, count]);
+
+  const askDelete = useCallback((job: Job) => {
+    setDeleteError(null);
+    setDeleting(job);
+  }, []);
 
   async function loadMore() {
     const last = jobs?.at(-1);
@@ -142,62 +179,17 @@ export const RecentJobs = forwardRef<RecentJobsHandle, { project?: boolean }>(fu
       ) : null}
       {jobs && jobs.length > 0 ? (
         <View style={{ marginTop: 12, marginHorizontal: -8 }}>
-          {jobs.map((job, index) => (
-            <View
+          {jobs.slice(0, mounted).map((job, index) => (
+            <JobRow
               key={job.id}
-              style={{ flexDirection: "row", alignItems: "center", gap: 4, borderTopWidth: index === 0 ? 0 : 1, borderTopColor: t.border }}
-            >
-              <Pressable
-                accessibilityRole="link"
-                accessibilityLabel={`${jobTitle(job)}, ${formatRelative(job.created_at)}`}
-                onPress={() => router.push(project ? `/projects/${job.id}` : `/jobs/${job.id}`)}
-                style={({ pressed }) => ({
-                  flex: 1,
-                  minWidth: 0,
-                  minHeight: 80,
-                  flexDirection: "row",
-                  alignItems: "center",
-                  gap: 12,
-                  paddingHorizontal: 8,
-                  paddingVertical: 8,
-                  borderRadius: RADIUS.control,
-                  backgroundColor: pressed ? t.fill : "transparent",
-                })}
-              >
-                <Thumbnail job={job} />
-                {/* On a phone the status goes under the title, which keeps the width. */}
-                <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
-                  <View>
-                    <T weight="500" numberOfLines={1}>
-                      {jobTitle(job)}
-                    </T>
-                    <T size="sm" tone="muted" numberOfLines={1}>
-                      {formatRelative(job.created_at)}
-                      {elsewhere(job, machine) ? ` · On ${elsewhere(job, machine)}` : ""}
-                      {job.options.brief ? ` · ${job.options.brief}` : ""}
-                    </T>
-                  </View>
-                  <StatusBadge status={job.status} uploaded={job.upload !== null} />
-                </View>
-                <ChevronRight size={18} color={t.muted} />
-              </Pressable>
-              {project ? (
-                <Button variant="ghost" size="icon" accessibilityLabel={`Exports of ${jobTitle(job)}`} onPress={() => router.push(`/projects/${job.id}/clips`)}>
-                  <Download size={18} color={t.muted} />
-                </Button>
-              ) : null}
-              <Button
-                variant="ghost"
-                size="icon"
-                accessibilityLabel={`Delete ${noun} ${jobTitle(job)}`}
-                onPress={() => {
-                  setDeleteError(null);
-                  setDeleting(job);
-                }}
-              >
-                <Trash2 size={18} color={t.muted} />
-              </Button>
-            </View>
+              job={job}
+              first={index === 0}
+              project={project}
+              noun={noun}
+              when={formatRelative(job.created_at)}
+              where={elsewhere(job, machine)}
+              onDelete={askDelete}
+            />
           ))}
         </View>
       ) : null}
@@ -242,6 +234,75 @@ export const RecentJobs = forwardRef<RecentJobsHandle, { project?: boolean }>(fu
         ) : null}
       </ConfirmDialog>
     </Panel>
+  );
+});
+
+// One Job of the list: its still, title, age and status, opening its page, and its delete. Drawn
+// again only when something it shows has changed.
+const JobRow = memo(function JobRow({
+  job,
+  first,
+  project,
+  noun,
+  when,
+  where,
+  onDelete,
+}: {
+  job: Job;
+  first: boolean;
+  project: boolean;
+  noun: string;
+  // How long ago it was made, and the machine it is on when that isn't this one.
+  when: string;
+  where: string | null | undefined;
+  onDelete: (job: Job) => void;
+}) {
+  const t = useTokens();
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 4, borderTopWidth: first ? 0 : 1, borderTopColor: t.border }}>
+      <Pressable
+        accessibilityRole="link"
+        accessibilityLabel={`${jobTitle(job)}, ${when}`}
+        onPress={() => router.push(project ? `/projects/${job.id}` : `/jobs/${job.id}`)}
+        style={({ pressed }) => ({
+          flex: 1,
+          minWidth: 0,
+          minHeight: 80,
+          flexDirection: "row",
+          alignItems: "center",
+          gap: 12,
+          paddingHorizontal: 8,
+          paddingVertical: 8,
+          borderRadius: RADIUS.control,
+          backgroundColor: pressed ? t.fill : "transparent",
+        })}
+      >
+        <Thumbnail job={job} />
+        {/* On a phone the status goes under the title, which keeps the width. */}
+        <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
+          <View>
+            <T weight="500" numberOfLines={1}>
+              {jobTitle(job)}
+            </T>
+            <T size="sm" tone="muted" numberOfLines={1}>
+              {when}
+              {where ? ` · On ${where}` : ""}
+              {job.options.brief ? ` · ${job.options.brief}` : ""}
+            </T>
+          </View>
+          <StatusBadge status={job.status} uploaded={job.upload !== null} />
+        </View>
+        <ChevronRight size={18} color={t.muted} />
+      </Pressable>
+      {project ? (
+        <Button variant="ghost" size="icon" accessibilityLabel={`Exports of ${jobTitle(job)}`} onPress={() => router.push(`/projects/${job.id}/clips`)}>
+          <Download size={18} color={t.muted} />
+        </Button>
+      ) : null}
+      <Button variant="ghost" size="icon" accessibilityLabel={`Delete ${noun} ${jobTitle(job)}`} onPress={() => onDelete(job)}>
+        <Trash2 size={18} color={t.muted} />
+      </Button>
+    </View>
   );
 });
 

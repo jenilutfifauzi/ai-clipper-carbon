@@ -1,6 +1,6 @@
 import * as Clipboard from "expo-clipboard";
 import { Check, Copy, Loader2, X, type LucideIcon } from "lucide-react-native";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Animated, Easing, Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle } from "react-native-svg";
@@ -131,7 +131,7 @@ export function ChangeNotice({ notice, onClose }: { notice: Notice | null; onClo
   const t = useTokens();
   const insets = useSafeAreaInsets();
   const reduced = useReducedMotion();
-  const rise = useRef(new Animated.Value(0)).current;
+  const rise = useState(() => new Animated.Value(0))[0];
   useEffect(() => {
     if (!notice) return;
     rise.setValue(reduced ? 1 : 0);

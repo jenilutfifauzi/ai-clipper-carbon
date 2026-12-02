@@ -1,14 +1,14 @@
 // Ported from frontend/src/pages/job/editor/FacePicker.tsx (keep in step with the web).
 import { Check, ChevronDown, Italic, Search } from "lucide-react-native";
 import { useMemo, useState, type ReactNode } from "react";
-import { FlatList, Linking, Modal, Pressable, Text, TextInput, View, type StyleProp, type ViewStyle } from "react-native";
+import { FlatList, Linking, Pressable, Text, TextInput, View, type StyleProp, type ViewStyle } from "react-native";
 
 import type { FontImported, FontInfo } from "@/shared/api";
 import { useFontFamily } from "@/shared/fonts";
 import { faceAt, families, familyOf, italicOffered, searchFamilies, weightName, weightsOf, type Family } from "@/shared/pages/job/editor/faces";
-import { glass, T, TYPE } from "@/ui/components";
+import { Popup, T, TYPE } from "@/ui/components";
 import { FieldLabel, Hint, InfoTip, SelectField } from "@/ui/fields";
-import { RADIUS, TAP, useTokens, hitSlopFor } from "@/ui/theme";
+import { TAP, useTokens, hitSlopFor } from "@/ui/theme";
 import { ImportFont } from "./ImportFont";
 
 const keyOf = (family: Family) => `${family.imported ? "imported" : "bundled"}:${family.name}`;
@@ -194,17 +194,7 @@ function FaceList({
     onClose();
   };
   return (
-    <Modal visible={open} transparent animationType="slide" onRequestClose={close} statusBarTranslucent navigationBarTranslucent>
-      <Pressable accessibilityLabel="Close" style={{ flex: 1, backgroundColor: t.scrim }} onPress={close} />
-      <View
-        accessibilityViewIsModal
-        accessibilityLabel={`Choose the ${label.toLowerCase()}`}
-        style={[
-          glass(t),
-          { backgroundColor: t.dialog, borderTopLeftRadius: RADIUS.panel, borderTopRightRadius: RADIUS.panel, height: "80%", paddingBottom: 24, overflow: "hidden" },
-        ]}
-      >
-        <View style={{ alignSelf: "center", width: 36, height: 5, borderRadius: 3, backgroundColor: t.fill, marginTop: 8 }} />
+    <Popup open={open} kind="sheet" onClose={close} label={`Choose the ${label.toLowerCase()}`} style={{ height: "80%", overflow: "hidden" }}>
         <View style={{ borderBottomWidth: 1, borderBottomColor: t.border, padding: 8, justifyContent: "center" }}>
           <View pointerEvents="none" style={{ position: "absolute", left: 20, zIndex: 1 }}>
             <Search size={16} color={t.muted} />
@@ -247,8 +237,7 @@ function FaceList({
           <Hint>Your own font file (TTF, OTF or TTC) joins the list for every Job.</Hint>
           <ImportFont onImported={onImported} />
         </View>
-      </View>
-    </Modal>
+    </Popup>
   );
 }
 

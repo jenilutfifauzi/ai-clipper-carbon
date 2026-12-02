@@ -132,7 +132,7 @@ const reach = (db: number) => Math.min(1, Math.max(0, (db - FLOOR_DB) / -FLOOR_D
 function LevelBar({ read, style }: { read: () => number; style?: StyleProp<ViewStyle> }) {
   const t = useTokens();
   const [width, setWidth] = useState(0);
-  const level = useRef(new Animated.Value(0)).current;
+  const level = useState(() => new Animated.Value(0))[0];
   const latest = useRef(read);
   latest.current = read;
   useEffect(() => {

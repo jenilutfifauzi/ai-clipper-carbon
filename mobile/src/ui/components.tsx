@@ -1,10 +1,11 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { AlertCircle, CheckCircle2, ChevronDown, CirclePause, Clock, Hourglass, Loader2, Check, type LucideIcon } from "lucide-react-native";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   AccessibilityInfo,
   Animated,
   Easing,
+  KeyboardAvoidingView,
   Modal,
   Pressable,
   ScrollView,
@@ -180,7 +181,7 @@ export function Button({
   style?: StyleProp<ViewStyle>;
 }) {
   const t = useTokens();
-  const scale = useRef(new Animated.Value(1)).current;
+  const scale = useState(() => new Animated.Value(1))[0];
   const press = (to: number) => Animated.timing(scale, { toValue: to, duration: 150, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();
   const color = { primary: t.onAccent, secondary: t.text, danger: "#ffffff", ghost: t.muted, solid: t.bg }[variant];
   const textSize = size === "sm" || size === "xs" ? TYPE.sm : TYPE.base;
@@ -294,7 +295,7 @@ export function Segmented<V extends string>({
   const [width, setWidth] = useState(0);
   const index = Math.max(0, options.findIndex((option) => option.value === value));
   const segment = width > 0 ? (width - 8) / options.length : 0;
-  const x = useRef(new Animated.Value(0)).current;
+  const x = useState(() => new Animated.Value(0))[0];
   useEffect(() => {
     if (reduced) x.setValue(index * segment);
     else Animated.spring(x, { ...SPRING, toValue: index * segment }).start();
@@ -351,7 +352,7 @@ export function Switch({
 }) {
   const t = useTokens();
   const reduced = useReducedMotion();
-  const x = useRef(new Animated.Value(checked ? 20 : 0)).current;
+  const x = useState(() => new Animated.Value(checked ? 20 : 0))[0];
   useEffect(() => {
     if (reduced) x.setValue(checked ? 20 : 0);
     else Animated.spring(x, { ...SPRING, toValue: checked ? 20 : 0 }).start();
@@ -464,22 +465,132 @@ export function Select<V extends string>({
 
 /* ---------------------------------------------------------------- overlays */
 
-// A bottom sheet on glass, rising from the bottom (the Advanced Edit's sheet-in).
-export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title?: string; children: ReactNode }) {
+// How a popup comes and goes: a sheet rises (the web's --ease-drawer), a dialog fades in a little
+// smaller. Going is quicker than coming.
+const DRAWER = Easing.bezier(0.32, 0.72, 0, 1);
+const POPUP = {
+  sheet: { enter: 320, exit: 220, easing: DRAWER },
+  dialog: { enter: 200, exit: 140, easing: Easing.out(Easing.cubic) },
+} as const;
+
+// What a sheet and a dialog are drawn in: a window over the page, a scrim that fades, and the glass
+// panel, which rises from the bottom (`sheet`) or fades in at the centre (`dialog`). The motion is
+// the app's own, on the native driver, and starts once the panel is laid out: Android's (the
+// Modal's `animationType`) slid the scrim up with the sheet, while the content was still mounting.
+// The popup stays, with what it showed, until it has gone.
+export function Popup({
+  open,
+  onClose,
+  kind,
+  label,
+  style,
+  avoidKeyboard,
+  children,
+}: {
+  open: boolean;
+  // Back, and for a sheet a tap outside it.
+  onClose: () => void;
+  kind: "sheet" | "dialog";
+  label?: string;
+  style?: StyleProp<ViewStyle>;
+  // The dialog makes room for the keyboard (one with a field in it).
+  avoidKeyboard?: boolean;
+  children: ReactNode;
+}) {
   const t = useTokens();
+  const reduced = useReducedMotion();
+  const { height } = useWindowDimensions();
+  const [mounted, setMounted] = useState(open);
+  const [ready, setReady] = useState(false);
+  const [kept, setKept] = useState(children);
+  if (open && kept !== children) setKept(children);
+  if (open && !mounted) setMounted(true);
+  const shown = useState(() => new Animated.Value(0))[0];
+  // How far below its place a sheet starts: its own height, known once it is laid out.
+  const travel = useState(() => new Animated.Value(height))[0];
+
+  useEffect(() => {
+    if (!mounted) return;
+    const gone = () => {
+      setMounted(false);
+      setReady(false);
+    };
+    if (!open && (!ready || reduced)) {
+      shown.setValue(0);
+      gone();
+      return;
+    }
+    if (!ready) return;
+    if (reduced) {
+      shown.setValue(1);
+      return;
+    }
+    const { enter, exit, easing } = POPUP[kind];
+    const animation = Animated.timing(shown, { toValue: open ? 1 : 0, duration: open ? enter : exit, easing, useNativeDriver: true });
+    animation.start(({ finished }) => {
+      if (finished && !open) gone();
+    });
+    return () => animation.stop();
+  }, [open, mounted, ready, reduced, kind, shown]);
+
+  const sheet = kind === "sheet";
+  const panel = (
+    <Animated.View
+      accessibilityViewIsModal
+      accessibilityLabel={label}
+      onLayout={(event) => {
+        travel.setValue(event.nativeEvent.layout.height);
+        setReady(true);
+      }}
+      style={[
+        glass(t),
+        { backgroundColor: t.dialog },
+        sheet
+          ? { borderTopLeftRadius: RADIUS.panel, borderTopRightRadius: RADIUS.panel, paddingBottom: 24 }
+          : { borderRadius: RADIUS.panel, width: "100%" },
+        style,
+        sheet
+          ? { transform: [{ translateY: Animated.multiply(travel, shown.interpolate({ inputRange: [0, 1], outputRange: [1, 0] })) }] }
+          : { opacity: shown, transform: [{ scale: shown.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1] }) }] },
+      ]}
+    >
+      {sheet ? <View style={{ alignSelf: "center", width: 36, height: 5, borderRadius: 3, backgroundColor: t.fill, marginTop: 8 }} /> : null}
+      {kept}
+    </Animated.View>
+  );
+  const centre: ViewStyle = { flex: 1, alignItems: "center", justifyContent: "center", padding: 16 };
   return (
-    <Modal visible={open} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent navigationBarTranslucent>
-      <Pressable accessibilityLabel="Close" style={{ flex: 1, backgroundColor: t.scrim }} onPress={onClose} />
-      <View style={[glass(t), { backgroundColor: t.dialog, borderTopLeftRadius: RADIUS.panel, borderTopRightRadius: RADIUS.panel, maxHeight: "75%", paddingBottom: 24 }]}>
-        <View style={{ alignSelf: "center", width: 36, height: 5, borderRadius: 3, backgroundColor: t.fill, marginTop: 8 }} />
-        {title ? (
-          <T size="lg" weight="600" role="header" style={{ paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8 }}>
-            {title}
-          </T>
-        ) : null}
-        <ScrollView contentContainerStyle={{ paddingHorizontal: 8 }}>{children}</ScrollView>
+    <Modal visible={mounted} transparent animationType="none" onRequestClose={onClose} statusBarTranslucent navigationBarTranslucent={sheet}>
+      <View style={{ flex: 1 }} pointerEvents={open ? "auto" : "none"}>
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: t.scrim, opacity: shown }]} />
+        {sheet ? (
+          <>
+            <Pressable accessibilityLabel="Close" style={{ flex: 1 }} onPress={onClose} />
+            {panel}
+          </>
+        ) : avoidKeyboard ? (
+          <KeyboardAvoidingView behavior="height" style={centre}>
+            {panel}
+          </KeyboardAvoidingView>
+        ) : (
+          <View style={centre}>{panel}</View>
+        )}
       </View>
     </Modal>
+  );
+}
+
+// A bottom sheet on glass, rising from the bottom (the Advanced Edit's sheet-in).
+export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title?: string; children: ReactNode }) {
+  return (
+    <Popup open={open} onClose={onClose} kind="sheet" style={{ maxHeight: "75%" }}>
+      {title ? (
+        <T size="lg" weight="600" role="header" style={{ paddingHorizontal: 20, paddingTop: 12, paddingBottom: 8 }}>
+          {title}
+        </T>
+      ) : null}
+      <ScrollView contentContainerStyle={{ paddingHorizontal: 8 }}>{children}</ScrollView>
+    </Popup>
   );
 }
 
@@ -505,29 +616,29 @@ export function ConfirmDialog({
   onConfirm: () => void;
   onCancel: () => void;
 }) {
-  const t = useTokens();
   return (
-    <Modal visible={open} transparent animationType="fade" onRequestClose={() => {
-      if (!busy) onCancel();
-    }} statusBarTranslucent>
-      <View style={{ flex: 1, backgroundColor: t.scrim, alignItems: "center", justifyContent: "center", padding: 16 }}>
-        <View accessibilityViewIsModal style={[glass(t), { backgroundColor: t.dialog, borderRadius: RADIUS.panel, padding: 24, gap: 16, width: "100%", maxWidth: 448 }]}>
-          <T size="lg" weight="600" role="header">
-            {title}
-          </T>
-          <View>{typeof children === "string" ? <T tone="muted">{children}</T> : children}</View>
-          {error ? <ErrorNote>{error}</ErrorNote> : null}
-          <View style={{ flexDirection: "row", justifyContent: "flex-end", gap: 8 }}>
-            <Button onPress={onCancel} disabled={busy}>
-              Cancel
-            </Button>
-            <Button variant="danger" onPress={onConfirm} disabled={busy}>
-              {busy ? busyLabel : confirmLabel}
-            </Button>
-          </View>
-        </View>
+    <Popup
+      open={open}
+      kind="dialog"
+      onClose={() => {
+        if (!busy) onCancel();
+      }}
+      style={{ padding: 24, gap: 16, maxWidth: 448 }}
+    >
+      <T size="lg" weight="600" role="header">
+        {title}
+      </T>
+      <View>{typeof children === "string" ? <T tone="muted">{children}</T> : children}</View>
+      {error ? <ErrorNote>{error}</ErrorNote> : null}
+      <View style={{ flexDirection: "row", justifyContent: "flex-end", gap: 8 }}>
+        <Button onPress={onCancel} disabled={busy}>
+          Cancel
+        </Button>
+        <Button variant="danger" onPress={onConfirm} disabled={busy}>
+          {busy ? busyLabel : confirmLabel}
+        </Button>
       </View>
-    </Modal>
+    </Popup>
   );
 }
 
@@ -548,7 +659,7 @@ export function ErrorNote({ children }: { children: ReactNode }) {
 // A spinning icon (motion-safe:animate-spin).
 export function Spin({ icon: Icon = Loader2, size = 16, color }: { icon?: LucideIcon; size?: number; color: string }) {
   const reduced = useReducedMotion();
-  const turn = useRef(new Animated.Value(0)).current;
+  const turn = useState(() => new Animated.Value(0))[0];
   useEffect(() => {
     if (reduced) return;
     const loop = Animated.loop(Animated.timing(turn, { toValue: 1, duration: 1000, easing: Easing.linear, useNativeDriver: true }));
@@ -568,7 +679,7 @@ export function ProgressBar({ percent, label, style }: { percent: number | null;
   const t = useTokens();
   const reduced = useReducedMotion();
   const [width, setWidth] = useState(0);
-  const sweep = useRef(new Animated.Value(0)).current;
+  const sweep = useState(() => new Animated.Value(0))[0];
   useEffect(() => {
     if (percent !== null || reduced) return;
     const loop = Animated.loop(Animated.timing(sweep, { toValue: 1, duration: 1400, easing: Easing.inOut(Easing.ease), useNativeDriver: true }));
@@ -611,7 +722,7 @@ export function ProgressBar({ percent, label, style }: { percent: number | null;
 export function Skeleton({ style }: { style?: StyleProp<ViewStyle> }) {
   const t = useTokens();
   const reduced = useReducedMotion();
-  const pulse = useRef(new Animated.Value(1)).current;
+  const pulse = useState(() => new Animated.Value(1))[0];
   useEffect(() => {
     if (reduced) return;
     const loop = Animated.loop(

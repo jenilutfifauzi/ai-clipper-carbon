@@ -1,12 +1,12 @@
 import { Check, Info, Loader2, X } from "lucide-react-native";
 import { useEffect, useState } from "react";
-import { Modal, Pressable, ScrollView, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 
 import { api, NO_TEMPLATE, type AppliedTemplate, type Candidate, type TemplateInfo } from "@/shared/api";
 import { formatClock } from "@/shared/format";
 import { applyToTicked, firstPick, pickChoices, ticked, ticksOf } from "@/shared/pages/job/applyTemplate";
-import { Button, ErrorNote, glass, Select, Spin, T } from "@/ui/components";
-import { RADIUS, useTokens } from "@/ui/theme";
+import { Button, ErrorNote, Popup, Select, Spin, T } from "@/ui/components";
+import { useTokens } from "@/ui/theme";
 import { candidateName } from "./CandidateList";
 
 // How long the ticks and pick must rest before the dry run is asked for again.
@@ -103,11 +103,14 @@ export function ApplyTemplateDialog({
   const disabled = busy || templates === null;
   const all = candidates.length > 0 && candidates.every((candidate) => ticks.has(candidate.id));
   return (
-    <Modal visible={open} transparent animationType="fade" statusBarTranslucent onRequestClose={() => {
-      if (!busy) onClose();
-    }}>
-      <View style={{ flex: 1, backgroundColor: t.scrim, alignItems: "center", justifyContent: "center", padding: 16 }}>
-        <View accessibilityViewIsModal style={[glass(t), { backgroundColor: t.dialog, width: "100%", maxWidth: 576, maxHeight: "90%", borderRadius: RADIUS.panel }]}>
+    <Popup
+      open={open}
+      kind="dialog"
+      onClose={() => {
+        if (!busy) onClose();
+      }}
+      style={{ maxWidth: 576, maxHeight: "90%" }}
+    >
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, paddingHorizontal: 24, paddingTop: 20, paddingBottom: 12 }}>
             <T size="lg" weight="600" role="header">
               Apply Template
@@ -213,8 +216,6 @@ export function ApplyTemplateDialog({
               {busy ? "Applying…" : `Apply to ${count} ${count === 1 ? "clip" : "clips"}`}
             </Button>
           </View>
-        </View>
-      </View>
-    </Modal>
+    </Popup>
   );
 }

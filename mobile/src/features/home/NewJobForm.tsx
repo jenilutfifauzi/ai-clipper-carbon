@@ -57,7 +57,7 @@ export function NewJobForm() {
   const [uploaded, setUploaded] = useState<UploadProgress | null>(null);
   const [tried, setTried] = useState(false);
   const cancelUpload = useRef<(() => void) | null>(null);
-  const turn = useRef(new Animated.Value(0)).current;
+  const turn = useState(() => new Animated.Value(0))[0];
 
   useEffect(() => {
     Animated.timing(turn, { toValue: advanced ? 1 : 0, duration: reduced ? 0 : 150, useNativeDriver: true }).start();

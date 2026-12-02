@@ -49,7 +49,7 @@ function Shimmer({ label }: { label: string }) {
   const t = useTokens();
   const reduced = useReducedMotion();
   const [width, setWidth] = useState(0);
-  const sweep = useRef(new Animated.Value(0)).current;
+  const sweep = useState(() => new Animated.Value(0))[0];
 
   useEffect(() => {
     if (reduced || width === 0) return;
