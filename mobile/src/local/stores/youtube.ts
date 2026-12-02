@@ -258,7 +258,11 @@ export function downloadError(stderr: string, code: number): string {
 }
 
 // The error pipeline.py records for a failed YouTube download: the error, then DOWNLOAD_HINT.
-export const withHint = (error: string): string => `${error.replace(/[. ]+$/, "")}. ${DOWNLOAD_HINT}`;
+// Not when the phone's ffmpeg can't run (ffmpeg-runner's and native/ffmpeg.ts's errors): a newer yt-dlp doesn't help that.
+export const withHint = (error: string): string => {
+  const said = error.replace(/[. ]+$/, "");
+  return /^ffmpeg (can't run|couldn't be loaded|isn't available) /.test(said) ? `${said}.` : `${said}. ${DOWNLOAD_HINT}`;
+};
 
 // ---- transcript.py's parse_json3 ----
 

@@ -58,8 +58,15 @@ class FfmpegRunnerModule : Module() {
       FFmpegKitConfig.getFFmpegVersion()
       null
     } catch (error: Throwable) {
-      "ffmpeg couldn't be loaded on this phone (${Build.SUPPORTED_ABIS.joinToString()}): " +
-        (error.message ?: error.javaClass.simpleName)
+      // A phone whose Android is 32-bit (some Samsung A-series, on a 64-bit chip): said plainly,
+      // without FFmpegKit's list of the phone's properties.
+      if (Build.SUPPORTED_64_BIT_ABIS.isEmpty()) {
+        "ffmpeg can't run on this phone: its Android is 32-bit (${Build.SUPPORTED_ABIS.joinToString()}), and the app's " +
+          "ffmpeg is built for 64-bit phones only. Videos can't be downloaded from YouTube, edited or rendered here"
+      } else {
+        "ffmpeg couldn't be loaded on this phone (${Build.SUPPORTED_ABIS.joinToString()}): " +
+          (error.message ?: error.javaClass.simpleName)
+      }
     }
   }
 
