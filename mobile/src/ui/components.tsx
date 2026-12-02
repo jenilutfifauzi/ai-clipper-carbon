@@ -18,7 +18,6 @@ import {
   type TextStyle,
   type ViewStyle,
 } from "react-native";
-import Svg, { Defs, RadialGradient, Rect, Stop } from "react-native-svg";
 
 import type { JobStatus } from "@/shared/api";
 import { RADIUS, TAP, useTokens, type Tokens, hitSlopFor } from "./theme";
@@ -89,26 +88,26 @@ export function T({ children, size = "base", weight = "400", tone = "text", styl
 
 /* ---------------------------------------------------------------- page */
 
-// Orange blobs behind the glass (index.css .blobs): two soft radial gradients, top left and bottom right.
+// `color` (an `rgba(r,g,b,a)` of the theme's) at `weight` of its opacity, and at none.
+function faded(color: string, weight: number): [string, string] {
+  const [r, g, b, a = "1"] = color.replace(/^rgba?\(|\)$/g, "").split(",").map((part) => part.trim());
+  return [`rgba(${r},${g},${b},${Number(a) * weight})`, `rgba(${r},${g},${b},0)`];
+}
+
+// Orange blobs behind the glass (index.css .blobs): two soft radial gradients, top left and bottom
+// right. A background of the view's, which Android draws on the GPU: as an <Svg> they were a bitmap
+// of the whole screen, filled on the UI thread each time a page opened and kept by every page open.
 export function Blobs() {
   const t = useTokens();
   const { width, height } = useWindowDimensions();
-  const size = Math.max(width, height) * 0.7;
   const vmax = Math.max(width, height) / 100;
-  return (
-    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-      <Svg width={width} height={height}>
-        <Defs>
-          <RadialGradient id="blob" cx="50%" cy="50%" r="50%">
-            <Stop offset="0" stopColor={t.blob} stopOpacity={1} />
-            <Stop offset="1" stopColor={t.blob} stopOpacity={0} />
-          </RadialGradient>
-        </Defs>
-        <Rect x={-22 * vmax} y={-32 * vmax} width={size} height={size} fill="url(#blob)" />
-        <Rect x={width + 30 * vmax - size} y={height + 38 * vmax - size} width={size} height={size} fill="url(#blob)" opacity={0.75} />
-      </Svg>
-    </View>
-  );
+  const radius = Math.round(35 * vmax);
+  const blob = (x: number, y: number, weight: number) => {
+    const [from, to] = faded(t.blob, weight);
+    return `radial-gradient(circle ${radius}px at ${Math.round(x)}px ${Math.round(y)}px, ${from}, ${to})`;
+  };
+  const background = `${blob(13 * vmax, 3 * vmax, 1)}, ${blob(width - 5 * vmax, height + 3 * vmax, 0.75)}`;
+  return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { experimental_backgroundImage: background }]} />;
 }
 
 // The glass panel holding one section of a page (Panel.tsx): p-5, rounded-panel.
